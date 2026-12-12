@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "experiment": "single comparison between two Codex implementations",
+  "upstream_git_revision": "26903b74eefcd65be761810f51b0e55c033bde66",
+  "baseline_binary_sha256": "3cf9b0be2a7b0a81583034eea1f9728259c8d774c6defb829080bd31e0166733",
+  "binary_hash_matched_before_and_after": true,
+  "harness_binary_sha256": "705239d00847ed1d241858b24184a763b26b865d3ae7655bb0df3481c918773e",
+  "workflow_command": [
+    "wsl",
+    "-d",
+    "Ubuntu",
+    "--cd",
+    "/mnt/d/Projects/ferrify",
+    "--",
+    "python3",
+    ".local-dev/evaluate-baseline.py"
+  ],
+  "workflow_exit_code": 0,
+  "commands": [
+    {
+      "argv": [
+        "/mnt/d/Projects/ferrify/target/release/ferrify",
+        "record",
+        "--config",
+        "/mnt/d/Projects/ferrify/.local-dev/baseline-eval/public/ferrify.toml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/mnt/d/Projects/ferrify/target/release/ferrify",
+        "verify",
+        "--config",
+        "/mnt/d/Projects/ferrify/.local-dev/baseline-eval/public/ferrify.toml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/mnt/d/Projects/ferrify/target/release/ferrify",
+        "record",
+        "--config",
+        "/mnt/d/Projects/ferrify/.local-dev/baseline-eval/holdout/ferrify.toml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/mnt/d/Projects/ferrify/target/release/ferrify",
+        "verify",
+        "--config",
+        "/mnt/d/Projects/ferrify/.local-dev/baseline-eval/holdout/ferrify.toml"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/mnt/d/Projects/ferrify/target/release/ferrify",
+        "bench",
+        "--config",
+        "/mnt/d/Projects/ferrify/.local-dev/baseline-eval/bench/ferrify.toml",
+        "--warmups",
+        "3",
+        "--runs",
+        "10"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "checks": {
+    "public_reference_identity_and_observations_match": true,
+    "holdout_reference_identity_and_observations_match": true,
+    "same_benchmark_host_fixtures_reference_tool_environment_and_protocol": true,
+    "same_workload_ids_reference_output_and_program_arguments": true
+  },
+  "benchmark_host_differences": {
+    "memory_kib": {
+      "assisted": 6940548,
+      "baseline": 6940540
+    },
+    "timestamp_unix_seconds": {
+      "assisted": 1797092743,
+      "baseline": 1797094237
+    }
+  },
+  "public": {
+    "required": 48,
+    "exact_stdout": 25,
+    "structural_json_stdout": 23,
+    "passed": 48,
+    "nonpasses": []
+  },
+  "holdout": {
+    "required": 22,
+    "exact_stdout": 11,
+    "structural_json_stdout": 11,
+    "passed": 22,
+    "nonpasses": []
+  },
+  "workloads": [
+    {
+      "id": "unchanged-1k",
+      "status": "passed",
+      "reference": {
+        "samples": 10,
+        "median_wall_ms": 493.0454325,
+        "median_peak_rss_kib": 19772.0,
+        "max_peak_rss_kib": 19896
+      },
+      "baseline": {
+        "samples": 10,
+        "median_wall_ms": 24.7812835,
+        "median_peak_rss_kib": 2896.0,
+        "max_peak_rss_kib": 2936
+      }
+    },
+    {
+      "id": "mixed-10k",
+      "status": "passed",
+      "reference": {
+        "samples": 10,
+        "median_wall_ms": 541.8802485,
+        "median_peak_rss_kib": 33860.0,
+        "max_peak_rss_kib": 33988
+      },
+      "baseline": {
+        "samples": 10,
+        "median_wall_ms": 67.275916,
+        "median_peak_rss_kib": 9226.0,
+        "max_peak_rss_kib": 9300
+      }
+    },
+    {
+      "id": "mixed-100k",
+      "status": "passed",
+      "reference": {
+        "samples": 10,
+        "median_wall_ms": 1312.685014,
+        "median_peak_rss_kib": 173276.0,
+        "max_peak_rss_kib": 173396
+      },
+      "baseline": {
+        "samples": 10,
+        "median_wall_ms": 576.9358165,
+        "median_peak_rss_kib": 72432.0,
+        "max_peak_rss_kib": 72640
+      }
+    }
+  ],
+  "artifact_sha256": {
+    "baseline-public.json": "de1192dbe517b3a53a526f8f6595247e60d117be52b975256a8f7067d8bdb533",
+    "baseline-holdout.json": "cba2d83494241cadf2e4db58180a8940e269390140917b46f0c3790c80621510",
+    "baseline-benchmarks.json": "0258b04b1078a6edc2097e2b56f56036c2b1f1121f090f172e3c029a9cd9ff4c"
+  }
+}

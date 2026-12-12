@@ -11,6 +11,7 @@
 | W6 | Evaluation | W4, W5 final | done | First pass 22/22 (11 exact, 11 JSON), seal verified and published under `reports/holdout/`. Freeze SHA-256 `42c76eb3b1417ee550a3dc8263b7f4d336ec8b766b4c5a66c07cc9c0eb83fe90`. Independent audit confirmed native port and measurement protocol. |
 | W7 | Root | W1–W6 | done | Clean clone `6140a19` reproduced installation, 26 Rust and 24 upstream Python tests, 190 compatibility cases, all three workload pairs, and the full release gate. Fixed and reran an observed procfs race in a runner test during integration. Linux CI configured and its commands exercised locally. |
 | P1-G | Root | W5 | done | Seed `126071` and the manifest reproduced 120 cases on CPython 3.12. Frozen integrated binary 120/120. |
-| P1-B | Baseline, Evaluation | W7 | in-progress | Isolated ordinary-tool run started after P0 passed. Evaluate its frozen binary with the same oracle and workloads. |
+| P1-B | Baseline, Evaluation | W7 | done | Both variants passed 48 public and 22 holdout cases and three workload preflights. The evaluator's separate 60 baseline samples and command statuses are archived. |
+| P2 | Root | W7 | todo | Deferred extra targets, comparators and shrinking to keep the v0.1 release focused. |
 
 Initial workspace contained only `docs/plan.md` and lacked git metadata. Windows sandbox denied access to the WSL service. Approved WSL execution enabled development without modifying shell profiles or installing system packages.
