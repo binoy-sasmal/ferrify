@@ -436,6 +436,13 @@ pub fn bench(config: &Config, warmups: usize, runs: usize) -> Result<i32> {
 }
 
 pub fn load_current(config: &Config) -> Result<BenchmarkEvidence> {
+    for executable in [
+        Path::new(&config.reference_argv[0]),
+        Path::new(&config.candidate_argv[0]),
+        Path::new(TIME),
+    ] {
+        crate::provenance::require_executable(executable)?;
+    }
     let evidence = read_checked(&evidence_path(config))?;
     validate(config, &evidence)?;
     Ok(evidence)

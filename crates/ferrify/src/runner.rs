@@ -125,7 +125,7 @@ mod linux {
         // be reused while we still need the group.
         let pid = Pid::from_child(&child);
         let captured = capture(&mut child, pid, started, spec);
-        let status = cleanup(&mut child, pid)?;
+        let status = cleanup(&mut child, pid, captured.is_err())?;
         let elapsed = started.elapsed();
         let (stdout, stderr) = captured?;
         let termination = match (status.code(), status.signal()) {
@@ -199,17 +199,17 @@ mod linux {
         }
     }
 
-    fn cleanup(child: &mut Child, pid: Pid) -> Result<ExitStatus, RunError> {
+    fn cleanup(child: &mut Child, pid: Pid, capture_failed: bool) -> Result<ExitStatus, RunError> {
         let kill_error = match kill_process_group(pid, Signal::KILL) {
             Ok(()) | Err(Errno::SRCH) => None,
-            Err(error) => {
-                // Still try to terminate and reap the leader if signalling the group fails.
-                child
-                    .kill()
-                    .map_err(|error| execution("could not terminate subprocess", error))?;
-                Some(error)
-            }
+            Err(error) => Some(error),
         };
+        if capture_failed || kill_error.is_some() {
+            // A live child can move to another process group before capture fails.
+            child
+                .kill()
+                .map_err(|error| execution("could not terminate subprocess", error))?;
+        }
         let status = child
             .wait()
             .map_err(|error| execution("could not reap subprocess", error))?;

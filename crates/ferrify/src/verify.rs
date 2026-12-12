@@ -1,5 +1,5 @@
 use std::collections::BTreeMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use anyhow::{Result, ensure};
 use serde::{Deserialize, Serialize};
@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use crate::compare::{Difference, compare};
 use crate::config::{Case, Config};
 use crate::evidence::Observation;
-use crate::provenance::{digest, identity_sha256, read_checked, write_checked};
+use crate::provenance::{digest, identity_sha256, read_checked, require_executable, write_checked};
 use crate::record::{self, map_cases};
 use crate::runner::run;
 
@@ -142,6 +142,7 @@ fn verify_case(config: &Config, case: &Case, expected: &Observation) -> Result<C
 }
 
 pub fn load_current(config: &Config) -> Result<VerifyEvidence> {
+    require_executable(Path::new(&config.candidate_argv[0]))?;
     let evidence = read_checked(&verification_path(config))?;
     validate(config, &evidence)?;
     Ok(evidence)

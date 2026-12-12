@@ -33,11 +33,11 @@ Exit statuses are `0` for success, `1` for a failed comparison or gate, and `2` 
 
 ## Use the agent skill
 
-In Codex, invoke `$ferrify` from this repository or explicitly ask the agent to read and follow `.agents/skills/ferrify/SKILL.md`. Agents that use the Agent Skills format can load that directory. The skill has a migration template and verification and benchmarking references. Apply your local skill review before installing it in another discovery directory. [Ferrify skill](.agents/skills/ferrify/SKILL.md)
+In Codex, invoke `$ferrify` from this repository or explicitly ask the agent to read and follow `.agents/skills/ferrify/SKILL.md`. Agents that use the Agent Skills format can load that directory. The skill has a migration template and verification and benchmarking references. Ferrify compares termination, stdout, and stderr. Verify file outputs and other side effects separately when your contract includes them. Apply your local skill review before installing it in another discovery directory. [Ferrify skill](.agents/skills/ferrify/SKILL.md)
 
 ## Reproduce the case study
 
-Install CPython 3.12 and use GNU `/usr/bin/time` for benchmarks. The original CLI bootstraps into a local virtual environment with hash-locked wheels. Start from a fresh checkout.
+Install CPython 3.12 and use GNU `/usr/bin/time` for benchmarks. The original CLI bootstraps into a local virtual environment with hash-locked wheels. Set `PYTHON=python3.12` for the bootstrap if `python3` points to another version. Start from a fresh checkout.
 
 ```bash
 cargo build --workspace --release --locked
@@ -72,16 +72,16 @@ target/release/ferrify verify --config "$generated"
 
 ## Results
 
-The frozen candidate passed **48/48 public**, **22/22 independent first-pass holdout** and **120/120 seeded** cases. The release gate passed with full output verification and 10 measured runs per side on all three workloads.
+The audited release candidate passed **48/48 public**, **22/22 disclosed holdout replay** and **120/120 seeded** cases. Its release gate passed with full structural JSON comparison and 10 measured runs per side on all three workloads. The original candidate’s independent first pass remains archived. [Release audit](AUDIT.md) · [Original holdout](reports/holdout/README.md)
 
 | Workload | Median wall time, Python → Rust | Median peak RSS, Python → Rust | Speedup |
 | --- | ---: | ---: | ---: |
-| 1k rows, unchanged | 474.9 → 22.1 ms | 19,544 → 2,688 KiB | 21.49× |
-| 10k rows, mixed | 564.1 → 60.3 ms | 33,686 → 8,294 KiB | 9.35× |
-| **100k rows, mixed** | **1,334.1 → 454.8 ms** | **173,186 → 63,994 KiB** | **2.93×** |
+| 1k rows, unchanged | 587.6 → 27.1 ms | 19,676 → 2,678 KiB | 21.69× |
+| 10k rows, mixed | 726.6 → 72.6 ms | 33,754 → 8,268 KiB | 10.01× |
+| **100k rows, mixed** | **1,655.5 → 512.1 ms** | **173,266 → 64,010 KiB** | **3.23×** |
 
-The primary workload used **63.05% less peak RSS**. These measurements include startup and matched full JSON output. They describe keyed CSV workloads on one warm-cache Ubuntu WSL2 machine with files on the Windows-mounted drive. [Generated migration report](reports/migration.md) · [Raw samples](reports/benchmarks.json) · [Release notes](RELEASE_NOTES.md)
+The primary workload used **63.06% lower median peak RSS**. These measurements include startup and structurally equivalent full JSON output. They describe keyed CSV workloads on one warm-cache Ubuntu WSL2 machine with files on the Windows-mounted drive. [Audited gate report](reports/release-audit/gate.md) · [Audited raw samples](reports/release-audit/benchmarks.json) · [Historical results](reports/README.md) · [Release notes](RELEASE_NOTES.md)
 
 ## Architecture and limitations
 
-The runner launches explicit argument vectors, clears its environment, drains both output pipes and enforces a deadline and per-stream limits. It uses safe Linux process groups for cleanup. The config has a small explicit environment allowlist. Run trusted programs. Temporary working directories provide separate state, and filesystem side effects are outside the comparison contract. SHA-256 binds evidence to the config, fixture bytes, executables and declared input files. Interpreter internals and system libraries are outside the default fingerprint. A finite corpus supports the cases it exercises. [Architecture decisions](docs/decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The runner launches explicit argument vectors, clears its environment, drains both output pipes and enforces a deadline and per-stream limits. It uses safe Linux process-group APIs for cleanup. Run trusted programs. SHA-256 binds evidence to the config, fixture files, executables and declared inputs. Re-record after relocating path-sensitive fixtures or changing empty directories used by tests. A finite corpus supports the cases it exercises. [Architecture decisions](docs/decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Release audit](AUDIT.md)

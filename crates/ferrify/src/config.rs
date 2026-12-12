@@ -100,6 +100,33 @@ fn program(base: &Path, program: Program, fixtures: &str) -> Result<(Vec<OsStrin
     Ok((argv, program.inputs.iter().map(|p| base.join(p)).collect()))
 }
 
+fn resolve_results_dir(path: &Path) -> Result<PathBuf> {
+    for ancestor in path.ancestors() {
+        match ancestor.canonicalize() {
+            Ok(directory) => {
+                let suffix = path.strip_prefix(ancestor)?;
+                ensure!(directory.is_dir(), "results_dir must be a directory");
+                ensure!(
+                    suffix
+                        .components()
+                        .all(|part| matches!(part, Component::Normal(_))),
+                    "results_dir has unresolved path components"
+                );
+                return Ok(directory.join(suffix));
+            }
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                match fs::symlink_metadata(ancestor) {
+                    Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+                    Err(error) => return Err(error.into()),
+                    Ok(_) => return Err(error.into()),
+                }
+            }
+            Err(error) => return Err(error.into()),
+        }
+    }
+    anyhow::bail!("results_dir has no existing ancestor")
+}
+
 impl Config {
     pub fn load(path: &Path) -> Result<Self> {
         let path = path
@@ -149,7 +176,8 @@ impl Config {
             .context("resolve fixtures_dir")?;
         ensure!(fixtures_dir.is_dir(), "fixtures_dir must be a directory");
         let fixtures = fixtures_dir.to_str().context("fixtures_dir is not UTF-8")?;
-        let results_dir = std::path::absolute(base.join(raw.results_dir))?;
+        let results_dir =
+            resolve_results_dir(&base.join(raw.results_dir)).context("resolve results_dir")?;
         ensure!(
             !results_dir.starts_with(&fixtures_dir),
             "results_dir must be outside fixtures_dir"

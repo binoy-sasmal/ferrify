@@ -1,7 +1,7 @@
 #![cfg(target_os = "linux")]
 
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
+use std::os::unix::fs::{PermissionsExt, symlink};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
@@ -131,6 +131,35 @@ fn refuses_missing_required_results_even_with_a_recomputed_digest() {
     );
     fs::write(directory.path().join("fixtures/new"), b"new fixture").unwrap();
     call("verify", &path, 2);
+}
+
+#[test]
+fn gate_rejects_a_candidate_that_lost_execute_permission() {
+    let (directory, path) = setup(CASES);
+    call("record", &path, 0);
+    call("verify", &path, 0);
+    call("gate", &path, 0);
+    fs::set_permissions(
+        directory.path().join("candidate"),
+        fs::Permissions::from_mode(0o644),
+    )
+    .unwrap();
+    let result = call("gate", &path, 2);
+    assert!(String::from_utf8_lossy(&result.stdout).contains("cannot execute"));
+}
+
+#[test]
+fn report_cannot_write_into_fixtures_through_a_results_symlink() {
+    let (directory, path) = setup(CASES);
+    let fixtures = directory.path().join("fixtures");
+    fs::write(fixtures.join("report.md"), "fixture contents").unwrap();
+    symlink(&fixtures, directory.path().join("results")).unwrap();
+    let result = call("report", &path, 2);
+    assert!(String::from_utf8_lossy(&result.stderr).contains("outside fixtures_dir"));
+    assert_eq!(
+        fs::read_to_string(fixtures.join("report.md")).unwrap(),
+        "fixture contents"
+    );
 }
 
 #[test]

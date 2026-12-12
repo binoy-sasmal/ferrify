@@ -37,7 +37,7 @@ if [[ $(git -C "$source_dir" rev-parse HEAD) != "${pin[2]}" ]] ||
 fi
 
 mkdir -p -- "$bootstrap"
-pip_wheel=$("$python" - "$lock" "$bootstrap" <<'PY'
+pip_wheel=$("$python" - "$study/bootstrap.lock" "$bootstrap" <<'PY'
 import hashlib
 import sys
 import tomllib

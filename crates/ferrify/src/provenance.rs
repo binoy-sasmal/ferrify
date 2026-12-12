@@ -42,6 +42,19 @@ pub fn hash_file(path: &Path) -> Result<String> {
     Ok(format!("{:x}", writer.0.finalize()))
 }
 
+pub(crate) fn require_executable(path: &Path) -> Result<()> {
+    #[cfg(target_os = "linux")]
+    {
+        use rustix::fs::{Access, AtFlags, CWD, accessat};
+
+        accessat(CWD, path, Access::EXEC_OK, AtFlags::EACCESS)
+            .with_context(|| format!("cannot execute {}", path.display()))?;
+    }
+    #[cfg(not(target_os = "linux"))]
+    let _ = path;
+    Ok(())
+}
+
 pub fn digest(value: &impl Serialize) -> Result<String> {
     let mut writer = HashWriter(Sha256::new());
     serde_json::to_writer(&mut writer, value).context("serializing data to hash it")?;

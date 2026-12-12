@@ -2,13 +2,15 @@
 
 ## Linux execution and scope
 
-v0.1 targets Linux x86-64, including WSL2. The CLI launches explicit argument vectors in clean temporary working directories. It supports a single `{{fixtures}}` substitution, controlled locale and environment, binary-safe pipes and an optional fixture file on stdin. The config must describe trusted tools and immutable input files. Child processes that explicitly leave their assigned process group are outside the teardown guarantee. Filesystem effects are outside differential comparison.
+v0.1 targets Linux x86-64, including WSL2. The CLI launches explicit argument vectors in clean temporary working directories. It supports a single `{{fixtures}}` substitution, controlled locale and environment, binary-safe pipes and an optional fixture file on stdin. The config must describe trusted tools and immutable input files. On capture failure the runner signals the original process group and the direct child. Descendants that explicitly leave the group are outside teardown coverage. Filesystem effects are outside differential comparison.
 
 The build machine uses WSL2 Ubuntu 24.04 with Rust 1.91.1. Rust and the linker were provisioned in a dedicated WSL user cache because the distribution lacked a C compiler. Linux contributors and CI can use their regular system linker. No global settings or system packages were changed on the host.
 
 ## Differential evidence
 
 Each observation contains stdout, stderr and either an exit status or a Unix signal. Text and stderr use exact bytes. JSON ignores object member order while retaining array order, JSON types and numeric token distinctions. Input path, executable and snapshot identities are SHA-256 fingerprints of declared artifacts. They detect stale or accidentally modified evidence. The hashes provide integrity checks for a trusted local workflow. Users list interpreter dependencies or wrapper inputs in `inputs` when they need those files included in provenance.
+
+Fixture fingerprints describe regular files. Cases that depend on the fixture directory's absolute path or on empty directory topology need fresh evidence after relocation or topology changes. Generic holdout coverage checks case IDs and tool identities. The case study checks the separately authored corpus against its seal.
 
 Each captured stream has a configured byte limit and the number of concurrent jobs is bounded. Reference recording keeps its complete case observations in memory until the snapshot is written. Keep suites and output caps small enough to fit the machine.
 

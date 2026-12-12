@@ -102,6 +102,25 @@ fn times_out_when_a_live_process_closes_its_pipes() {
 }
 
 #[test]
+fn times_out_when_the_direct_child_changes_process_groups() {
+    let group = rustix::process::getpgrp().as_raw_nonzero().get();
+    let spec = RunSpec {
+        argv: [
+            "/usr/bin/python3".into(),
+            "-c".into(),
+            "import os, sys, time; os.setpgid(0, int(sys.argv[1])); time.sleep(4)".into(),
+            group.to_string().into(),
+        ]
+        .into(),
+        timeout: Duration::from_secs(1),
+        ..shell("")
+    };
+    let started = Instant::now();
+    assert_eq!(run(&spec).unwrap_err().kind(), "timeout");
+    assert!(started.elapsed() < Duration::from_secs(3));
+}
+
+#[test]
 fn pipe_held_by_a_descendant_is_subject_to_deadline_and_cleanup() {
     let pid_file = tempfile::NamedTempFile::new().unwrap();
     let mut spec = shell("sleep 10 & printf '%s\\n' \"$!\" > \"$1\"; exit 0");

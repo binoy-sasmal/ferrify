@@ -1,4 +1,4 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::thread;
 
 use anyhow::{Context, Result, ensure};
@@ -7,7 +7,9 @@ use serde::{Deserialize, Serialize};
 use crate::compare::compare;
 use crate::config::{Case, Config};
 use crate::evidence::Observation;
-use crate::provenance::{config_sha256, identity_sha256, read_checked, write_checked};
+use crate::provenance::{
+    config_sha256, identity_sha256, read_checked, require_executable, write_checked,
+};
 use crate::runner::run;
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -76,6 +78,7 @@ pub fn load_current(config: &Config) -> Result<ReferenceEvidence> {
         !config.cases.is_empty(),
         "no cases configured for verification"
     );
+    require_executable(Path::new(&config.reference_argv[0]))?;
     let evidence = read_checked(&snapshot_path(config))?;
     validate(config, &evidence)?;
     Ok(evidence)

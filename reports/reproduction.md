@@ -16,6 +16,6 @@ On 12 December 2026 a fresh local clone at `6140a1900a6f0691ff53d6a7951ba41355c9
 | Disclosed holdout replay | 39 digests and 22 frozen observations matched. Candidate passed 22/22 |
 | Seeded corpus | Seed and 240 fixture files reproduced. Candidate passed 120/120 |
 | Full benchmark and release gate | All three workloads passed output verification. Three warm-ups, 10 measured runs per side and workload. `gate` and `report` exited 0 |
-| GitHub Actions | Workflow configured. Hosted execution remains unrun |
+| GitHub Actions | Published `main` at `4c08075d96bec7a0048d919679a7d4a5c03cb2aa` subsequently passed [Linux CI](https://github.com/binoy-sasmal/ferrify/actions/runs/49000588820). |
 
 The benchmark fixture hashes were identical across checkouts. The rebuilt Python launcher has a different absolute virtual environment path, so each checkout records its own executable identity and evidence. The repeat measured 2.931× speedup and 62.97% lower median peak RSS on the primary 100k workload. See the [second run's 60 raw samples](reproduction-benchmarks.json).

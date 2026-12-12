@@ -1,0 +1,15 @@
+{
+  "published_baseline": "4c08075d96bec7a0048d919679a7d4a5c03cb2aa",
+  "binary_sha256": {
+    "csv-diff-rs": "66e7879d494e908ac61e76c2a272d904633b243f5998a9725c9283986dc917f4",
+    "ferrify": "c48beca8db1190606b4bfa85b6ab925bcefdc34425ca31f7e1106dea85f36dde"
+  },
+  "candidate_identity": "0d4330454de2d38bd158c6efa8b999b8a4d59f42769e292be845492e28f236b0",
+  "artifacts_sha256": {
+    "benchmarks.json": "1bde3be566a17e27d8d83a583a8f7d3ff99afe8fd46dcaac4b171ce3a8de3e13",
+    "gate.md": "25252954c0dbecd5fe0d514463b9797a9d18df6c2a480b4b554d9421f75b04e6",
+    "generated-verification.json": "868d91310aa4a5ce64a31c103dd92edede13283693636bdb1d3a8b8a9b94208b",
+    "holdout-replay-verification.json": "b3a15e155f7ee22ee2899be1c705545f2b5d7a4541d4a62d0ebb8131d6ec739d",
+    "public-verification.json": "a65c3d08308288afebc3bd3378ff677d3127bea7493511d8521df19ca328ea4d"
+  }
+}

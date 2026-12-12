@@ -6,6 +6,8 @@ Simon Willison's `csv-diff` 1.2 is the behavioral reference at commit `26903b74e
 
 Rust dependencies are listed and checksummed in [Cargo.lock](Cargo.lock). The Python reference and upstream test dependencies are listed with wheel checksums in the [case study lock](case-studies/csv-diff/requirements.lock).
 
+The current reference bootstrap uses the checksum-pinned pip wheel in [bootstrap.lock](case-studies/csv-diff/bootstrap.lock). The original installer pin in `upstream.lock` is preserved with the frozen oracle. The upstream pytest dependency is test-only. [Dependency audit](AUDIT.md)
+
 ## Workflow research
 
 The Ferrify skill uses the open Agent Skills format. The reference agent reviewed Rust Anything (MIT) and the rewrite-rs skills (BSD-3-Clause). Ferrify includes original workflow prose and implementation. [Agent Skills specification](https://agentskills.io/specification) · [Rust Anything](https://github.com/erkamyaman/rust-anything) · [rewrite-rs skills](https://github.com/rewrite-rs/skills)
