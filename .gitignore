@@ -1,0 +1,10 @@
+/target/
+/.local-dev/
+/skill-draft/
+/case-studies/csv-diff/.upstream/
+/case-studies/csv-diff/.venv/
+/case-studies/csv-diff/.bootstrap/
+/case-studies/csv-diff/results/
+/case-studies/csv-diff/benchmarks/data/
+/case-studies/csv-diff/benchmarks/results/
+__pycache__/

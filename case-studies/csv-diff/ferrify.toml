@@ -1,0 +1,318 @@
+schema_version = 1
+results_dir = "results"
+fixtures_dir = "cases"
+timeout_ms = 5000
+max_output_bytes = 8388608
+jobs = 2
+
+[reference]
+argv = [".venv/bin/csv-diff"]
+inputs = [
+    "upstream.lock",
+    "requirements.lock",
+    ".upstream/csv_diff/__init__.py",
+    ".upstream/csv_diff/cli.py",
+    ".venv/lib/python3.12/site-packages/csv_diff/__init__.py",
+    ".venv/lib/python3.12/site-packages/csv_diff/cli.py",
+    ".venv/lib/python3.12/site-packages/csv_diff-1.2.dist-info/METADATA",
+    ".venv/lib/python3.12/site-packages/click/core.py",
+    ".venv/lib/python3.12/site-packages/dictdiffer/__init__.py",
+]
+
+[candidate]
+argv = ["../../target/release/csv-diff-rs"]
+
+[environment]
+PATH = "/usr/bin:/bin"
+LC_ALL = "C.UTF-8"
+TZ = "UTC"
+PYTHONHASHSEED = "0"
+PYTHONDONTWRITEBYTECODE = "1"
+[[cases]]
+id = "one-row-change-json"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/changed.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "one-row-change-text"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/changed.csv", "--key=id"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "unchanged-json"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/base.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "unchanged-text"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/base.csv", "--key=id"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "added-order-json"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/added.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "removed-order-text"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/removed.csv", "--key=id"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "mixed-order-json"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/mixed.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "mixed-order-text"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/mixed.csv", "--key=id"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "reordered-headers"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/headers-reordered.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "reordered-headers-change-order"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/reordered-and-changed.csv", "--key=id"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "reordered-rows-no-change"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/rows-reordered.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "extra-trailing-field"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/trailing-extra.csv", "--key=id", "--format=csv", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "default-full-row-identity"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/mixed.csv", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "empty-key-default-text"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/changed.csv", "--key="]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "default-identical-duplicate-collapses"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/clean-duplicate.csv", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "last-duplicate-preserves-first-position"
+args = ["{{fixtures}}/duplicates-before.csv", "{{fixtures}}/duplicates-after.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "empty-values-and-distinct-keys"
+args = ["{{fixtures}}/empty-before.csv", "{{fixtures}}/empty-after.csv", "--key=id"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "columns-added"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/schema-add.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "columns-removed"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/schema-remove.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "column-replacement-with-row-changes"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/schema-replace.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "multiple-columns-text"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/schema-many.csv", "--key=id"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "tsv-auto"
+args = ["{{fixtures}}/tab-before.tsv", "{{fixtures}}/tab-after.tsv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "tsv-forced-quoted-tab-text"
+args = ["{{fixtures}}/tabs.csv", "{{fixtures}}/tabs-changed.csv", "--key=id", "--format", "tsv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "csv-tsv-auto-per-file"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/tab-after.tsv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "semicolon-auto"
+args = ["{{fixtures}}/semi-before.txt", "{{fixtures}}/semi-after.txt", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "quote-escape-and-multiline-csv"
+args = ["{{fixtures}}/quotes-before.csv", "{{fixtures}}/quotes-after.csv", "--key=id", "--format=csv", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "crlf-and-embedded-crlf"
+args = ["{{fixtures}}/crlf-before.csv", "{{fixtures}}/crlf-after.csv", "--key=id", "--format=csv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "unicode-keys-and-values"
+args = ["{{fixtures}}/unicode-before.csv", "{{fixtures}}/unicode-after.csv", "--key", "编号", "--format=csv", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "dotted-header-final-newline-optional"
+args = ["{{fixtures}}/dot-before.csv", "{{fixtures}}/dot-after.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "spaces-in-path-key-and-field-name"
+args = ["{{fixtures}}/space filename.csv", "{{fixtures}}/space header changed.csv", "--key", "animal id", "--format=csv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "auto-leading-space-sniff"
+args = ["{{fixtures}}/spaced-before.csv", "{{fixtures}}/spaced-after.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "key-changes-remove-and-add"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/key-renamed.csv", "--key=id", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "alternate-key-order"
+args = ["{{fixtures}}/other-key-before.csv", "{{fixtures}}/other-key-after.csv", "--key", "name", "--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "custom-count-labels"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/mixed.csv", "--key=id", "--singular", "tree", "--plural=trees"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "flags-before-and-between-files"
+args = ["--json", "{{fixtures}}/base.csv", "--key", "id", "{{fixtures}}/changed.csv", "--format=csv"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "help"
+args = ["--help"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "version"
+args = ["--version"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "missing-previous-argument"
+args = []
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "missing-current-argument"
+args = ["{{fixtures}}/base.csv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "missing-previous-file"
+args = ["absent-previous.csv", "{{fixtures}}/base.csv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "missing-current-file"
+args = ["{{fixtures}}/base.csv", "absent-current.csv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "directory-as-input"
+args = ["{{fixtures}}/base.csv", "."]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "dash-as-input"
+args = ["-", "{{fixtures}}/base.csv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "unknown-option"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/changed.csv", "--not-a-flag"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "invalid-format-option"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/changed.csv", "--format=pipe"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "missing-option-value"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/changed.csv", "--key"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "unexpected-extra-argument"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/changed.csv", "extra"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "flag-with-an-argument"
+args = ["{{fixtures}}/base.csv", "{{fixtures}}/changed.csv", "--json=yes"]
+stdout_mode = "exact"
+required = true
+

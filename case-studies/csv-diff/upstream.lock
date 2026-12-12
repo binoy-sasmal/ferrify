@@ -1,0 +1,13 @@
+repository = "https://github.com/simonw/csv-diff.git"
+tag = "1.2"
+commit = "26903b74eefcd65be761810f51b0e55c033bde66"
+package = "csv-diff"
+package_version = "1.2"
+license = "Apache-2.0"
+python_series = "3.12"
+python_observed = "3.12.3"
+
+[pip]
+version = "25.3"
+url = "https://files.pythonhosted.org/packages/44/3c/d717024885424591d5376220b5e836c2d5293ce2011523c9de23ff7bf068/pip-25.3-py3-none-any.whl"
+sha256 = "9655943313a94722b7774661c21049070f6bbb0a1516bf02f7c8d5d9201514cd"
