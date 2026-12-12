@@ -1,0 +1,4 @@
+id,station,phase,α,vanished,notes
+10,inlet,queued,A,C,first
+90,top,online,X,Y,second
+22,base,online,U,V,third

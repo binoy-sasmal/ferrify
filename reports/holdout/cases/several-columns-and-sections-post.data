@@ -1,0 +1,4 @@
+notes,cloud,station,id,done,phase
+first,s1,inlet,10,n,online
+new,s2,base,70,y,online
+third,s3,base,22,y,online

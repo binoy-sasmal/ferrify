@@ -1,0 +1,509 @@
+{
+  "schema_version": 1,
+  "sha256": "aa0c1662f84d18a10ee93eba7191b499f2442a1ca29b41d9f9760bf7c3184cde",
+  "content": {
+    "binding": {
+      "config_sha256": "343d7ef772984ce74f6b6a9f1a25d4de545ca8562523063d8fd3ddd8f6195bb6",
+      "reference_sha256": "b46c1a50dd2b311c3c3bda12a28f105a39d7a707adf6a25390e1cdd5fa557386",
+      "candidate_sha256": "2e4b3c3cf358c6ba505af39c2814fc222f49cf5f7e860b5ef01be09ea849a773",
+      "time_sha256": "3b11dec50514a8473e9f6efa7a34d584d0657538c09988f61b72d38ad4991a10"
+    },
+    "protocol": "Sequential, alternating order with warm caches. Full output is checked before timing and each sample is compared with that executable's preflight output. Monotonic wall nanoseconds span GNU time launch through reaping, including CLI startup and overlapping pipe capture. Exit polling can add up to one 1 ms polling interval plus scheduling delay. Peak RSS is GNU time %M in KiB for the command, with the Linux inherited RSS floor for small processes. The metric does not sum concurrent process-tree memory.",
+    "host": {
+      "timestamp_unix_seconds": 1797092743,
+      "os": "Ubuntu 24.04.1 LTS",
+      "kernel": "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+      "cpu": "AMD Ryzen 7 7735HS with Radeon Graphics",
+      "logical_cpus": 16,
+      "memory_kib": 6940548,
+      "time_version": "time (GNU Time) UNKNOWN",
+      "time_package_version": "1.9-0.2build1"
+    },
+    "warmups": 3,
+    "runs": 10,
+    "primary_workload": "mixed-100k",
+    "environment": {
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TZ": "UTC"
+    },
+    "fixtures": {
+      "manifest.json": {
+        "bytes": 1362,
+        "sha256": "e656f5bebfcc6a2b00abfe629c195d44fa032bb6ddafb754748666be0b6e1a6c"
+      },
+      "mixed-100k-after.csv": {
+        "bytes": 7373038,
+        "sha256": "8a31d86a8c2bf893b442a66bb084c4e3e88a6bf7bdc0c216dea09aca4d7f9c78"
+      },
+      "mixed-100k-before.csv": {
+        "bytes": 7371933,
+        "sha256": "7e87eadcdf03fe11d3be7be9016a5cf99bbb014c462835d19501f49631648494"
+      },
+      "mixed-10k-after.csv": {
+        "bytes": 727257,
+        "sha256": "d17239f530c4e89507ee07ee74e5e1e19ad8df0981f7a952258937d69cf65a06"
+      },
+      "mixed-10k-before.csv": {
+        "bytes": 726940,
+        "sha256": "2b13d7a6dbf56a949e8b04f25802d99e78ab4fe123b60dc37918055ee81b11a9"
+      },
+      "unchanged-1k-after.csv": {
+        "bytes": 71785,
+        "sha256": "c0cbcce7853dcfee5e80ff73c4685d21ce1025ff23b1fe10c1c9513d458bd8f5"
+      },
+      "unchanged-1k-before.csv": {
+        "bytes": 71785,
+        "sha256": "c0cbcce7853dcfee5e80ff73c4685d21ce1025ff23b1fe10c1c9513d458bd8f5"
+      }
+    },
+    "workloads": [
+      {
+        "id": "unchanged-1k",
+        "required": true,
+        "stdout_mode": "json",
+        "reference_argv": [
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/../.venv/bin/csv-diff",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/unchanged-1k-before.csv",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/unchanged-1k-after.csv",
+          "--key=id",
+          "--format=csv",
+          "--json"
+        ],
+        "candidate_argv": [
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/../../../target/release/csv-diff-rs",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/unchanged-1k-before.csv",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/unchanged-1k-after.csv",
+          "--key=id",
+          "--format=csv",
+          "--json"
+        ],
+        "status": "passed",
+        "reference_output_sha256": "1d027a5f18adcccb008b634e50d1705c06a7e02e964919052565dbf97d90783e",
+        "candidate_output_sha256": "1d027a5f18adcccb008b634e50d1705c06a7e02e964919052565dbf97d90783e",
+        "differences": [],
+        "detail": null,
+        "samples": [
+          {
+            "iteration": 1,
+            "side": "reference",
+            "wall_ns": 528463699,
+            "peak_rss_kib": 19528
+          },
+          {
+            "iteration": 1,
+            "side": "candidate",
+            "wall_ns": 28505611,
+            "peak_rss_kib": 2680
+          },
+          {
+            "iteration": 2,
+            "side": "candidate",
+            "wall_ns": 25589340,
+            "peak_rss_kib": 2696
+          },
+          {
+            "iteration": 2,
+            "side": "reference",
+            "wall_ns": 475248261,
+            "peak_rss_kib": 19448
+          },
+          {
+            "iteration": 3,
+            "side": "reference",
+            "wall_ns": 538297183,
+            "peak_rss_kib": 19648
+          },
+          {
+            "iteration": 3,
+            "side": "candidate",
+            "wall_ns": 23534492,
+            "peak_rss_kib": 2656
+          },
+          {
+            "iteration": 4,
+            "side": "candidate",
+            "wall_ns": 24024226,
+            "peak_rss_kib": 2668
+          },
+          {
+            "iteration": 4,
+            "side": "reference",
+            "wall_ns": 467815264,
+            "peak_rss_kib": 19460
+          },
+          {
+            "iteration": 5,
+            "side": "reference",
+            "wall_ns": 474537893,
+            "peak_rss_kib": 19984
+          },
+          {
+            "iteration": 5,
+            "side": "candidate",
+            "wall_ns": 21900549,
+            "peak_rss_kib": 2696
+          },
+          {
+            "iteration": 6,
+            "side": "candidate",
+            "wall_ns": 21191777,
+            "peak_rss_kib": 2680
+          },
+          {
+            "iteration": 6,
+            "side": "reference",
+            "wall_ns": 538401740,
+            "peak_rss_kib": 19640
+          },
+          {
+            "iteration": 7,
+            "side": "reference",
+            "wall_ns": 511578282,
+            "peak_rss_kib": 19520
+          },
+          {
+            "iteration": 7,
+            "side": "candidate",
+            "wall_ns": 22294042,
+            "peak_rss_kib": 2724
+          },
+          {
+            "iteration": 8,
+            "side": "candidate",
+            "wall_ns": 20730298,
+            "peak_rss_kib": 2712
+          },
+          {
+            "iteration": 8,
+            "side": "reference",
+            "wall_ns": 460263402,
+            "peak_rss_kib": 19560
+          },
+          {
+            "iteration": 9,
+            "side": "reference",
+            "wall_ns": 461066328,
+            "peak_rss_kib": 19708
+          },
+          {
+            "iteration": 9,
+            "side": "candidate",
+            "wall_ns": 21788357,
+            "peak_rss_kib": 2680
+          },
+          {
+            "iteration": 10,
+            "side": "candidate",
+            "wall_ns": 21468307,
+            "peak_rss_kib": 2704
+          },
+          {
+            "iteration": 10,
+            "side": "reference",
+            "wall_ns": 463279106,
+            "peak_rss_kib": 19504
+          }
+        ]
+      },
+      {
+        "id": "mixed-10k",
+        "required": true,
+        "stdout_mode": "json",
+        "reference_argv": [
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/../.venv/bin/csv-diff",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/mixed-10k-before.csv",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/mixed-10k-after.csv",
+          "--key=id",
+          "--format=csv",
+          "--json"
+        ],
+        "candidate_argv": [
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/../../../target/release/csv-diff-rs",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/mixed-10k-before.csv",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/mixed-10k-after.csv",
+          "--key=id",
+          "--format=csv",
+          "--json"
+        ],
+        "status": "passed",
+        "reference_output_sha256": "423ddf6d56375964d498453dd1e13d250dd295ec352699e78789357eb8a9d8bf",
+        "candidate_output_sha256": "d6dd930717817ae53191ecae4d09f431bc800ee345a76c8965443f23721c1e75",
+        "differences": [],
+        "detail": null,
+        "samples": [
+          {
+            "iteration": 1,
+            "side": "reference",
+            "wall_ns": 535231956,
+            "peak_rss_kib": 33704
+          },
+          {
+            "iteration": 1,
+            "side": "candidate",
+            "wall_ns": 56460828,
+            "peak_rss_kib": 8260
+          },
+          {
+            "iteration": 2,
+            "side": "candidate",
+            "wall_ns": 58520196,
+            "peak_rss_kib": 8288
+          },
+          {
+            "iteration": 2,
+            "side": "reference",
+            "wall_ns": 553514193,
+            "peak_rss_kib": 33788
+          },
+          {
+            "iteration": 3,
+            "side": "reference",
+            "wall_ns": 566617110,
+            "peak_rss_kib": 33544
+          },
+          {
+            "iteration": 3,
+            "side": "candidate",
+            "wall_ns": 61570331,
+            "peak_rss_kib": 8184
+          },
+          {
+            "iteration": 4,
+            "side": "candidate",
+            "wall_ns": 60976687,
+            "peak_rss_kib": 8256
+          },
+          {
+            "iteration": 4,
+            "side": "reference",
+            "wall_ns": 563217767,
+            "peak_rss_kib": 33916
+          },
+          {
+            "iteration": 5,
+            "side": "reference",
+            "wall_ns": 549139150,
+            "peak_rss_kib": 33736
+          },
+          {
+            "iteration": 5,
+            "side": "candidate",
+            "wall_ns": 58668861,
+            "peak_rss_kib": 8428
+          },
+          {
+            "iteration": 6,
+            "side": "candidate",
+            "wall_ns": 62517948,
+            "peak_rss_kib": 8300
+          },
+          {
+            "iteration": 6,
+            "side": "reference",
+            "wall_ns": 564993844,
+            "peak_rss_kib": 34016
+          },
+          {
+            "iteration": 7,
+            "side": "reference",
+            "wall_ns": 583238266,
+            "peak_rss_kib": 33648
+          },
+          {
+            "iteration": 7,
+            "side": "candidate",
+            "wall_ns": 60571613,
+            "peak_rss_kib": 8160
+          },
+          {
+            "iteration": 8,
+            "side": "candidate",
+            "wall_ns": 57150406,
+            "peak_rss_kib": 8316
+          },
+          {
+            "iteration": 8,
+            "side": "reference",
+            "wall_ns": 582647611,
+            "peak_rss_kib": 33532
+          },
+          {
+            "iteration": 9,
+            "side": "reference",
+            "wall_ns": 587015529,
+            "peak_rss_kib": 33668
+          },
+          {
+            "iteration": 9,
+            "side": "candidate",
+            "wall_ns": 60977537,
+            "peak_rss_kib": 8304
+          },
+          {
+            "iteration": 10,
+            "side": "candidate",
+            "wall_ns": 60048495,
+            "peak_rss_kib": 8436
+          },
+          {
+            "iteration": 10,
+            "side": "reference",
+            "wall_ns": 555116875,
+            "peak_rss_kib": 33352
+          }
+        ]
+      },
+      {
+        "id": "mixed-100k",
+        "required": true,
+        "stdout_mode": "json",
+        "reference_argv": [
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/../.venv/bin/csv-diff",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/mixed-100k-before.csv",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/mixed-100k-after.csv",
+          "--key=id",
+          "--format=csv",
+          "--json"
+        ],
+        "candidate_argv": [
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/../../../target/release/csv-diff-rs",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/mixed-100k-before.csv",
+          "/mnt/d/Projects/ferrify/case-studies/csv-diff/benchmarks/data/mixed-100k-after.csv",
+          "--key=id",
+          "--format=csv",
+          "--json"
+        ],
+        "status": "passed",
+        "reference_output_sha256": "ad6b623195c3e01f9e97d534a2698f0b238f0c2cd4e80545a914da4175cdce80",
+        "candidate_output_sha256": "ff174f208384a540dc5b1d9a02dbba0c56f18777901c3a33f468616984ab6696",
+        "differences": [],
+        "detail": null,
+        "samples": [
+          {
+            "iteration": 1,
+            "side": "reference",
+            "wall_ns": 1365030660,
+            "peak_rss_kib": 173260
+          },
+          {
+            "iteration": 1,
+            "side": "candidate",
+            "wall_ns": 451264466,
+            "peak_rss_kib": 63960
+          },
+          {
+            "iteration": 2,
+            "side": "candidate",
+            "wall_ns": 455758312,
+            "peak_rss_kib": 64060
+          },
+          {
+            "iteration": 2,
+            "side": "reference",
+            "wall_ns": 1308663105,
+            "peak_rss_kib": 173336
+          },
+          {
+            "iteration": 3,
+            "side": "reference",
+            "wall_ns": 1494867120,
+            "peak_rss_kib": 173340
+          },
+          {
+            "iteration": 3,
+            "side": "candidate",
+            "wall_ns": 510712849,
+            "peak_rss_kib": 63992
+          },
+          {
+            "iteration": 4,
+            "side": "candidate",
+            "wall_ns": 457772817,
+            "peak_rss_kib": 64144
+          },
+          {
+            "iteration": 4,
+            "side": "reference",
+            "wall_ns": 1329145530,
+            "peak_rss_kib": 173228
+          },
+          {
+            "iteration": 5,
+            "side": "reference",
+            "wall_ns": 1377658976,
+            "peak_rss_kib": 173132
+          },
+          {
+            "iteration": 5,
+            "side": "candidate",
+            "wall_ns": 446764642,
+            "peak_rss_kib": 63960
+          },
+          {
+            "iteration": 6,
+            "side": "candidate",
+            "wall_ns": 456790755,
+            "peak_rss_kib": 63996
+          },
+          {
+            "iteration": 6,
+            "side": "reference",
+            "wall_ns": 1302960230,
+            "peak_rss_kib": 173084
+          },
+          {
+            "iteration": 7,
+            "side": "reference",
+            "wall_ns": 1323872802,
+            "peak_rss_kib": 173264
+          },
+          {
+            "iteration": 7,
+            "side": "candidate",
+            "wall_ns": 452141867,
+            "peak_rss_kib": 63856
+          },
+          {
+            "iteration": 8,
+            "side": "candidate",
+            "wall_ns": 453855039,
+            "peak_rss_kib": 64116
+          },
+          {
+            "iteration": 8,
+            "side": "reference",
+            "wall_ns": 1339113864,
+            "peak_rss_kib": 173136
+          },
+          {
+            "iteration": 9,
+            "side": "reference",
+            "wall_ns": 1322328595,
+            "peak_rss_kib": 172780
+          },
+          {
+            "iteration": 9,
+            "side": "candidate",
+            "wall_ns": 445502560,
+            "peak_rss_kib": 64048
+          },
+          {
+            "iteration": 10,
+            "side": "candidate",
+            "wall_ns": 457599171,
+            "peak_rss_kib": 63992
+          },
+          {
+            "iteration": 10,
+            "side": "reference",
+            "wall_ns": 1362587888,
+            "peak_rss_kib": 173144
+          }
+        ]
+      }
+    ]
+  }
+}

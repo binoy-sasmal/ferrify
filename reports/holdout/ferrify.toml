@@ -1,0 +1,162 @@
+schema_version = 1
+results_dir = "results"
+fixtures_dir = "cases"
+timeout_ms = 5000
+max_output_bytes = 8388608
+jobs = 2
+
+[reference]
+argv = ["../../case-studies/csv-diff/.venv/bin/csv-diff"]
+inputs = [
+    "../../case-studies/csv-diff/upstream.lock",
+    "../../case-studies/csv-diff/requirements.lock",
+    "../../case-studies/csv-diff/.upstream/csv_diff/__init__.py",
+    "../../case-studies/csv-diff/.upstream/csv_diff/cli.py",
+    "../../case-studies/csv-diff/.venv/lib/python3.12/site-packages/csv_diff/__init__.py",
+    "../../case-studies/csv-diff/.venv/lib/python3.12/site-packages/csv_diff/cli.py",
+    "../../case-studies/csv-diff/.venv/lib/python3.12/site-packages/csv_diff-1.2.dist-info/METADATA",
+    "../../case-studies/csv-diff/.venv/lib/python3.12/site-packages/click/core.py",
+    "../../case-studies/csv-diff/.venv/lib/python3.12/site-packages/dictdiffer/__init__.py",
+]
+
+[candidate]
+argv = ["../../target/release/csv-diff-rs"]
+
+[environment]
+PATH = "/usr/bin:/bin"
+LC_ALL = "C.UTF-8"
+TZ = "UTC"
+PYTHONHASHSEED = "0"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[[cases]]
+id = "inventory-order"
+args = ["{{fixtures}}/inventory-order-pre.data","{{fixtures}}/inventory-order-post.data","--key=slot","--format=csv","--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "reading-full-row"
+args = ["{{fixtures}}/reading-full-row-pre.data","{{fixtures}}/reading-full-row-post.data","--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "sample-turnover-schema"
+args = ["{{fixtures}}/sample-turnover-schema-pre.data","{{fixtures}}/sample-turnover-schema-post.data","--key","sample","--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "several-columns-and-sections"
+args = ["{{fixtures}}/several-columns-and-sections-pre.data","{{fixtures}}/several-columns-and-sections-post.data","--format=csv","--key=id","--singular=station","--plural=stations"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "decoded-comma-cells"
+args = ["{{fixtures}}/decoded-comma-cells-pre.data","{{fixtures}}/decoded-comma-cells-post.data","--key=code","--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "tab-index"
+args = ["{{fixtures}}/tab-index-pre.data","{{fixtures}}/tab-index-post.data","--key=ref","--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "semicolon-quoted-extremes"
+args = ["{{fixtures}}/semicolon-quoted-extremes-pre.data","{{fixtures}}/semicolon-quoted-extremes-post.data","--json","--key=token"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "independent-sniff-results"
+args = ["{{fixtures}}/independent-sniff-results-pre.data","{{fixtures}}/independent-sniff-results-post.data","--key=shipment","--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "quoted-crlf-contents"
+args = ["{{fixtures}}/quoted-crlf-contents-pre.data","{{fixtures}}/quoted-crlf-contents-post.data","--key","ref","--format=csv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "explicit-leading-space"
+args = ["{{fixtures}}/explicit-leading-space-pre.data","{{fixtures}}/explicit-leading-space-post.data","--format=csv","--key=item","--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "dotted-and-space-fields"
+args = ["{{fixtures}}/dotted-and-space-fields-pre.data","{{fixtures}}/dotted-and-space-fields-post.data","--key","item no.","--format=csv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "plural-removals-only"
+args = ["{{fixtures}}/plural-removals-only-pre.data","{{fixtures}}/plural-removals-only-post.data","--key=serial","--singular=éclairage","--plural=éclairages"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "default-empty-key-semantics"
+args = ["{{fixtures}}/default-empty-key-semantics-pre.data","{{fixtures}}/default-empty-key-semantics-post.data","--key=","--format=csv","--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "equivalent-text-encoding"
+args = ["{{fixtures}}/equivalent-text-encoding-pre.data","{{fixtures}}/equivalent-text-encoding-post.data","--key=id","--format=csv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "nonascii-numeric-string-key"
+args = ["{{fixtures}}/nonascii-numeric-string-key-pre.data","{{fixtures}}/nonascii-numeric-string-key-post.data","--key","标识","--format","csv","--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "extra-trailing-value"
+args = ["{{fixtures}}/extra-trailing-value-pre.data","{{fixtures}}/extra-trailing-value-post.data","--key","account","--format","csv","--json"]
+stdout_mode = "json"
+required = true
+
+[[cases]]
+id = "quoted-tsv-text"
+args = ["{{fixtures}}/quoted-tsv-text-pre.data","{{fixtures}}/quoted-tsv-text-post.data","--key=batch","--format=tsv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "unrecognised-close-option"
+args = ["{{fixtures}}/inventory-order-pre.data","{{fixtures}}/inventory-order-post.data","--josn"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "format-case-sensitive"
+args = ["{{fixtures}}/inventory-order-pre.data","{{fixtures}}/inventory-order-post.data","--format=CSV"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "missing-label-value"
+args = ["{{fixtures}}/inventory-order-pre.data","{{fixtures}}/inventory-order-post.data","--plural"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "missing-second-path"
+args = ["{{fixtures}}/inventory-order-pre.data","results (missing).csv"]
+stdout_mode = "exact"
+required = true
+
+[[cases]]
+id = "empty-label-default"
+args = ["{{fixtures}}/empty-label-default-pre.data","{{fixtures}}/empty-label-default-post.data","--key=bed","--singular=","--plural="]
+stdout_mode = "exact"
+required = true

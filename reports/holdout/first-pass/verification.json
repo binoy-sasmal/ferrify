@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "sha256": "b648c3bdba2e36c9c95de467447d62be69e47754daf3bedc0740306180623ad8",
+  "content": {
+    "snapshot_sha256": "8c6b0201d042cc444e4cd8f9e915f3fff25ab164b5883a51524092df9d493872",
+    "candidate_sha256": "2e4b3c3cf358c6ba505af39c2814fc222f49cf5f7e860b5ef01be09ea849a773",
+    "cases": [
+      {
+        "id": "inventory-order",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "6a6ed875a2a142c7e3b535de20e7e7578f7bbeadb5e4e9e1820ff029c92fccbc",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "reading-full-row",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "1694139c4eab7fa6d1d071f30b7dee54b4fc11eda2c9233bef72e65aa950f5b7",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "sample-turnover-schema",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "bdc08cfdab6d4ae340b86724055d9d91ff2905420b7c21802e5ba5373c9c6d65",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "several-columns-and-sections",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "9c7d34de7f0020498a8f0c74992942e98a9e93b40c12123df7051caee5ffcb75",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "decoded-comma-cells",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "97043fcbfa4b1a1e1b16782b6e0aee6221da69c98bc85367b8a6da0c8e020cf7",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "tab-index",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "84f48854076b67e7114ad30e865673022ca5bc5996d9d8aa09c58977f4e7e97c",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "semicolon-quoted-extremes",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "78e48d594121c122005729ad56952c89b45c29abe8cca64c83d18451b2875a48",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "independent-sniff-results",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "bd70ea394d1d050b570b217d532b124b7295ff89ca389fb55b4185865afa0493",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "quoted-crlf-contents",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "7193bc10a814ebd0cc953eff5239c4ce1fe0a090e9ca58974a9536f693b8a640",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "explicit-leading-space",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "2c14f3ad1c8283fdbd941c7df74dfe77e39d3c594f3272c511c9848e3ed1d0b5",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "dotted-and-space-fields",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "c5396e9b334ffb489623d9ad33276649dd98d57c8ef157120208d1aae9cd52b0",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "plural-removals-only",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "b8b77ce6128d4e2a9d1bfeaf03130ead685ec65e938d40f09acf9ffdbc7f8dbb",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "default-empty-key-semantics",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "702751587fea06a8c9e94e72b74c243233de455b24f6028c4ccde765c7308e00",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "equivalent-text-encoding",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "caa281a83f68b12235c9a97f3c1f00f23841f1dfa7a6edc7c4b5af47da4d3495",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "nonascii-numeric-string-key",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "25ca48b4278204bdb09ee379199abf1e813755ac6b7e2c44dd2bff3b1a5d6138",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "extra-trailing-value",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "87fd9d4fc4a36ffdf8b6151a743d53ec9443db907406795db9eac387649b430b",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "quoted-tsv-text",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "6babe74c5ed5117495f499a1c167e96f707ed44bfbcf421c2fe531c2dfdb213d",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "unrecognised-close-option",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "00654a85e7c1930bfe5007c0386fffe6c13eb02ec321e05f1a32000f3ef68add",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "format-case-sensitive",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "fa5e4ad4649396528e5172e88e87b47fe0996e220364a292bdcab642a80f7a0c",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "missing-label-value",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "d7b7db8e94cfaa263d9d6cedf51f6d7cc8bdf585d5ee190e6f2a0804d613bd80",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "missing-second-path",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "8ab1994fd993b8c9fb2bd0850338079390c05463457f7fa2566b5e47b43ec924",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "empty-label-default",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "bc84a2adef8e8de99a67c179d040fb9e956223b9ba86402b8df21c555bd1b159",
+        "differences": [],
+        "detail": null
+      }
+    ]
+  }
+}
