@@ -1,0 +1,35 @@
+name: Linux CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Check formatting and lint
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Test and build release binaries
+        run: |
+          cargo test --workspace --locked
+          cargo build --workspace --release --locked
+      - name: Verify the independent stdin example
+        run: |
+          config="$RUNNER_TEMP/ferrify-smoke/ferrify.toml"
+          target/release/ferrify init --config "$config"
+          target/release/ferrify record --config "$config"
+          target/release/ferrify verify --config "$config"
+      - name: Replay the frozen csv-diff oracle and verify the port
+        env:
+          PYTHON: python3.12
+        run: |
+          bash scripts/bootstrap-reference.sh
+          python3.12 scripts/check-reference-freeze.py
+          config=case-studies/csv-diff/ferrify.toml
+          target/release/ferrify record --config "$config"
+          target/release/ferrify verify --config "$config"

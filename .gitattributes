@@ -1,2 +1,3 @@
 * text=auto eol=lf
 case-studies/csv-diff/cases/** -text
+reports/holdout/cases/** -text

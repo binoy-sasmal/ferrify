@@ -7,4 +7,8 @@
 /case-studies/csv-diff/results/
 /case-studies/csv-diff/benchmarks/data/
 /case-studies/csv-diff/benchmarks/results/
+/case-studies/csv-diff/generated/ferrify.toml
+/case-studies/csv-diff/generated/fixtures/
+/case-studies/csv-diff/generated/results/
+/reports/holdout/results/
 __pycache__/

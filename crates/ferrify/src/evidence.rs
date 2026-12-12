@@ -2,7 +2,7 @@ use std::fs::{File, create_dir_all};
 use std::io::{BufReader, Write};
 use std::path::Path;
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, ensure};
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use tempfile::NamedTempFile;
 
@@ -53,6 +53,14 @@ pub fn write_artifact(
 }
 
 pub fn read_json<T: DeserializeOwned>(path: &Path) -> Result<T> {
+    let metadata = path
+        .metadata()
+        .with_context(|| format!("stat {}", path.display()))?;
+    ensure!(
+        metadata.is_file(),
+        "evidence must be a regular file: {}",
+        path.display()
+    );
     let file = File::open(path).with_context(|| format!("open {}", path.display()))?;
     serde_json::from_reader(BufReader::new(file))
         .with_context(|| format!("parse {}", path.display()))

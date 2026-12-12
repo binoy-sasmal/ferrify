@@ -105,6 +105,11 @@ impl Config {
         let path = path
             .canonicalize()
             .with_context(|| format!("resolve config {}", path.display()))?;
+        ensure!(
+            path.is_file(),
+            "config must be a regular file: {}",
+            path.display()
+        );
         let source = fs::read_to_string(&path)?;
         let raw: RawConfig =
             toml::from_str(&source).with_context(|| format!("parse {}", path.display()))?;

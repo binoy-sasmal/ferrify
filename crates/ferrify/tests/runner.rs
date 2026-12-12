@@ -142,7 +142,13 @@ fn assert_descendant_terminated(pid_file: &Path) {
                     return;
                 }
             }
-            Err(error) if error.kind() == std::io::ErrorKind::NotFound => return,
+            // Procfs can report ESRCH if the process exits between open and read.
+            Err(error)
+                if error.kind() == std::io::ErrorKind::NotFound
+                    || error.raw_os_error() == Some(rustix::io::Errno::SRCH.raw_os_error()) =>
+            {
+                return;
+            }
             Err(error) => panic!("checking descendant {pid}: {error}"),
         }
         assert!(Instant::now() < deadline, "descendant {pid} survived");

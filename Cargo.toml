@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/ferrify"]
+members = ["crates/ferrify", "case-studies/csv-diff/port"]
 resolver = "3"
 
 [workspace.package]

@@ -1,0 +1,58 @@
+# Ferrify
+
+**Ferrify. Verify. Optimise.**
+
+Ferrify is a Linux CLI and portable agent skill for verifying native Rust migrations. It records observable behavior from the original executable, finds differences in a candidate and measures runtime and peak RSS on workloads whose outputs match. The [csv-diff case study](case-studies/csv-diff/COMPATIBILITY.md) ports a scoped subset of Simon Willison's Python CLI.
+
+## Install and try
+
+Use Linux x86-64 or WSL2 with a C linker and Rustup. The repository pins Rust 1.91.1. From the repository root:
+
+```bash
+cargo install --locked --path crates/ferrify
+demo=$(mktemp -d)
+ferrify init --config "$demo/ferrify.toml"
+ferrify record --config "$demo/ferrify.toml"
+ferrify verify --config "$demo/ferrify.toml"
+ferrify gate --config "$demo/ferrify.toml"
+ferrify report --config "$demo/ferrify.toml"
+```
+
+The example sends identical stdin to `/usr/bin/cat` and `/usr/bin/tee`. Results appear under `$demo/ferrify-results`. For your own migration, replace the explicit executable paths and case arguments. Use `{{fixtures}}` for file operands. Keep one fixture directory per split. `record` refuses to overwrite an existing snapshot. Use a fresh results directory for a new contract.
+
+| Command | Behavior |
+| --- | --- |
+| `init` | Write a sample config and stdin case |
+| `record` | Capture the original twice per case and reject unstable outputs |
+| `verify` | Compare exit or signal, stdout and stderr. Write per-case JSON evidence |
+| `bench` | Verify each workload, then sample wall time and peak RSS sequentially |
+| `gate` | Validate current required evidence. Supply both supplemental configs for the case study release gate |
+| `report` | Generate Markdown and JSON summaries from current evidence |
+
+Exit statuses are `0` for success, `1` for a failed comparison or gate, and `2` for invalid input, stale or missing evidence, unsupported platform or an infrastructure failure. The [case-study config](case-studies/csv-diff/ferrify.toml) shows both comparator modes. Text and stderr use exact bytes. JSON comparison ignores object key order, preserves array order and rejects duplicate keys or malformed JSON.
+
+## Use the agent skill
+
+In Codex, invoke `$ferrify` from this repository or explicitly ask the agent to read and follow `.agents/skills/ferrify/SKILL.md`. Agents that use the Agent Skills format can load that directory. The skill has a migration template and verification and benchmarking references. Apply your local skill review before installing it in another discovery directory. [Ferrify skill](.agents/skills/ferrify/SKILL.md)
+
+## Reproduce the case study
+
+Install CPython 3.12 and use GNU `/usr/bin/time` for benchmarks. The original CLI bootstraps into a local virtual environment with hash-locked wheels. Run from a fresh checkout:
+
+```bash
+cargo build --workspace --release --locked
+bash scripts/bootstrap-reference.sh
+python3 scripts/check-reference-freeze.py
+public=case-studies/csv-diff/ferrify.toml
+bench=case-studies/csv-diff/benchmarks/ferrify.toml
+target/release/ferrify record --config "$public"
+target/release/ferrify verify --config "$public"
+python3 case-studies/csv-diff/benchmarks/generate.py
+target/release/ferrify bench --config "$bench" --warmups 3 --runs 10
+```
+
+The pinned original is `csv-diff` 1.2 at `26903b74eefcd65be761810f51b0e55c033bde66`. The 48 public cases cover CSV, TSV, scoped delimiter inference, keys and duplicate handling, text and structured JSON, schema changes, help, version and usage errors. Read the matrix for traceback exclusions and stretch options. [Compatibility contract](case-studies/csv-diff/COMPATIBILITY.md) · [Benchmark protocol](case-studies/csv-diff/benchmarks/README.md)
+
+## Architecture and limitations
+
+The runner launches explicit argument vectors, clears its environment, drains both output pipes and enforces a deadline and per-stream limits. It uses safe Linux process groups for cleanup. The config has a small explicit environment allowlist. Run trusted programs. Temporary working directories provide separate state, and filesystem side effects are outside the comparison contract. SHA-256 binds evidence to the config, fixture bytes, executables and declared input files. Interpreter internals and system libraries are outside the default fingerprint. A finite corpus supports the cases it exercises. [Architecture decisions](docs/decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
