@@ -4,7 +4,23 @@
 
 Ferrify is a Linux CLI and portable agent skill for verifying native Rust migrations. It records observable behavior from the original executable, finds differences in a candidate and measures runtime and peak RSS on workloads whose outputs match. The [csv-diff case study](case-studies/csv-diff/COMPATIBILITY.md) ports a scoped subset of Simon Willison's Python CLI.
 
-## Install and try
+## Audited results
+
+On the verified **100k-row mixed workload**, the Rust port ran **3.23× faster** and used **63.06% less median peak RSS** than the pinned Python reference.
+
+| Workload | Median wall time, Python → Rust | Median peak RSS, Python → Rust | Speedup |
+| --- | ---: | ---: | ---: |
+| 1k rows, unchanged | 587.6 → 27.1 ms | 19,676 → 2,678 KiB | 21.69× |
+| 10k rows, mixed | 726.6 → 72.6 ms | 33,754 → 8,268 KiB | 10.01× |
+| **100k rows, mixed** | **1,655.5 → 512.1 ms** | **173,266 → 64,010 KiB** | **3.23×** |
+
+The audited build passed **48/48 public**, **22/22 disclosed holdout replay**, and **120/120 seeded** cases. The original candidate’s independent first pass remains archived. The benchmark includes startup and verifies structurally equivalent full JSON output. It covers keyed CSV on one warm-cache Ubuntu WSL2 machine, with files on the Windows-mounted drive and ten measured runs per side per workload. [Release audit](AUDIT.md) · [Raw samples](reports/release-audit/benchmarks.json) · [Original holdout](reports/holdout/README.md)
+
+## Compatibility scope
+
+The Python reference is `csv-diff` 1.2 at `26903b74eefcd65be761810f51b0e55c033bde66`. The port covers CSV and TSV, scoped delimiter inference, keys and duplicate handling, row and column changes, exact text, structural JSON and selected help, version and usage diagnostics. JSON input, `--show-unchanged`, `--extra`, ambiguous dialects and Python traceback parity are outside the frozen scope. [Full compatibility matrix](case-studies/csv-diff/COMPATIBILITY.md)
+
+## Quick start
 
 Use Linux x86-64 or WSL2 with a C linker and Rustup. The repository pins Rust 1.91.1. Run these commands from the repository root.
 
@@ -30,6 +46,10 @@ The example sends identical stdin to `/usr/bin/cat` and `/usr/bin/tee`. Results 
 | `report` | Generate Markdown and JSON summaries from current evidence |
 
 Exit statuses are `0` for success, `1` for a failed comparison or gate, and `2` for invalid input, stale or missing evidence, unsupported platform or an infrastructure failure. The [case-study config](case-studies/csv-diff/ferrify.toml) shows both comparator modes. Text and stderr use exact bytes. JSON comparison ignores object key order, preserves array order and rejects duplicate keys or malformed JSON.
+
+## Architecture
+
+Ferrify records the original executable as a reference, compares the candidate’s termination and output, then benchmarks matching workloads. The gate checks the saved evidence, which SHA-256 binds to the config, fixture files, executables and declared inputs. The Linux runner launches explicit argument vectors, clears its environment, drains both output pipes and enforces a deadline and per-stream limits using safe process-group APIs. Run trusted programs. Re-record after relocating path-sensitive fixtures or changing empty directories used by tests. [Architecture decisions](docs/decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Use the agent skill
 
@@ -57,9 +77,7 @@ target/release/ferrify gate --config "$public" --holdout-config "$holdout" --ben
 target/release/ferrify report --config "$public" --holdout-config "$holdout" --benchmark-config "$bench"
 ```
 
-The pinned original is `csv-diff` 1.2 at `26903b74eefcd65be761810f51b0e55c033bde66`. The 48 public cases cover CSV, TSV, scoped delimiter inference, keys and duplicate handling, text and structured JSON, schema changes, help, version and usage errors. Read the matrix for traceback exclusions and stretch options. [Compatibility contract](case-studies/csv-diff/COMPATIBILITY.md) · [Benchmark protocol](case-studies/csv-diff/benchmarks/README.md)
-
-The original independent holdout run remains archived with its seal. The commands above replay the now-disclosed suite and generate fresh operational evidence for a new build. [Holdout evidence](reports/holdout/README.md)
+The commands above replay the now-disclosed holdout and generate fresh evidence for a new build. [Holdout seal](reports/holdout/README.md) · [Benchmark protocol](case-studies/csv-diff/benchmarks/README.md)
 
 Reproduce the supplemental seeded split from the same checkout with the original already set up.
 
@@ -70,18 +88,6 @@ target/release/ferrify record --config "$generated"
 target/release/ferrify verify --config "$generated"
 ```
 
-## Results
+## Paired agent experiment
 
-The audited release candidate passed **48/48 public**, **22/22 disclosed holdout replay** and **120/120 seeded** cases. Its release gate passed with full structural JSON comparison and 10 measured runs per side on all three workloads. The original candidate’s independent first pass remains archived. [Release audit](AUDIT.md) · [Original holdout](reports/holdout/README.md)
-
-| Workload | Median wall time, Python → Rust | Median peak RSS, Python → Rust | Speedup |
-| --- | ---: | ---: | ---: |
-| 1k rows, unchanged | 587.6 → 27.1 ms | 19,676 → 2,678 KiB | 21.69× |
-| 10k rows, mixed | 726.6 → 72.6 ms | 33,754 → 8,268 KiB | 10.01× |
-| **100k rows, mixed** | **1,655.5 → 512.1 ms** | **173,266 → 64,010 KiB** | **3.23×** |
-
-The primary workload used **63.06% lower median peak RSS**. These measurements include startup and structurally equivalent full JSON output. They describe keyed CSV workloads on one warm-cache Ubuntu WSL2 machine with files on the Windows-mounted drive. [Audited gate report](reports/release-audit/gate.md) · [Audited raw samples](reports/release-audit/benchmarks.json) · [Historical results](reports/README.md) · [Release notes](RELEASE_NOTES.md)
-
-## Architecture and limitations
-
-The runner launches explicit argument vectors, clears its environment, drains both output pipes and enforces a deadline and per-stream limits. It uses safe Linux process-group APIs for cleanup. Run trusted programs. SHA-256 binds evidence to the config, fixture files, executables and declared inputs. Re-record after relocating path-sensitive fixtures or changing empty directories used by tests. A finite corpus supports the cases it exercises. [Architecture decisions](docs/decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Release audit](AUDIT.md)
+The original Ferrify-assisted and baseline agents produced separate Rust ports. Both passed the same 48 public and 22 holdout cases. On the 100k workload, the original assisted binary measured 454.81 ms and 63,994 KiB, and the baseline measured 576.94 ms and 72,432 KiB. These were separate benchmark sessions for one pair, with different implementations, workflows and timing boundaries. The measurements describe the two binaries and cannot isolate the effect of using Ferrify. [Experiment report](reports/agent-experiment/README.md) · [Release notes](RELEASE_NOTES.md)

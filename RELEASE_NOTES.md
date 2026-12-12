@@ -9,6 +9,8 @@ The audit fixed timeout handling when a direct child changes process groups, rej
 
 Run the CLI on Linux x86-64 or WSL2. Case matching covers the declared CSV and TSV behavior, including representative exact diagnostics. JSON input, `--show-unchanged`, `--extra`, ambiguous dialects and Python traceback parity remain outside the case study. [Compatibility contract](case-studies/csv-diff/COMPATIBILITY.md)
 
-The project is Apache-2.0. All 31 Rust tests, formatting, Clippy, and the locked release build passed locally on the audited candidate. Hosted Linux CI passed on the published baseline `4c08075`. [Hosted run](https://github.com/binoy-sasmal/ferrify/actions/runs/49000588820) · [Reproduction commands](README.md) · [Migration trace](case-studies/csv-diff/MIGRATION.md)
+The project is Apache-2.0. All 31 Rust tests, formatting, Clippy, and the locked release build passed on the audited candidate. [Reproduction commands](README.md) · [Migration trace](case-studies/csv-diff/MIGRATION.md)
+
+The frozen lock records pytest 8.3.5 for optional upstream tests. The Rust binaries, oracle replay and benchmarks run without invoking pytest. The upstream suite also passed 24/24 with patched pytest 9.0.3 in a separate environment. [Security disposition](AUDIT.md#pytest-advisory-and-release-exposure) · [Reviewed advisory](https://github.com/advisories/GHSA-6w46-j5rx-g56g)
 
 The original clean-checkout run reproduced all gates and measured a 2.93× speedup and 62.97% lower median peak RSS on the primary workload. The historical paired experiment scored both original implementations at 48/48 public and 22/22 holdout. [Original reproduction results](reports/reproduction.md) · [Paired experiment](reports/agent-experiment/README.md)
