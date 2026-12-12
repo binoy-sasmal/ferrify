@@ -1,0 +1,6 @@
+/.bootstrap/
+/.upstream/
+/.venv/
+/results/
+/benchmarks/data/
+/benchmarks/results/
