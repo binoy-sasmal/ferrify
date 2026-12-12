@@ -9,4 +9,6 @@ pub mod provenance;
 pub mod record;
 pub mod report;
 pub mod runner;
+pub mod setup;
 pub mod verify;
+pub mod workflow;

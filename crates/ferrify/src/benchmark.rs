@@ -393,6 +393,15 @@ fn collect_samples(
 }
 
 pub fn bench(config: &Config, warmups: usize, runs: usize) -> Result<i32> {
+    run_bench(config, warmups, runs, true)
+}
+
+pub(crate) fn run_bench(
+    config: &Config,
+    warmups: usize,
+    runs: usize,
+    progress: bool,
+) -> Result<i32> {
     ensure!(cfg!(target_os = "linux"), "benchmarking requires Linux");
     ensure!(
         !config.workloads.is_empty(),
@@ -410,9 +419,11 @@ pub fn bench(config: &Config, warmups: usize, runs: usize) -> Result<i32> {
         .iter()
         .map(|workload| {
             let result = measure(config, workload, warmups, runs);
-            println!("Benchmark {} {:?}", result.id, result.status);
-            if let Some(detail) = &result.detail {
-                eprintln!("{}: {detail}", result.id);
+            if progress {
+                println!("Benchmark {} {:?}", result.id, result.status);
+                if let Some(detail) = &result.detail {
+                    eprintln!("{}: {detail}", result.id);
+                }
             }
             result
         })
@@ -431,7 +442,9 @@ pub fn bench(config: &Config, warmups: usize, runs: usize) -> Result<i32> {
     validate(config, &evidence)?;
     let path = evidence_path(config);
     write_checked(&path, &evidence, true)?;
-    println!("Benchmark evidence {}", path.display());
+    if progress {
+        println!("Benchmark evidence {}", path.display());
+    }
     Ok(evidence.exit_code())
 }
 

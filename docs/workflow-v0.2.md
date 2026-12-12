@@ -1,0 +1,42 @@
+# Workflow controller
+
+```mermaid
+flowchart LR
+    Host[Codex or Claude Code root] -->|Native delegation| Worker[Specialised host subagent]
+    Worker -->|Artifact-backed handoff| Host
+    Host -->|Claim and submit| Controller[Rust workflow controller]
+    Controller -->|Record, verify, benchmark, gate| Engine[Audited execution engine]
+    Controller -->|Atomic checkpoint and events| Evidence[Run directory]
+```
+
+For `migration.toml`, use workspace-relative paths for the engine configs. The existing [verification config](../case-studies/strip-tags/public.toml) and [benchmark config](../case-studies/strip-tags/benchmarks/ferrify.toml) illustrate the engine schemas. Before implementation, ask an independent evaluator to prepare its own required cases, and record its commitment with `ferrify workflow fingerprint --config evaluator/holdout.toml`. Run this from the workspace that will own the evidence, or its evaluator-controlled equivalent.
+
+```toml
+schema_version = 1
+run_id = "example-codex"
+host = "codex"  # or claude-code
+source_revision = "868072957a9502a741b1ca947a992a988f58dc2e"
+public_config = "case-studies/strip-tags/public.toml"
+benchmark_config = "case-studies/strip-tags/benchmarks/ferrify.toml"
+# Set both holdout_config and holdout_commitment for final acceptance.
+minimum_speedup = 1.5
+minimum_rss_reduction_pct = 25.0
+max_repairs = 3
+max_optimisations = 2
+```
+
+```bash
+mkdir -p local-runs
+ferrify workflow init --config migration.toml --run local-runs/demo
+ferrify workflow next --run local-runs/demo
+ferrify workflow claim --run local-runs/demo --task analyze-001
+ferrify workflow submit --run local-runs/demo --result handoffs/analysis.json
+ferrify workflow status --run local-runs/demo
+ferrify workflow history --run local-runs/demo
+```
+
+Pass the claimed JSON to the matching worker with only its allowed scope. The `submit` result is a versioned handoff with a hash for each referenced artifact. The analyst's handoff references a separate `analysis.json` with `source_revision`, `scope`, `license`, and `plan` strings. A reviewer’s `review.json` carries the frozen `candidate_id` and `findings` array. Findings carry `severity`, `resolved`, and `detail`. A `passed` handoff requests validation. The controller performs the acceptance commands and records its own evidence. [Handoff contract](../skills/ferrify-migration/references/handoffs.md)
+
+Only one task can claim a run at a time. The checkpoint uses an exclusive OS file lock and atomic replacement. An interrupted writer must stop before `ferrify workflow resume --run local-runs/demo --abandon 'host session stopped'` frees the claim. The controller enforces its own deadlines and attempt counts. The host controls worker termination. Keep the failed run and its first-pass evidence if the evaluation has started. A disclosed holdout needs a fresh evaluator commitment for a new independent attempt.
+
+The contract hashes the pinned public cases, comparator, oracle observations and workload inputs. It records the evaluator's commitment even when the evaluator keeps the files outside the candidate workspace. Deliver the committed holdout to its configured path only after candidate freeze. Review and finalization check it against that commitment. Candidate identity covers the configured executable and declared inputs. A trusted orchestrator and independent reviewer still inspect the declared provenance, dependencies and native build. Paths, locks, hashes and role instructions enforce workflow checks within the local trust boundary. Separate worktrees keep working files apart. Use OS-level isolation or separately controlled environments for stronger holdout access control, and disclose when a holdout is private by convention.

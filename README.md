@@ -2,9 +2,21 @@
 
 **Ferrify. Verify. Optimise.**
 
-Ferrify is a Linux CLI and portable agent skill for verifying native Rust migrations. It records observable behavior from the original executable, finds differences in a candidate and measures runtime and peak RSS on workloads whose outputs match. The [csv-diff case study](case-studies/csv-diff/COMPATIBILITY.md) ports a scoped subset of Simon Willison's Python CLI.
+Ferrify is a Linux CLI and portable agent skill for verifying native Rust migrations. It records observable behavior from the original executable, finds differences in a candidate and measures runtime and peak RSS on workloads whose outputs match.
 
-## Audited results
+## Multi-agent workflow (v0.2 development)
+
+Ferrify assigns and tracks tasks, freezes the evaluation contract, runs the audited verification and benchmark engine, and evaluates the final gate. Codex and Claude Code supply native subagents for analysis, test design, implementation, verification, optimisation and review. A host invokes each role and submits its handoff. The Rust controller runs without provider credentials.
+
+```bash
+cargo install --locked --path crates/ferrify
+ferrify setup --host all --dry-run
+ferrify setup --host codex          # or --host claude-code
+```
+
+Start a new host session at the project root and invoke `ferrify-migration` with a pinned CLI and a compatibility scope. Check the host validation status and workflow examples before use. [Host setup](docs/hosts-v0.2.md) · [Workflow protocol](docs/workflow-v0.2.md) · [New strip-tags scope](case-studies/strip-tags/SCOPE.md)
+
+## Audited v0.1 results
 
 On the verified **100k-row mixed workload**, the Rust port ran **3.23× faster** and used **63.06% less median peak RSS** than the pinned Python reference.
 
