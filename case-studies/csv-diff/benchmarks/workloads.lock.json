@@ -1,0 +1,58 @@
+{
+  "generator_version": 1,
+  "seed": 8021,
+  "columns": [
+    "id",
+    "name",
+    "region",
+    "volume",
+    "group",
+    "note",
+    "day",
+    "active"
+  ],
+  "workloads": {
+    "unchanged-1k": {
+      "before": {
+        "bytes": 71785,
+        "sha256": "c0cbcce7853dcfee5e80ff73c4685d21ce1025ff23b1fe10c1c9513d458bd8f5"
+      },
+      "after": {
+        "bytes": 71785,
+        "sha256": "c0cbcce7853dcfee5e80ff73c4685d21ce1025ff23b1fe10c1c9513d458bd8f5"
+      },
+      "rows_per_file": 1000,
+      "added": 0,
+      "removed": 0,
+      "updated": 0
+    },
+    "mixed-10k": {
+      "before": {
+        "bytes": 726940,
+        "sha256": "2b13d7a6dbf56a949e8b04f25802d99e78ab4fe123b60dc37918055ee81b11a9"
+      },
+      "after": {
+        "bytes": 727257,
+        "sha256": "d17239f530c4e89507ee07ee74e5e1e19ad8df0981f7a952258937d69cf65a06"
+      },
+      "rows_per_file": 10000,
+      "added": 100,
+      "removed": 100,
+      "updated": 200
+    },
+    "mixed-100k": {
+      "before": {
+        "bytes": 7371933,
+        "sha256": "7e87eadcdf03fe11d3be7be9016a5cf99bbb014c462835d19501f49631648494"
+      },
+      "after": {
+        "bytes": 7373038,
+        "sha256": "8a31d86a8c2bf893b442a66bb084c4e3e88a6bf7bdc0c216dea09aca4d7f9c78"
+      },
+      "rows_per_file": 100000,
+      "added": 1000,
+      "removed": 1000,
+      "updated": 2000
+    }
+  }
+}

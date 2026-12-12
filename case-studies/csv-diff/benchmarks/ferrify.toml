@@ -1,0 +1,49 @@
+schema_version = 1
+results_dir = "results"
+fixtures_dir = "data"
+timeout_ms = 30000
+max_output_bytes = 8388608
+jobs = 1
+primary_workload = "mixed-100k"
+
+[reference]
+argv = ["../.venv/bin/csv-diff"]
+inputs = [
+    "../upstream.lock",
+    "../requirements.lock",
+    "../.upstream/csv_diff/__init__.py",
+    "../.upstream/csv_diff/cli.py",
+    "../.venv/lib/python3.12/site-packages/csv_diff/__init__.py",
+    "../.venv/lib/python3.12/site-packages/csv_diff/cli.py",
+    "../.venv/lib/python3.12/site-packages/csv_diff-1.2.dist-info/METADATA",
+    "../.venv/lib/python3.12/site-packages/click/core.py",
+    "../.venv/lib/python3.12/site-packages/dictdiffer/__init__.py",
+]
+
+[candidate]
+argv = ["../../../target/release/csv-diff-rs"]
+
+[environment]
+PATH = "/usr/bin:/bin"
+LC_ALL = "C.UTF-8"
+TZ = "UTC"
+PYTHONHASHSEED = "0"
+PYTHONDONTWRITEBYTECODE = "1"
+
+[[workloads]]
+id = "unchanged-1k"
+args = ["{{fixtures}}/unchanged-1k-before.csv", "{{fixtures}}/unchanged-1k-after.csv", "--key=id", "--format=csv", "--json"]
+stdout_mode = "json"
+required = true
+
+[[workloads]]
+id = "mixed-10k"
+args = ["{{fixtures}}/mixed-10k-before.csv", "{{fixtures}}/mixed-10k-after.csv", "--key=id", "--format=csv", "--json"]
+stdout_mode = "json"
+required = true
+
+[[workloads]]
+id = "mixed-100k"
+args = ["{{fixtures}}/mixed-100k-before.csv", "{{fixtures}}/mixed-100k-after.csv", "--key=id", "--format=csv", "--json"]
+stdout_mode = "json"
+required = true
