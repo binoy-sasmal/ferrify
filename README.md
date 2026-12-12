@@ -49,6 +49,7 @@ bench=case-studies/csv-diff/benchmarks/ferrify.toml
 target/release/ferrify record --config "$public"
 target/release/ferrify verify --config "$public"
 target/release/ferrify record --config "$holdout"
+python3 reports/holdout/check-freeze.py --compare reports/holdout/results/reference.json
 target/release/ferrify verify --config "$holdout"
 python3 case-studies/csv-diff/benchmarks/generate.py
 target/release/ferrify bench --config "$bench" --warmups 3 --runs 10

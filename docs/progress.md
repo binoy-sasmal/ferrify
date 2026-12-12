@@ -9,7 +9,8 @@
 | W4 | Skill/reference | W0 | done | csv-diff 1.2 pinned, upstream tests 24/24, public oracle replay 48/48. SkillSpector 0 LOW / SAFE with zero findings on both scans. Frozen in `02f638a`. |
 | W5 | Migration | W2, W4, W6 freeze | done | Used scanned skill in `work/migration`. Standalone and integrated verification passed 48/48. Integrated candidate `12cc514`, SHA-256 `5545788018f53bef35d3e1ec729a13481b54a1c347588d7c64944a941f09bcd5`. See migration trace. |
 | W6 | Evaluation | W4, W5 final | done | First pass 22/22 (11 exact, 11 JSON), seal verified and published under `reports/holdout/`. Freeze SHA-256 `42c76eb3b1417ee550a3dc8263b7f4d336ec8b766b4c5a66c07cc9c0eb83fe90`. Independent audit confirmed native port and measurement protocol. |
-| W7 | Root | W1–W6 | in-progress | Workspace formatting, Clippy, release build and 26 Rust tests passed. Fixed an observed procfs race in the runner test and reran. Linux CI configured. Clean-checkout reproduction follows measured evidence. |
+| W7 | Root | W1–W6 | done | Clean clone `6140a19` reproduced installation, 26 Rust and 24 upstream Python tests, 190 compatibility cases, all three workload pairs, and the full release gate. Fixed and reran an observed procfs race in a runner test during integration. Linux CI configured and its commands exercised locally. |
 | P1-G | Root | W5 | done | Seed `126071` and the manifest reproduced 120 cases on CPython 3.12. Frozen integrated binary 120/120. |
+| P1-B | Baseline, Evaluation | W7 | in-progress | Isolated ordinary-tool run started after P0 passed. Evaluate its frozen binary with the same oracle and workloads. |
 
 Initial workspace contained only `docs/plan.md` and lacked git metadata. Windows sandbox denied access to the WSL service. Approved WSL execution enabled development without modifying shell profiles or installing system packages.

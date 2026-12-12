@@ -9,6 +9,7 @@ The integrated candidate at `12cc514efd74e847653eb4a128ea6dec8dbaf045` has binar
 | [Public verification](public-verification.json) | 48 required cases against the pre-implementation oracle |
 | [Independent holdout](holdout/README.md) | Seal and first-pass record for 22 required cases |
 | [Seeded verification](generated-verification.json) | 120 required cases from deterministic seed `126071` |
+| [Clean checkout reproduction](reproduction.md) | Installation, quality checks, repeated compatibility and second benchmark run |
 
 The benchmark ran on 12 December 2026 on Ubuntu 24.04.1 LTS, Microsoft WSL2 kernel `6.18.58.1` x86-64, AMD Ryzen 7 7735HS, 16 logical CPUs and 6,940,548 KiB guest memory. Inputs and binaries lived on `/mnt/d`. Compiler versions were Rust and Cargo 1.91.1, with Zig 0.15.2 as the linker driver for glibc 2.39. It used the standard Cargo release profile. The reference used CPython 3.12.3, the checked-in dependency lock and GNU time package `1.9-0.2build1`. Hyperfine was unavailable in the guest.
 
