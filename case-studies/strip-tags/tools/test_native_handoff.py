@@ -37,6 +37,14 @@ def codex_events(worker=None):
         {
             "type": "item.completed",
             "item": {
+                "type": "collab_tool_call",
+                "tool": "wait",
+                "status": "completed",
+            },
+        },
+        {
+            "type": "item.completed",
+            "item": {
                 "type": "agent_message",
                 "phase": "final_answer",
                 "text": f"```json\n{json.dumps(worker)}\n```",
@@ -104,6 +112,11 @@ class NativeHandoffTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected one native Codex spawn, got 2"):
             self.load_events("codex", events)
 
+    def test_codex_rejects_final_message_without_waiting(self):
+        events = [event for event in codex_events() if event.get("item", {}).get("tool") != "wait"]
+        with self.assertRaisesRegex(ValueError, "did not wait"):
+            self.load_events("codex", events)
+
     def test_codex_rejects_wrong_task_or_role(self):
         for field, value in (("task_id", "prepare-003"), ("role", "ferrify-verifier")):
             with self.subTest(field=field):
@@ -164,6 +177,10 @@ class NativeHandoffTests(unittest.TestCase):
         self.assertEqual(actual, {"source_revision": revision})
         with self.assertRaisesRegex(ValueError, "claimed source_revision"):
             validate_native.canonical_identity({"source_revision": "b" * 40}, "source_revision", revision)
+
+    def test_driver_binds_machine_identity_when_native_output_omits_it(self):
+        revision = "a" * 40
+        self.assertEqual(validate_native.canonical_identity({}, "source_revision", revision), {"source_revision": revision})
 
 
 if __name__ == "__main__":

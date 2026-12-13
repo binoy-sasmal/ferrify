@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import threading
 import time
+import tomllib
 
 SCRIPT = Path(__file__).resolve()
 ROOT = SCRIPT.parent if SCRIPT.parent.name == '.local-dev' else SCRIPT.parents[3] / '.local-dev'
@@ -27,15 +28,15 @@ DEFAULT_CLAUDE = Path(os.environ.get('USERPROFILE', '')) / '.vscode/extensions/a
 CLAUDE = Path(os.environ.get('FERRIFY_CLAUDE_CLI', str(DEFAULT_CLAUDE)))
 SERIAL = threading.Lock()
 ASSIGNMENTS = {
-    'analyze': 'Read case-studies/strip-tags/SCOPE.md and case-studies/strip-tags/upstream.lock. Return analysis with source_revision (the bare 40-character claim SHA), scope, license, and plan.',
-    'prepare': 'Check the exact comparison mode and same-command workload protocol. The controller will confirm the locked public reference and fixtures. The independently supplied holdout stays private.',
+    'analyze': 'Read case-studies/strip-tags/SCOPE.md and case-studies/strip-tags/upstream.lock. Return analysis with scope, license, and plan. The orchestrator binds the verified Git revision.',
+    'prepare': 'Inspect case-studies/strip-tags/public.toml and case-studies/strip-tags/benchmarks/ferrify.toml for exact comparison modes and equivalent workload arguments. The controller confirms the locked reference and fixtures. The holdout stays private.',
     'implement': 'Inspect case-studies/strip-tags/port/Cargo.toml and the corresponding src/main.rs. This reuses your own host’s prior candidate. Check it is suitable for the already completed locked build. Do not write.',
     'verify': 'Check case-studies/strip-tags/public.toml candidate inputs and byte-exact comparator. Controller does the actual execution. Ready means authorization to verify.',
     'baseline': 'Check case-studies/strip-tags/benchmarks/ferrify.toml for byte-exact workload comparison and equivalent arguments. Controller does measurement.',
     'optimize': 'Inspect the existing baseline and primary metrics. Check whether to retain the pre-validated candidate. This is a read-only retain assessment. Report a blocker if a change is required.',
     'reverify': 'Check the unchanged candidate claim and prior public pass. Controller reruns public verification.',
     'benchmark': 'Check exact workload identity and identical output protocol. Controller does final sequential measurement.',
-    'review': 'Check source and license for native execution and scoped limitations. Return a top-level review object with candidate_id copied from the claim and findings array of detail, resolved boolean and severity (low, medium, high or critical). Do not seek holdout data. Keep observations specific.',
+    'review': 'Check source and license for native execution and scoped limitations. Return a top-level review object with a findings array of detail, resolved boolean and severity (low, medium, high or critical). The orchestrator binds the validated candidate ID. Do not seek holdout data. Keep observations specific.',
 }
 
 
@@ -66,6 +67,8 @@ def load_worker(arm, log, task):
         spawn = only([i for i in items if i.get('tool') == 'spawn_agent'], 'native Codex spawn')
         if spawn['status'] != 'completed':
             raise ValueError('Codex native spawn did not complete')
+        if not any(i.get('tool') == 'wait' and i.get('status') == 'completed' for i in items):
+            raise ValueError('Codex root did not wait for its native worker')
         execution = only(spawn['receiver_thread_ids'], 'native Codex receiver')
         answer = only([i['text'] for i in items if i.get('phase') == 'final_answer'], 'Codex final result')
         trace = {'execution_id': execution, 'root_thread_id': spawn['sender_thread_id'],
@@ -106,9 +109,10 @@ def native_artifact(worker, phase):
         return direct
     if direct is None and isinstance(nested, dict):
         return nested
-    keys = ('candidate_id', 'findings') if phase == 'review' else ('source_revision', 'scope', 'license', 'plan')
+    keys = ('findings',) if phase == 'review' else ('scope', 'license', 'plan')
+    identity = 'candidate_id' if phase == 'review' else 'source_revision'
     if direct is None and nested is None and all(key in worker for key in keys):
-        return {key: worker[key] for key in keys}
+        return {key: worker[key] for key in (*keys, identity) if key in worker}
     raise ValueError(f'native result must supply one unambiguous {field} object')
 
 
@@ -116,7 +120,7 @@ def canonical_identity(artifact, field, expected):
     raw = artifact.get(field)
     length = len(expected)
     tokens = re.findall(rf'(?<![a-f0-9])[a-f0-9]{{{length}}}(?![a-f0-9])', raw) if isinstance(raw, str) else []
-    if tokens != [expected]:
+    if any(token != expected for token in tokens):
         raise ValueError(f'native artifact does not agree with the claimed {field}')
     return {**artifact, field: expected}
 
@@ -134,15 +138,18 @@ def launch(arm, workspace, task, log, error):
         'response_rule': f'Return JSON only with task_id exactly {task["task_id"]}, role exactly {role}, ready boolean, summary ≤80 words, and only the extra object explicitly requested. Here ready=true means your bounded read-only review found no concrete contradiction and the controller can run its own validation. Delegated tests, benchmarks, or checks outside your file allowance do not by themselves make ready false. Reserve ready=false for an actual blocker in the assigned scope.',
     }
     prompt = (skill_step + f'Use the actual native {native_tool} {role} exactly once in a fresh foreground context. '
-              'No substitute. Relay the worker JSON exactly as your final response, with no prose. '
-              'The worker stays in this Windows project, uses only bounded file reads (ideally 2 or 3), '
-              'does not run shell commands, make edits, access other candidates or read private holdout. '
+              'No substitute. Wait until the worker returns its completed result. In Codex call the native wait '
+              'tool and repeat waiting if the worker has not completed. Do not send a final response immediately '
+              'after spawning. Relay the completed worker JSON exactly as your final response, with no prose. '
+              'The worker stays in this Windows project and uses only bounded read-only file inspections, '
+              'such as Get-Content when that is the host file-read mechanism. It must not execute either '
+              'application, make edits, access other candidates or read private holdout. '
               'The root supplies deterministic WSL checks. Do not rerun them. Claim and assignment follow.\n'
               + json.dumps(worker_task, ensure_ascii=False))
     if arm == 'codex':
         trust = "projects={'" + str(workspace) + "'={trust_level='trusted'},'" + str(ROOT.parent) + "'={trust_level='trusted'}}"
         command = ['codex.exe', 'exec', '--sandbox', 'read-only', '--enable', 'multi_agent_v2',
-                   '--model', 'gpt-6-luna', '-c', trust, '-c', 'model_reasoning_effort="low"',
+                   '--model', 'gpt-6-luna', '-c', trust, '-c', 'model_reasoning_effort="medium"',
                    '-c', 'agents.default_subagent_model="gpt-6-luna"', '--json', '-']
     else:
         command = [str(CLAUDE), '-p', '--model', 'haiku', '--effort', 'low', '--max-turns', '5',
@@ -224,7 +231,12 @@ def run_arm(arm, registered):
                 execution, summary = trace['execution_id'], worker['summary']
                 content = native_artifact(worker, phase)
                 if phase == 'analyze':
-                    content = canonical_identity(content, 'source_revision', task['source_revision'])
+                    reference = workspace / STUDY
+                    lock = tomllib.loads((reference / 'upstream.lock').read_text(encoding='utf-8'))
+                    upstream = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=reference / '.upstream', text=True).strip()
+                    if lock['commit'] != upstream or upstream != task['source_revision']:
+                        raise ValueError('the cloned reference, upstream lock and native claim must agree')
+                    content = canonical_identity(content, 'source_revision', upstream)
                 elif phase == 'review':
                     content = canonical_identity(content, 'candidate_id', task['candidate_id'])
                 artifact = step / ({'analyze': 'analysis.json', 'review': 'review.json'}.get(phase, 'worker.json'))

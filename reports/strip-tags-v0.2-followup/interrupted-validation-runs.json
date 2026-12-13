@@ -1,0 +1,36 @@
+{
+  "codex": {
+    "run_id": "strip-tags-codex-v02-bounded-validation",
+    "state": "blocked",
+    "terminal_reason": "run time budget expired",
+    "last_phase": "verify",
+    "started_at_unix_seconds": 1797177085,
+    "checkpoint_sha256": "7baf594429aafa674f95f7052c1984720de218f08da92760cfe0425017181814",
+    "abandoned": [
+      {
+        "at_unix_secs": 1797177184,
+        "event": "abandoned",
+        "task_id": "analyze-001",
+        "attempt": 1,
+        "reason": "Native worker withheld readiness pending checks assigned to the controller; retry with clarified scope."
+      }
+    ]
+  },
+  "claude": {
+    "run_id": "strip-tags-claude-v02-bounded-validation",
+    "state": "blocked",
+    "terminal_reason": "run time budget expired",
+    "last_phase": "review",
+    "started_at_unix_seconds": 1797177085,
+    "checkpoint_sha256": "1e6ff8150dc9c3ba02bf9db01cf9b300a1bbb55746514b88d58ca13c142016fb",
+    "abandoned": [
+      {
+        "at_unix_secs": 1797177185,
+        "event": "abandoned",
+        "task_id": "prepare-002",
+        "attempt": 1,
+        "reason": "Native worker withheld readiness pending checks assigned to the controller; retry with clarified scope."
+      }
+    ]
+  }
+}

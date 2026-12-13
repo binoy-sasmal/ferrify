@@ -1,0 +1,20 @@
+schema_version = 1
+run_id = "strip-tags-claude-v02-final-validation"
+host = "claude-code"
+host_version = "2.1.346"
+source_revision = "868072957a9502a741b1ca947a992a988f58dc2e"
+public_config = "case-studies/strip-tags/public.toml"
+benchmark_config = "case-studies/strip-tags/benchmarks/ferrify.toml"
+holdout_config = "case-studies/strip-tags/.evaluation/holdout.toml"
+holdout_commitment = "0a14f7193164981cac8f80ed779d9508f07767d0c930cac02e3422bd1b939c30"
+minimum_speedup = 1.5
+minimum_rss_reduction_pct = 25.0
+run_timeout_secs = 14400
+task_timeout_secs = 3600
+
+[environment]
+platform = "Ubuntu 24.04 WSL2 x86_64"
+python = "3.12.3"
+rust = "1.91.1"
+release_profile = "lto=false, codegen-units=16"
+candidate_origin = "Same-host native source from the original migration; fresh controller validation and independent holdout."

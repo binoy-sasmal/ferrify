@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "sha256": "3bacbd8eb34d51602fffb34772e34b9b9f95487994d442046acf381660770247",
+  "content": {
+    "snapshot_sha256": "87952e09ef714f68d7e54b7b268e14da07c809b5147349a66846aac9e5a42d70",
+    "candidate_sha256": "fd97de69786a55cbaff67067eadbff84d4cf60017df1a1db3b48955f59bdf585",
+    "cases": [
+      {
+        "id": "empty",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "caa281a83f68b12235c9a97f3c1f00f23841f1dfa7a6edc7c4b5af47da4d3495",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "only-whitespace",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "caa281a83f68b12235c9a97f3c1f00f23841f1dfa7a6edc7c4b5af47da4d3495",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "plain-text",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "6ccc57c7ee005fa35f8c72f7edff25c586753d7cecdf4d9fe5ebaf3c7d1d991f",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "nested-inline",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "f90e166d35f717622f53d1d10e29f0320830fd26ac96bf4186ac2d8770c8abfd",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "adjacent-blocks",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "b375df7439db58008e003faca99bef761c997341b6da3def8abd2c1a78e3d464",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "spaced-blocks",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "b2dee6e505a2ee59a13beebb5d2ec76eeeff07e25fb5865d01749a996724b1b0",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "multiple-headings",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "560e3b996c25a72e1b7abca032e0de88d7ebeb8895488093b78a73edb17bb3cb",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "ordered-list",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "bd1f16e46be721a936e5566ebdc7db504a73bc2c8232800535f51a9ce644d41c",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "definition-list",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "59434b6f71f4434c2bfd0143de61a9462ebf164a04fcfdd8db191491c4591c14",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "inline-breaks",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "c1637f3678ec7d1c8d7794caffa2cd83ac60953cb3f39896a9009b1b44163755",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "comments",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "f5094f1379ac81ce0c428cdd7ef340efc362f45b06cd121ad5243ec3c387c38d",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "doctype-head-body",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "2dec794cd26644c94fdea1a7d802fe2472cf65dfa6837dc64365984a79eccc9d",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "hidden-boolean",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "f5094f1379ac81ce0c428cdd7ef340efc362f45b06cd121ad5243ec3c387c38d",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "script-style",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "f5094f1379ac81ce0c428cdd7ef340efc362f45b06cd121ad5243ec3c387c38d",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "datalist-ruby",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "e685f501e24b9d9050a2a939a03757915cdcfe6bfa16fd3ee9189a312a35cfed",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "image-alt",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "7ab9bbaeee92733e4202e0d047187518dfb63c9f6ee6c94557435ef3eb0eb4a5",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "quoted-angle-attribute",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "abeb7c98045eee3303e8c1d20e6255a7e59501b1544da382606253bbeebe9b86",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "uppercase-tag-attribute",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "c1a5a86b5de0a02b63f333b3c053f2251420a38a3447b346de901bb0231cffc5",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "named-entities",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "089b4ca0542bc376cefae4ea69618a26b7836f797b7748a436e8e677a8cfdcfa",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "numeric-entities",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "93131409ec87761df6e8cf7a658437aba7fe510d1a06d5a84a38acc77e43788a",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "utf8-meta",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "95d62d1fac47aac3faaa7e09c90404d6680478307a52ef8ab82ff06a9f845e69",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "utf8-bom",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "81a66227722d3a5797c32ab272373e5c3ddf516b84cb0e5e4cb172f2d21cd67c",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "pre-text",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "92c4efa46d7d7bb7b68b3e4082ed7a17cc889593c45a8433c61d581d1039f114",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "minify-spaces",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "149ca1480c9e028dc467ae40c601f3f128a80c2e24a0d7bed03f8e7166db317d",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "minify-blank-lines",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "d614118418121f89e758e8030c3c9c9782542dfe5aef33ab931d381a7f6bce16",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "minify-text-boundaries",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "fec644e3f12bdf0371d650c8f2a88ee0faf3457d4ec6f60af575439b54f95630",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "minify-entity-space",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "75563711271cfb4ef0083d7bd86b827dbb1a20ce87eac48b20b2c71844608bc8",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "textarea",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "cb93460f8fb973f111aec959a3420127e60dd10e88d0d7f100ac830c3c8d964d",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "nbsp-only",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "caa281a83f68b12235c9a97f3c1f00f23841f1dfa7a6edc7c4b5af47da4d3495",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "footer-with-image",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "ab1fa3da7113d5ec22ae56a755ce97188527596bded538648b90febc53b8eba4",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "heading-crlf",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "48bfc3e18a0b5a769f0b7ffaaf4b0e05c8f2b7a143b11dbfc5cd4633f20b835e",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "minify-pre",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "92c4efa46d7d7bb7b68b3e4082ed7a17cc889593c45a8433c61d581d1039f114",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "file-short",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "b375df7439db58008e003faca99bef761c997341b6da3def8abd2c1a78e3d464",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "file-long-minify",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "149ca1480c9e028dc467ae40c601f3f128a80c2e24a0d7bed03f8e7166db317d",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "input-explicit-stdin",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "089b4ca0542bc376cefae4ea69618a26b7836f797b7748a436e8e677a8cfdcfa",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "input-equals",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "7ab9bbaeee92733e4202e0d047187518dfb63c9f6ee6c94557435ef3eb0eb4a5",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "help",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "3eb2be66f6e1d1ea3deec10f785ab0e1fa6acb4d39f1e1816f2db10cc07499b6",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "version",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "b64eb1703ac388d5c4b4d867a82c56398a4116535521eef069b0fd90817fa402",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "unknown-option",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "e6237e89446c7d036f14a2ef1805ae7140a2e3b56c00f0895118ac6b01a255ee",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "missing-input-value",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "ad20f98e28fcd0955f8f196888e82c601e8e069c90ad97bd29a5afb2724d32ad",
+        "differences": [],
+        "detail": null
+      },
+      {
+        "id": "missing-relative-file",
+        "required": true,
+        "status": "passed",
+        "observed_sha256": "4c99bea790e46108399042df34612df025b12a812234cfa5011d3c241636a50e",
+        "differences": [],
+        "detail": null
+      }
+    ]
+  }
+}

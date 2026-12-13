@@ -24,7 +24,7 @@ The reference launcher uses the local pinned environment. Evidence binds the pro
 
 The contract preserves the original `--help` output, including examples for deferred selector features. “Hidden” means the original fixed element and attribute selectors. Inline CSS is outside the extraction rules. The benchmark covers controlled local documents. HTML escaping and service input limits are separate concerns.
 
-The default port is the Codex-produced candidate using the HTML5 DOM parser. To replay the Claude Code comparison, create a fresh worktree and copy the three files from `reports/strip-tags-v0.2/claude-port/` into `case-studies/strip-tags/port/` in that worktree. Run the same commands there. Each worktree uses its own build and result directories. [Results and raw evidence](../../reports/strip-tags-v0.2/README.md)
+The default port is the Codex-produced candidate using the HTML5 DOM parser. To replay the Claude Code comparison, create a fresh worktree and copy the three files from `reports/strip-tags-v0.2/claude-port/` into `case-studies/strip-tags/port/` in that worktree. Run the same commands there. Each worktree uses its own build and result directories. The follow-up measured both ports with identical release-profile overrides while retaining the original benchmark evidence. [Follow-up and matched-profile samples](../../reports/strip-tags-v0.2-followup/README.md) · [Original results](../../reports/strip-tags-v0.2/README.md)
 
 The independent parser review found 42/46 exact matches for the DOM and 40/46 for the buffered parser on 23 supplemental probes in both whitespace modes. These probes are outside the frozen acceptance counts. The DOM handled the tested HTML5 formatting reconstruction and table reparenting examples more faithfully. It omitted text in one valid head-template probe where the buffered parser matched the oracle. Undeclared non-ASCII input and non-UTF-8 filename handling also had gaps. The DOM stays the default for its fuller tree construction and stronger observed recovery. Table and arbitrary malformed HTML parity remain outside the frozen scope.
 
@@ -46,3 +46,5 @@ target/release/ferrify report --config "$study/public.toml" --holdout-config "$h
 ```
 
 The expected holdout fingerprint is `34fbadae3fa489d900f631bf63da87fefb87e59e7e3fc50ab146fffb254d4ffe`. A replay is distinct from the evaluator's recorded first pass.
+
+The follow-up used a separate private capsule and a new commitment. Its first-pass receipts are bound to the corresponding workflow checkpoints. The commands above refer to the original evaluator capsule. [Follow-up commitment](../../reports/strip-tags-v0.2-followup/independent-commitment.md) · [Controller receipts](../../reports/strip-tags-v0.2-followup/controller-runs.json)

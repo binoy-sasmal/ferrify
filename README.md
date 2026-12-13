@@ -16,7 +16,11 @@ ferrify setup --host codex          # or --host claude-code
 
 Start a new host session at the project root and invoke `ferrify-migration` with a pinned CLI and a compatibility scope. Check the host validation status and workflow examples before use. [Host setup](docs/hosts-v0.2.md) · [Workflow protocol](docs/workflow-v0.2.md) · [New strip-tags scope](case-studies/strip-tags/SCOPE.md)
 
-The `strip-tags` case study produced two independently authored Rust ports through native Codex and Claude Code roles. Both passed **41/41 public cases** and **20/20 independent first-pass holdout cases**. On the 10,000-article workload under WSL2, the Codex build ran **57.09× faster** with **67.85% lower median peak RSS**, and the Claude Code build ran **218.32× faster** with **94.99% lower median peak RSS**, each against its paired Python reference. Live workflow run deadlines expired before controller finalization. Both standalone acceptance gates passed. [Case-study results and limits](reports/strip-tags-v0.2/README.md) · [Audit](AUDIT_V0.2.md)
+The v0.2 case study pins Simon Willison's `strip-tags` 0.6. Its two Rust ports cover scoped HTML text extraction, whitespace minification, stdin and regular files, and selected CLI diagnostics. The HTML5 DOM port is the default. Arbitrary malformed HTML, alternate encodings and custom CSS selectors are outside the frozen scope. [Full strip-tags compatibility matrix](case-studies/strip-tags/SCOPE.md)
+
+Codex and Claude Code both completed the ten-stage controller workflow with native subagents and passed all eight deterministic acceptance checks. Each port passed **41/41 public cases** and **20/20 fresh independent first-pass cases**. The follow-up reused the original native candidate sources and preserved the original deadline-limited runs and first-pass evidence. [Controller receipts](reports/strip-tags-v0.2-followup/controller-runs.json)
+
+On the verified 10,000-article WSL2 workload, the default Codex port measured **55.73× speedup** and **67.82% lower median peak RSS**. The Claude Code buffered port measured **213.28× speedup** and **94.99% lower median peak RSS**. Both used the same Rust release settings and each was measured against its own paired run of the pinned Python reference. [Case-study results, raw samples and limitations](reports/strip-tags-v0.2-followup/README.md) · [Audit](AUDIT_V0.2.md)
 
 ## Audited v0.1 results
 
