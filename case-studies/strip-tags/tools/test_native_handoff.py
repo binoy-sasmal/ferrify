@@ -153,6 +153,18 @@ class NativeHandoffTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unambiguous analysis"):
             validate_native.native_artifact({"analysis": {}, "extra": {"analysis": analysis}}, "analyze")
 
+    def test_native_review_may_return_flat_fields_alongside_claim_metadata(self):
+        review = {"candidate_id": "a" * 64, "findings": []}
+        flat = {**review, "task_id": "review-009", "ready": True}
+        self.assertEqual(validate_native.native_artifact(flat, "review"), review)
+
+    def test_native_pinned_revision_may_include_a_label_without_changing_identity(self):
+        revision = "a" * 40
+        actual = validate_native.canonical_identity({"source_revision": f"{revision} (upstream tag)"}, "source_revision", revision)
+        self.assertEqual(actual, {"source_revision": revision})
+        with self.assertRaisesRegex(ValueError, "claimed source_revision"):
+            validate_native.canonical_identity({"source_revision": "b" * 40}, "source_revision", revision)
+
 
 if __name__ == "__main__":
     unittest.main()

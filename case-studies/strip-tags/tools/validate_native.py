@@ -17,7 +17,9 @@ ROOT = SCRIPT.parent if SCRIPT.parent.name == '.local-dev' else SCRIPT.parents[3
 LINUX = os.environ.get('FERRIFY_WSL_REPO', '/mnt/d/Projects/ferrify')
 ENGINE = f'{LINUX}/target/release/ferrify'
 STUDY = 'case-studies/strip-tags'
-RUN = '.local-dev/completed-run'
+RUN = '.local-dev/bounded-final-run'
+PROOF = '.local-dev/bounded-final-driver'
+CONFIG = 'bounded-migration.toml'
 SOURCE = '868072957a9502a741b1ca947a992a988f58dc2e'
 HOLDOUT = '0a14f7193164981cac8f80ed779d9508f07767d0c930cac02e3422bd1b939c30'
 CAPSULE = ROOT / 'v02-final-evaluator/capsule'
@@ -25,15 +27,15 @@ DEFAULT_CLAUDE = Path(os.environ.get('USERPROFILE', '')) / '.vscode/extensions/a
 CLAUDE = Path(os.environ.get('FERRIFY_CLAUDE_CLI', str(DEFAULT_CLAUDE)))
 SERIAL = threading.Lock()
 ASSIGNMENTS = {
-    'analyze': 'Check SCOPE.md and upstream.lock and return analysis with exactly source_revision, scope, license, plan.',
+    'analyze': 'Read case-studies/strip-tags/SCOPE.md and case-studies/strip-tags/upstream.lock. Return analysis with source_revision (the bare 40-character claim SHA), scope, license, and plan.',
     'prepare': 'Check the exact comparison mode and same-command workload protocol. The controller will confirm the locked public reference and fixtures. The independently supplied holdout stays private.',
-    'implement': 'Inspect port/Cargo.toml and relevant native Rust entry point. This reuses your own host’s prior candidate. Check it is suitable for the already completed locked build. Do not write.',
-    'verify': 'Check public.toml candidate inputs and byte-exact comparator. Controller does the actual execution. Ready means authorization to verify.',
-    'baseline': 'Check benchmarks/ferrify.toml for byte-exact workload comparison and equivalent arguments. Controller does measurement.',
+    'implement': 'Inspect case-studies/strip-tags/port/Cargo.toml and the corresponding src/main.rs. This reuses your own host’s prior candidate. Check it is suitable for the already completed locked build. Do not write.',
+    'verify': 'Check case-studies/strip-tags/public.toml candidate inputs and byte-exact comparator. Controller does the actual execution. Ready means authorization to verify.',
+    'baseline': 'Check case-studies/strip-tags/benchmarks/ferrify.toml for byte-exact workload comparison and equivalent arguments. Controller does measurement.',
     'optimize': 'Inspect the existing baseline and primary metrics. Check whether to retain the pre-validated candidate. This is a read-only retain assessment. Report a blocker if a change is required.',
     'reverify': 'Check the unchanged candidate claim and prior public pass. Controller reruns public verification.',
     'benchmark': 'Check exact workload identity and identical output protocol. Controller does final sequential measurement.',
-    'review': 'Check source and license for native execution and scoped limitations. Return review with exactly candidate_id from claim and findings array of detail, resolved boolean and severity (low, medium, high or critical). Do not seek holdout data. Keep observations specific.',
+    'review': 'Check source and license for native execution and scoped limitations. Return a top-level review object with candidate_id copied from the claim and findings array of detail, resolved boolean and severity (low, medium, high or critical). Do not seek holdout data. Keep observations specific.',
 }
 
 
@@ -104,7 +106,19 @@ def native_artifact(worker, phase):
         return direct
     if direct is None and isinstance(nested, dict):
         return nested
+    keys = ('candidate_id', 'findings') if phase == 'review' else ('source_revision', 'scope', 'license', 'plan')
+    if direct is None and nested is None and all(key in worker for key in keys):
+        return {key: worker[key] for key in keys}
     raise ValueError(f'native result must supply one unambiguous {field} object')
+
+
+def canonical_identity(artifact, field, expected):
+    raw = artifact.get(field)
+    length = len(expected)
+    tokens = re.findall(rf'(?<![a-f0-9])[a-f0-9]{{{length}}}(?![a-f0-9])', raw) if isinstance(raw, str) else []
+    if tokens != [expected]:
+        raise ValueError(f'native artifact does not agree with the claimed {field}')
+    return {**artifact, field: expected}
 
 
 def launch(arm, workspace, task, log, error):
@@ -115,7 +129,7 @@ def launch(arm, workspace, task, log, error):
     worker_task = {
         'claim': task,
         'working_directory': str(workspace),
-        'read_only_assignment': ASSIGNMENTS[task['phase']],
+        'read_only_assignment': 'Paths are relative to the project root. Study files are under case-studies/strip-tags/. ' + ASSIGNMENTS[task['phase']],
         'verified_setup': 'The orchestrator locked and built the candidate, bootstrapped the oracle from the pinned revision, matched the 43-entry frozen file manifest, and checked a separate evaluator commitment. The manifest has 41 public cases and 3 workloads. The controller reruns decisive checks per stage.',
         'response_rule': f'Return JSON only with task_id exactly {task["task_id"]}, role exactly {role}, ready boolean, summary ≤80 words, and only the extra object explicitly requested. Here ready=true means your bounded read-only review found no concrete contradiction and the controller can run its own validation. Delegated tests, benchmarks, or checks outside your file allowance do not by themselves make ready false. Reserve ready=false for an actual blocker in the assigned scope.',
     }
@@ -128,7 +142,8 @@ def launch(arm, workspace, task, log, error):
     if arm == 'codex':
         trust = "projects={'" + str(workspace) + "'={trust_level='trusted'},'" + str(ROOT.parent) + "'={trust_level='trusted'}}"
         command = ['codex.exe', 'exec', '--sandbox', 'read-only', '--enable', 'multi_agent_v2',
-                   '-c', trust, '-c', 'model_reasoning_effort="low"', '--json', '-']
+                   '--model', 'gpt-6-luna', '-c', trust, '-c', 'model_reasoning_effort="low"',
+                   '-c', 'agents.default_subagent_model="gpt-6-luna"', '--json', '-']
     else:
         command = [str(CLAUDE), '-p', '--model', 'haiku', '--effort', 'low', '--max-turns', '5',
                    '--output-format', 'stream-json', '--verbose', '--allowedTools', 'Agent,Task,Read,Glob,Grep',
@@ -147,7 +162,7 @@ def launch(arm, workspace, task, log, error):
 
 def run_arm(arm, registered):
     workspace = ROOT / f'v02-final-{arm}'
-    proof = workspace / '.local-dev/final-driver'
+    proof = workspace / PROOF
     proof.mkdir(exist_ok=True)
 
     def cli(*args):
@@ -171,7 +186,7 @@ def run_arm(arm, registered):
         if not (workspace / RUN / 'state.json').exists():
             if any(proof.iterdir()):
                 raise ValueError('existing host evidence without a controller checkpoint; use a clean worktree')
-            state = op('init', '--config', 'final-migration.toml')
+            state = op('init', '--config', CONFIG)
         else:
             state = op('status')
         while state['status'] == 'running':
@@ -208,6 +223,10 @@ def run_arm(arm, registered):
                     dump(trace_path, {'worker': worker, 'trace': trace})
                 execution, summary = trace['execution_id'], worker['summary']
                 content = native_artifact(worker, phase)
+                if phase == 'analyze':
+                    content = canonical_identity(content, 'source_revision', task['source_revision'])
+                elif phase == 'review':
+                    content = canonical_identity(content, 'candidate_id', task['candidate_id'])
                 artifact = step / ({'analyze': 'analysis.json', 'review': 'review.json'}.get(phase, 'worker.json'))
                 dump(artifact, content)
                 artifacts.append({'path': artifact.relative_to(workspace).as_posix(), 'sha256': sha(artifact)})
