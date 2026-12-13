@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1208" viewBox="0 0 960 1208" role="img" aria-labelledby="workflow-title workflow-description">
+  <title id="workflow-title">Ferrify migration workflow</title>
+  <desc id="workflow-description">A serial workflow with one active task claim. The ten stages are Analyze, Prepare, Implement, Verify, Baseline, Optimize, Reverify, Benchmark, Review and Finalize. A failed public compatibility check goes to the Migrator's Repair stage and returns to Verify while budget remains. Only a passing deterministic final gate completes the migration.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#888888"/>
+    </marker>
+    <marker id="repair-arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#B76E41"/>
+    </marker>
+    <marker id="gate-arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#0D9488"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #182438; }
+      .heading { font-size: 30px; font-weight: 700; }
+      .subheading, .purpose { font-size: 19px; fill: #46556A; }
+      .stage { fill: #FFF4EC; stroke: #B76E41; stroke-width: 1.8; }
+      .badge { fill: #F7E2D4; }
+      .number { font-size: 20px; font-weight: 700; fill: #714528; text-anchor: middle; }
+      .name { font-size: 24px; font-weight: 700; }
+      .role { font-size: 19px; font-weight: 600; }
+      .core { fill: #EAF8F6; stroke: #0D9488; stroke-width: 1.8; }
+      .core-badge { fill: #D1EFEB; }
+      .core-text { fill: #185E56; }
+      .repair-label, .edge-label { font-size: 17px; font-weight: 600; }
+      .repair-label { fill: #714528; }
+      .repair-card { fill: #FFF4EC; stroke: #B76E41; stroke-width: 1.8; stroke-dasharray: 6 4; }
+      .terminal-note { font-size: 18px; fill: #46556A; }
+      .flow { fill: none; stroke: #888888; stroke-width: 1.65; marker-end: url(#arrow); }
+      .repair-flow { fill: none; stroke: #B76E41; stroke-width: 1.8; stroke-dasharray: 6 4; marker-end: url(#repair-arrow); }
+      .accepted-flow { fill: none; stroke: #0D9488; stroke-width: 1.8; marker-end: url(#gate-arrow); }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="1206" rx="22" fill="#FCFDFF" stroke="#DCE3EA" stroke-width="1.5"/>
+  <text class="heading" x="480" y="52" text-anchor="middle">Migration workflow</text>
+  <text class="subheading" x="480" y="81" text-anchor="middle">One active task claim per migration run</text>
+
+  <!-- Nominal sequence. Each path terminates at the top edge of the next component. -->
+  <g class="flow">
+    <path d="M480 178V198"/><path d="M480 264V284"/><path d="M480 350V370"/>
+    <path d="M480 436V452"/><path d="M480 526V550"/><path d="M480 616V636"/>
+    <path d="M480 702V722"/><path d="M480 788V808"/><path d="M480 874V894"/>
+    <path d="M480 960V980"/>
+  </g>
+  <path class="accepted-flow" d="M480 1046V1080"/>
+
+  <g transform="translate(0 112)">
+    <rect class="stage" x="228" width="504" height="66" rx="13"/>
+    <rect class="badge" x="245" y="15" width="49" height="36" rx="9"/>
+    <text class="number" x="269.5" y="40">01</text>
+    <text class="name" x="309" y="41">Analyze</text>
+    <text class="role" x="456" y="28">Analyst</text>
+    <text class="purpose" x="456" y="51">Scope and plan</text>
+  </g>
+  <g transform="translate(0 198)">
+    <rect class="stage" x="228" width="504" height="66" rx="13"/>
+    <rect class="badge" x="245" y="15" width="49" height="36" rx="9"/>
+    <text class="number" x="269.5" y="40">02</text>
+    <text class="name" x="309" y="41">Prepare</text>
+    <text class="role" x="456" y="28">Test Designer</text>
+    <text class="purpose" x="456" y="51">Contract and cases</text>
+  </g>
+  <g transform="translate(0 284)">
+    <rect class="stage" x="228" width="504" height="66" rx="13"/>
+    <rect class="badge" x="245" y="15" width="49" height="36" rx="9"/>
+    <text class="number" x="269.5" y="40">03</text>
+    <text class="name" x="309" y="41">Implement</text>
+    <text class="role" x="456" y="28">Migrator</text>
+    <text class="purpose" x="456" y="51">Native Rust candidate</text>
+  </g>
+  <g transform="translate(0 370)">
+    <rect class="stage" x="228" width="504" height="66" rx="13"/>
+    <rect class="badge" x="245" y="15" width="49" height="36" rx="9"/>
+    <text class="number" x="269.5" y="40">04</text>
+    <text class="name" x="309" y="41">Verify</text>
+    <text class="role" x="456" y="28">Verifier</text>
+    <text class="purpose" x="456" y="51">Behavioural compatibility</text>
+  </g>
+
+  <!-- The bounded branch enters the actual Repair phase and rechecks the candidate at Verify. -->
+  <path class="repair-flow" d="M626 489H842V466"/>
+  <path class="repair-flow" d="M754 406H732"/>
+  <path class="core" d="M480 452 626 489 480 526 334 489Z" stroke-linejoin="round"/>
+  <text class="role core-text" x="480" y="496" text-anchor="middle">Compatibility passed?</text>
+  <text class="edge-label" x="494" y="545" fill="#46556A">Yes</text>
+  <text class="repair-label" x="643" y="513">No, with repair budget</text>
+  <text class="repair-label" x="842" y="355" text-anchor="middle">Bounded repair loop</text>
+  <rect class="repair-card" x="754" y="368" width="176" height="98" rx="13"/>
+  <text class="name" x="842" y="398" text-anchor="middle">Repair</text>
+  <text class="role" x="842" y="423" text-anchor="middle">Migrator</text>
+  <text class="purpose" x="842" y="447" text-anchor="middle">Rebuild candidate</text>
+
+  <g transform="translate(0 550)">
+    <rect class="stage" x="228" width="504" height="66" rx="13"/>
+    <rect class="badge" x="245" y="15" width="49" height="36" rx="9"/>
+    <text class="number" x="269.5" y="40">05</text>
+    <text class="name" x="309" y="41">Baseline</text>
+    <text class="role" x="456" y="28">Verifier</text>
+    <text class="purpose" x="456" y="51">Initial performance</text>
+  </g>
+  <g transform="translate(0 636)">
+    <rect class="stage" x="228" width="504" height="66" rx="13"/>
+    <rect class="badge" x="245" y="15" width="49" height="36" rx="9"/>
+    <text class="number" x="269.5" y="40">06</text>
+    <text class="name" x="309" y="41">Optimize</text>
+    <text class="role" x="456" y="28">Optimizer</text>
+    <text class="purpose" x="456" y="51">Runtime and memory</text>
+  </g>
+  <g transform="translate(0 722)">
+    <rect class="stage" x="228" width="504" height="66" rx="13"/>
+    <rect class="badge" x="245" y="15" width="49" height="36" rx="9"/>
+    <text class="number" x="269.5" y="40">07</text>
+    <text class="name" x="309" y="41">Reverify</text>
+    <text class="role" x="456" y="28">Verifier</text>
+    <text class="purpose" x="456" y="51">Regression checks</text>
+  </g>
+  <g transform="translate(0 808)">
+    <rect class="stage" x="228" width="504" height="66" rx="13"/>
+    <rect class="badge" x="245" y="15" width="49" height="36" rx="9"/>
+    <text class="number" x="269.5" y="40">08</text>
+    <text class="name" x="309" y="41">Benchmark</text>
+    <text class="role" x="456" y="28">Verifier</text>
+    <text class="purpose" x="456" y="51">Final measurements</text>
+  </g>
+  <g transform="translate(0 894)">
+    <rect class="stage" x="228" width="504" height="66" rx="13"/>
+    <rect class="badge" x="245" y="15" width="49" height="36" rx="9"/>
+    <text class="number" x="269.5" y="40">09</text>
+    <text class="name" x="309" y="41">Review</text>
+    <text class="role" x="456" y="28">Reviewer</text>
+    <text class="purpose" x="456" y="51">Independent evaluation</text>
+  </g>
+  <g transform="translate(0 980)">
+    <rect class="core" x="228" width="504" height="66" rx="13"/>
+    <rect class="core-badge" x="245" y="15" width="49" height="36" rx="9"/>
+    <text class="number core-text" x="269.5" y="40">10</text>
+    <text class="name" x="309" y="41">Finalize</text>
+    <text class="role core-text" x="456" y="28">Orchestrator + Rust controller</text>
+    <text class="purpose" x="456" y="51">Deterministic acceptance</text>
+  </g>
+
+  <text class="edge-label core-text" x="494" y="1068">Gate passes</text>
+  <rect class="core" x="228" y="1080" width="504" height="64" rx="13"/>
+  <text class="name core-text" x="480" y="1120" text-anchor="middle">Verified Migration Completed</text>
+  <text class="terminal-note" x="480" y="1180" text-anchor="middle">The run ends if Verify fails without repair budget or the final gate fails.</text>
+</svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1278" viewBox="0 0 960 1278" role="img" aria-labelledby="architecture-title architecture-desc">
+  <title id="architecture-title">Ferrify system architecture</title>
+  <desc id="architecture-desc">A migration request selects Codex or Claude Code for a single run. The root orchestrator uses the Ferrify migration skill to delegate a controller claim to one of six specialised roles and collect a structured handoff. Only the Migrator and Optimizer write the candidate. The native Rust controller enforces one active claim, runs verification and benchmarking, and evaluates the candidate and saved evidence at the final gate. A pass yields an accepted Rust port and migration reports.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #182438; }
+      .layer-title { font-size: 15px; font-weight: 700; letter-spacing: 1.5px; }
+      .context { fill: #46556A; font-size: 17px; }
+      .title { font-size: 23px; font-weight: 700; }
+      .detail { fill: #46556A; font-size: 18px; }
+      .annotation { fill: #34445A; font-size: 17px; font-weight: 600; }
+      .writer { fill: #714528; font-size: 15px; font-weight: 600; }
+      .frame { stroke-width: 1.2; }
+      .node { stroke-width: 1.6; }
+      .edge { fill: none; stroke: #888888; stroke-width: 1.65; stroke-linejoin: round; }
+      .passed { fill: none; stroke: #0D9488; stroke-width: 1.8; }
+    </style>
+    <marker id="architecture-arrow" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="7" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#888888"/>
+    </marker>
+    <marker id="architecture-pass-arrow" viewBox="0 0 8 8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas and the three system layers. -->
+  <rect x="4" y="4" width="952" height="1270" rx="22" fill="#FCFDFF" stroke="#DCE3EA"/>
+  <rect class="frame" x="48" y="103" width="864" height="173" rx="19" fill="#F2F5F9" stroke="#64748B"/>
+  <rect class="frame" x="48" y="292" width="864" height="504" rx="19" fill="#F9F6FF" stroke="#8B5CF6"/>
+  <rect class="frame" x="48" y="845" width="864" height="329" rx="19" fill="#F1FAF9" stroke="#0D9488"/>
+
+  <!-- Alternative host routes converge on the selected integration. -->
+  <path class="edge" d="M480 76 V140"/>
+  <path class="edge" d="M480 140 H300 V151" marker-end="url(#architecture-arrow)"/>
+  <path class="edge" d="M480 140 H660 V151" marker-end="url(#architecture-arrow)"/>
+  <path class="edge" d="M300 193 V204 H380 V220" marker-end="url(#architecture-arrow)"/>
+  <path class="edge" d="M660 193 V204 H580 V220" marker-end="url(#architecture-arrow)"/>
+  <path class="edge" d="M480 265 V340" marker-end="url(#architecture-arrow)"/>
+
+  <!-- The native role bus and the separate claim/handoff channel. -->
+  <path class="edge" d="M480 409 V709" marker-start="url(#architecture-arrow)"/>
+  <g class="edge" marker-end="url(#architecture-arrow)">
+    <path d="M480 505 H416"/><path d="M480 607 H416"/><path d="M480 709 H416"/>
+    <path d="M480 505 H544"/><path d="M480 607 H544"/><path d="M480 709 H544"/>
+  </g>
+  <path class="edge" d="M684 375 H932 V927 H698" marker-start="url(#architecture-arrow)" marker-end="url(#architecture-arrow)"/>
+
+  <!-- Deterministic execution, evidence and acceptance. -->
+  <path class="edge" d="M480 963 V977 H251 V991" marker-end="url(#architecture-arrow)"/>
+  <path class="edge" d="M480 977 H709 V991" marker-end="url(#architecture-arrow)"/>
+  <path class="edge" d="M251 1089 V1097 H385 V1110" marker-end="url(#architecture-arrow)"/>
+  <path class="edge" d="M709 1089 V1097 H575 V1110" marker-end="url(#architecture-arrow)"/>
+  <path class="passed" d="M480 1158 V1196" marker-end="url(#architecture-pass-arrow)"/>
+
+  <!-- User entry and host selection. -->
+  <g text-anchor="middle">
+    <rect class="node" x="318" y="26" width="324" height="50" rx="13" fill="#FFFFFF" stroke="#64748B"/>
+    <text class="title" x="480" y="59">User Migration Request</text>
+    <rect class="node" x="165" y="151" width="270" height="42" rx="12" fill="#FFFFFF" stroke="#64748B"/>
+    <rect class="node" x="525" y="151" width="270" height="42" rx="12" fill="#FFFFFF" stroke="#64748B"/>
+    <text class="title" x="300" y="180">Codex</text>
+    <text class="context" x="480" y="179">or</text>
+    <text class="title" x="660" y="180">Claude Code</text>
+    <rect class="node" x="306" y="220" width="348" height="45" rx="12" fill="#E7EDF5" stroke="#64748B"/>
+    <text class="title" x="480" y="250">Host-Specific Integration</text>
+  </g>
+  <text class="layer-title" x="70" y="130">HOST LAYER</text>
+  <text class="context" x="890" y="130" text-anchor="end">Choose one host per migration run</text>
+
+  <!-- Root agent and its available worker roles. -->
+  <text class="layer-title" x="70" y="320" style="fill:#573889">AGENTIC LAYER</text>
+  <text class="context" x="890" y="320" text-anchor="end">AI reasoning and implementation</text>
+  <g text-anchor="middle">
+    <rect class="node" x="276" y="340" width="408" height="69" rx="14" fill="#EFE7FF" stroke="#8B5CF6"/>
+    <text class="title" x="480" y="368">Orchestrator Agent</text>
+    <text class="detail" x="480" y="392">Root session + Ferrify migration skill</text>
+    <rect x="284" y="421" width="392" height="27" rx="5" fill="#F9F6FF"/>
+    <text class="annotation" x="480" y="440">Native delegation and structured handoffs</text>
+    <text class="context" x="480" y="778">Six available roles · one active task claim per run</text>
+  </g>
+  <g fill="#FFF4EC" stroke="#B76E41">
+    <rect class="node" x="86" y="464" width="330" height="82" rx="13"/>
+    <rect class="node" x="544" y="464" width="330" height="82" rx="13"/>
+    <rect class="node" x="86" y="566" width="330" height="82" rx="13"/>
+    <rect class="node" x="544" y="566" width="330" height="82" rx="13"/>
+    <rect class="node" x="86" y="668" width="330" height="82" rx="13"/>
+    <rect class="node" x="544" y="668" width="330" height="82" rx="13"/>
+  </g>
+  <g>
+    <text class="title" x="105" y="491">Analyst</text>
+    <text class="detail" x="105" y="515">Analyse source code</text>
+    <text class="detail" x="105" y="537">Scope and migration plan</text>
+    <text class="title" x="563" y="491">Test Designer</text>
+    <text class="detail" x="563" y="515">Prepare cases and oracle</text>
+    <text class="detail" x="563" y="537">Frozen test contract</text>
+    <text class="title" x="105" y="593">Migrator</text>
+    <text class="writer" x="399" y="592" text-anchor="end">Candidate writer</text>
+    <text class="detail" x="105" y="617">Implement and repair</text>
+    <text class="detail" x="105" y="639">Native Rust candidate</text>
+    <text class="title" x="563" y="593">Verifier</text>
+    <text class="detail" x="563" y="617">Check behaviour</text>
+    <text class="detail" x="563" y="639">Evidence and counterexamples</text>
+    <text class="title" x="105" y="695">Optimizer</text>
+    <text class="writer" x="399" y="694" text-anchor="end">Candidate writer</text>
+    <text class="detail" x="105" y="719">Profile and optimise</text>
+    <text class="detail" x="105" y="741">Runtime and memory</text>
+    <text class="title" x="563" y="695">Reviewer</text>
+    <text class="detail" x="563" y="719">Independent review</text>
+    <text class="detail" x="563" y="741">Final findings</text>
+  </g>
+  <text class="annotation" x="916" y="826" text-anchor="end">Task claims · Validated handoffs</text>
+
+  <!-- Workflow policy and the acceptance gate. -->
+  <text class="layer-title" x="70" y="873" style="fill:#185E56">DETERMINISTIC LAYER · NATIVE RUST</text>
+  <text class="context" x="890" y="873" text-anchor="end">Workflow enforcement and acceptance</text>
+  <g text-anchor="middle">
+    <rect class="node" x="262" y="891" width="436" height="72" rx="14" fill="#E0F5F2" stroke="#0D9488"/>
+    <text class="title" x="480" y="921">Workflow Controller</text>
+    <text class="detail" x="480" y="948">State · Task claims · Deadlines · Recovery</text>
+    <rect class="node" x="86" y="991" width="330" height="98" rx="13" fill="#EAF8F6" stroke="#0D9488"/>
+    <text class="title" x="251" y="1024">Execution Engine</text>
+    <text class="detail" x="251" y="1050">Differential verification</text>
+    <text class="detail" x="251" y="1072">Performance benchmarking</text>
+    <rect class="node" x="544" y="991" width="330" height="98" rx="13" fill="#EAF8F6" stroke="#0D9488"/>
+    <text class="title" x="709" y="1024">Evidence and State</text>
+    <text class="detail" x="709" y="1050">SHA-256 integrity</text>
+    <text class="detail" x="709" y="1072">Execution history · Atomic checkpoints</text>
+    <rect class="node" x="294" y="1110" width="372" height="48" rx="13" fill="#D6F1ED" stroke="#0D9488"/>
+    <text class="title" x="480" y="1142">Deterministic Final Gate</text>
+    <rect class="node" x="225" y="1196" width="510" height="58" rx="14" fill="#D6F1ED" stroke="#0D9488"/>
+    <text class="title" x="480" y="1233">Accepted Rust Port + Migration Reports</text>
+  </g>
+  <text x="493" y="1188" font-size="16" font-weight="600" style="fill:#185E56">Pass</text>
+</svg>

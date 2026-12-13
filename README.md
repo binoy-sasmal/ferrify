@@ -14,7 +14,32 @@ Ferrify is an **agent-agnostic multi-agent software migration framework** for pr
 
 Compatibility claims are limited to the frozen case-study scopes. The cross-host study establishes workflow support on both hosts. Its two implementations and separate measurement sessions cannot establish a controlled model ranking. [Experimental Evaluation](#experimental-evaluation)
 
-## Quick start
+## Architecture
+
+![Ferrify system architecture. A migration runs on either Codex or Claude Code. The orchestrator delegates worker claims to a matching native role. The Rust controller runs verification and benchmarking, records evidence and accepts a port only after the final gate passes.](docs/assets/architecture.svg)
+
+*System architecture.* A single coding-agent host runs the orchestration skill and supplies native worker sessions. The Rust controller owns task claims, runs deterministic checks and binds acceptance to the frozen candidate and its evidence. Each migration run has one active claim at a time. `ferrify report` generates the migration reports from saved evidence. [Workflow and trust boundary](docs/workflow-v0.2.md)
+
+## Specialised Agent Roles
+
+| Native role | Responsibility |
+| --- | --- |
+| Analyst | Inspects the pinned source and proposes the compatibility scope and migration plan. |
+| Test Designer | Prepares public cases, reference observations and workloads for the frozen test contract. |
+| Migrator | Implements and repairs the native Rust candidate in the assigned worktree. |
+| Verifier | Checks the scoped behaviour, records counterexamples and prepares verification and measurement handoffs for the controller. |
+| Optimizer | Profiles the verified candidate and may change or retain it based on runtime and memory evidence. |
+| Reviewer | Independently reviews the frozen candidate and coordinates holdout delivery. The controller runs the committed holdout. |
+
+The host's root session acts as Orchestrator. Only the claimed Migrator or Optimizer may change the candidate. [Canonical agent definitions](agents/)
+
+## Migration Workflow
+
+![Ten-stage Ferrify workflow from Analyze to Finalize. A public compatibility failure can enter a bounded Migrator repair and return to Verify. Only a passing deterministic final gate reaches Verified Migration Completed.](docs/assets/migration-workflow.svg)
+
+*Migration workflow.* The numbered stages show the successful path. A failed public Verify can enter a separate `Repair` claim while budget remains. The Migrator submits a changed candidate, then the controller returns to Verify. Finalize reaches completion only when the deterministic gate passes. [Stage and recovery rules](docs/workflow-v0.2.md)
+
+## Quick Start
 
 Use Linux x86-64 or WSL2 with Git, Rustup and a C linker. The release pins Rust 1.91.1. Install the CLI from the release checkout.
 
@@ -59,28 +84,6 @@ The example sends identical stdin to `/usr/bin/cat` and `/usr/bin/tee`. Results 
 
 Exit statuses are `0` for success, `1` for a failed comparison or gate, and `2` for invalid input, stale or missing evidence, unsupported platform or an infrastructure failure. The [case-study config](case-studies/csv-diff/ferrify.toml) shows both comparator modes. Text and stderr use exact bytes. JSON comparison ignores object key order, preserves array order and rejects duplicate keys or malformed JSON.
 
-## Architecture
-
-```mermaid
-flowchart TB
-    Request["User request and compatibility scope"] --> Host
-    subgraph AgentSide["Coding-agent host"]
-        Host["Codex or Claude Code"] --> Skill["Ferrify orchestration skill"]
-        Skill <-->|"Native delegation and handoffs"| Roles["Specialised migration agents<br/>Analyse · design tests · port · verify · optimise · review"]
-    end
-    Roles -->|"Write candidate"| Candidate["Native Rust candidate"]
-    Skill <-->|"Claim tasks and submit evidence"| Controller
-    subgraph RustSide["Ferrify Rust CLI"]
-        Controller["Workflow controller<br/>Checkpoints, deadlines and final gate"] --> Engine["Verification and benchmarking<br/>Pinned oracle, output comparison and timing"]
-        Engine --> Evidence["SHA-256-bound evidence<br/>Compatibility, runtime and peak RSS"]
-        Evidence -->|"Validate saved receipts"| Controller
-    end
-    Candidate --> Engine
-    Controller -->|"Final gate passes"| Deliverable["Accepted Rust port and reports"]
-```
-
-The host runs the models and dispatches native workers under the orchestration skill. The provider-neutral controller accepts one claim at a time and validates each handoff with the local engine. The Linux runner uses explicit argument vectors, bounded output capture and process-group deadlines. The final gate ties verification and timing to the frozen candidate and inputs, including the evaluator's holdout commitment. Verify filesystem effects separately when your contract includes them. [Workflow and trust boundary](docs/workflow-v0.2.md) · [Execution architecture decisions](docs/decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
-
 ## Experimental Evaluation
 
 ### `csv-diff` Python to Rust · v0.1 release audit
@@ -120,7 +123,9 @@ All three generated benchmark workloads matched the Python output exactly for bo
 
 The optional v0.2 comparison of standalone, single-agent Ferrify and multi-agent Ferrify was deferred. The v0.1 paired study and the v0.2 cross-host study are the completed agent evaluations.
 
-## Reproduce `csv-diff`
+## Reproducibility and Evidence
+
+### Reproduce `csv-diff`
 
 Install CPython 3.12 and use GNU `/usr/bin/time` for benchmarks. The original CLI bootstraps into a local virtual environment with hash-locked wheels. Set `PYTHON=python3.12` for the bootstrap if `python3` points to another version. Start from a fresh checkout.
 
@@ -153,4 +158,10 @@ target/release/ferrify record --config "$generated"
 target/release/ferrify verify --config "$generated"
 ```
 
-For `strip-tags`, follow the pinned reference and benchmark instructions in its case study. [strip-tags setup and reproduction](case-studies/strip-tags/README.md) · [Ferrify v0.2.0 release notes](RELEASE_NOTES_V0.2.md) · [Ferrify v0.1.0 release notes](RELEASE_NOTES.md)
+### Reproduce `strip-tags`
+
+Follow the pinned reference and benchmark instructions in the case study. [strip-tags setup and reproduction](case-studies/strip-tags/README.md) · [Ferrify v0.2.0 release notes](RELEASE_NOTES_V0.2.md) · [Ferrify v0.1.0 release notes](RELEASE_NOTES.md)
+
+## Limitations and Documentation
+
+The Linux runner uses explicit argument vectors, bounded output capture and process-group deadlines. The final gate ties verification and timing to the frozen candidate and inputs, including the evaluator's holdout commitment. Verify filesystem effects separately when the contract includes them. Separate worktrees provide procedural separation within a shared filesystem. [Workflow and trust boundary](docs/workflow-v0.2.md) · [Execution architecture decisions](docs/decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
