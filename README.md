@@ -2,9 +2,27 @@
 
 **Ferrify. Verify. Optimise.**
 
-Ferrify is a Linux CLI and portable agent skill for verifying native Rust migrations. It records observable behavior from the original executable, finds differences in a candidate and measures runtime and peak RSS on workloads whose outputs match. The [csv-diff case study](case-studies/csv-diff/COMPATIBILITY.md) ports a scoped subset of Simon Willison's Python CLI.
+Ferrify is a Linux CLI and portable agent skill for verifying native Rust migrations. It records observable behavior from the original executable, finds differences in a candidate and measures runtime and peak RSS on workloads whose outputs match.
 
-## Audited results
+## Multi-agent workflow (v0.2 development)
+
+Ferrify assigns and tracks tasks, freezes the evaluation contract, runs the audited verification and benchmark engine, and evaluates the final gate. Codex and Claude Code supply native subagents for analysis, test design, implementation, verification, optimisation and review. A host invokes each role and submits its handoff. The Rust controller runs without provider credentials.
+
+```bash
+cargo install --locked --path crates/ferrify
+ferrify setup --host all --dry-run
+ferrify setup --host codex          # or --host claude-code
+```
+
+Start a new host session at the project root and invoke `ferrify-migration` with a pinned CLI and a compatibility scope. Check the host validation status and workflow examples before use. [Host setup](docs/hosts-v0.2.md) · [Workflow protocol](docs/workflow-v0.2.md) · [New strip-tags scope](case-studies/strip-tags/SCOPE.md)
+
+The v0.2 case study pins Simon Willison's `strip-tags` 0.6. Its two Rust ports cover scoped HTML text extraction, whitespace minification, stdin and regular files, and selected CLI diagnostics. The HTML5 DOM port is the default. Arbitrary malformed HTML, alternate encodings and custom CSS selectors are outside the frozen scope. [Full strip-tags compatibility matrix](case-studies/strip-tags/SCOPE.md)
+
+Codex and Claude Code both completed the ten-stage controller workflow with native subagents and passed all eight deterministic acceptance checks. Each port passed **41/41 public cases** and **20/20 fresh independent first-pass cases**. The follow-up reused the original native candidate sources and preserved the original deadline-limited runs and first-pass evidence. [Controller receipts](reports/strip-tags-v0.2-followup/controller-runs.json)
+
+On the verified 10,000-article WSL2 workload, the default Codex port measured **55.73× speedup** and **67.82% lower median peak RSS**. The Claude Code buffered port measured **213.28× speedup** and **94.99% lower median peak RSS**. Both used the same Rust release settings and each was measured against its own paired run of the pinned Python reference. [Case-study results, raw samples and limitations](reports/strip-tags-v0.2-followup/README.md) · [Audit](AUDIT_V0.2.md)
+
+## Audited v0.1 results
 
 On the verified **100k-row mixed workload**, the Rust port ran **3.23× faster** and used **63.06% less median peak RSS** than the pinned Python reference.
 

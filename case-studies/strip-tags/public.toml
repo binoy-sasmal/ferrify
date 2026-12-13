@@ -1,0 +1,314 @@
+schema_version = 1
+results_dir = "results"
+fixtures_dir = "cases"
+timeout_ms = 5000
+max_output_bytes = 8388608
+jobs = 2
+
+[reference]
+argv = ["reference.sh"]
+inputs = [
+    "upstream.lock",
+    "requirements.lock",
+    ".upstream/strip_tags/cli.py",
+    ".upstream/strip_tags/lib.py",
+    ".venv/lib/python3.12/site-packages/strip_tags/__init__.py",
+    ".venv/lib/python3.12/site-packages/strip_tags/__main__.py",
+    ".venv/lib/python3.12/site-packages/strip_tags/cli.py",
+    ".venv/lib/python3.12/site-packages/strip_tags/lib.py",
+    ".venv/lib/python3.12/site-packages/strip_tags-0.6.dist-info/METADATA",
+    ".venv/lib/python3.12/site-packages/click/core.py",
+    ".venv/lib/python3.12/site-packages/bs4/__init__.py",
+    ".venv/lib/python3.12/site-packages/soupsieve/__init__.py",
+    ".venv/lib/python3.12/site-packages/typing_extensions.py",
+    ".venv/lib/python3.12/site-packages/html5lib/html5parser.py",
+    ".venv/lib/python3.12/site-packages/six.py",
+    ".venv/lib/python3.12/site-packages/webencodings/__init__.py",
+]
+
+[candidate]
+argv = ["../../target/release/strip-tags-rs"]
+inputs = ["port/Cargo.toml", "port/Cargo.lock", "port/src/main.rs"]
+
+[environment]
+PYTHONHASHSEED = "0"
+
+[[cases]]
+id = "empty"
+args = []
+stdin = "empty.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "only-whitespace"
+args = []
+stdin = "only-whitespace.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "plain-text"
+args = []
+stdin = "plain-text.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "nested-inline"
+args = []
+stdin = "nested-inline.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "adjacent-blocks"
+args = []
+stdin = "adjacent-blocks.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "spaced-blocks"
+args = []
+stdin = "spaced-blocks.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "multiple-headings"
+args = []
+stdin = "multiple-headings.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "ordered-list"
+args = []
+stdin = "ordered-list.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "definition-list"
+args = []
+stdin = "definition-list.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "inline-breaks"
+args = []
+stdin = "inline-breaks.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "comments"
+args = []
+stdin = "comments.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "doctype-head-body"
+args = []
+stdin = "doctype-head-body.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "hidden-boolean"
+args = []
+stdin = "hidden-boolean.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "script-style"
+args = []
+stdin = "script-style.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "datalist-ruby"
+args = []
+stdin = "datalist-ruby.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "image-alt"
+args = []
+stdin = "image-alt.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "quoted-angle-attribute"
+args = []
+stdin = "quoted-angle-attribute.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "uppercase-tag-attribute"
+args = []
+stdin = "uppercase-tag-attribute.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "named-entities"
+args = []
+stdin = "named-entities.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "numeric-entities"
+args = []
+stdin = "numeric-entities.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "utf8-meta"
+args = []
+stdin = "utf8-meta.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "utf8-bom"
+args = []
+stdin = "utf8-bom.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "pre-text"
+args = []
+stdin = "pre-text.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "minify-spaces"
+args = ["--minify"]
+stdin = "minify-spaces.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "minify-blank-lines"
+args = ["--minify"]
+stdin = "minify-blank-lines.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "minify-text-boundaries"
+args = ["--minify"]
+stdin = "minify-text-boundaries.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "minify-entity-space"
+args = ["--minify"]
+stdin = "minify-entity-space.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "textarea"
+args = []
+stdin = "textarea.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "nbsp-only"
+args = []
+stdin = "nbsp-only.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "footer-with-image"
+args = []
+stdin = "footer-with-image.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "heading-crlf"
+args = []
+stdin = "heading-crlf.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "minify-pre"
+args = ["-m"]
+stdin = "pre-text.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "file-short"
+args = ["-i","{{fixtures}}/adjacent-blocks.html"]
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "file-long-minify"
+args = ["--input","{{fixtures}}/minify-spaces.html","--minify"]
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "input-explicit-stdin"
+args = ["-i","-"]
+stdin = "named-entities.html"
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "input-equals"
+args = ["--input={{fixtures}}/image-alt.html"]
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "help"
+args = ["--help"]
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "version"
+args = ["--version"]
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "unknown-option"
+args = ["--definitely-unknown"]
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "missing-input-value"
+args = ["-i"]
+required = true
+stdout_mode = "exact"
+
+[[cases]]
+id = "missing-relative-file"
+args = ["-i","absent.html"]
+required = true
+stdout_mode = "exact"
+

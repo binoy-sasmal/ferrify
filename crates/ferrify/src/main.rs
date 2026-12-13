@@ -7,7 +7,7 @@ use std::process::ExitCode;
 use anyhow::{Context, Result, ensure};
 use clap::{Parser, Subcommand};
 use ferrify::config::Config;
-use ferrify::{benchmark, evidence, gate, record, report, verify};
+use ferrify::{benchmark, evidence, gate, record, report, setup, verify, workflow};
 
 #[derive(Parser)]
 #[command(version, about = "Record, verify and benchmark executable behavior")]
@@ -20,6 +20,10 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Operation {
+    /// Render or install native host roles and the portable workflow skill
+    Setup(setup::SetupArgs),
+    /// Coordinate a migration through native host delegation and evidence checks
+    Workflow(workflow::WorkflowArgs),
     /// Create a sample config and stdin fixture
     Init,
     /// Record stable reference observations without overwriting a snapshot
@@ -92,13 +96,18 @@ fn init(path: &Path) -> Result<()> {
 }
 
 fn run(cli: Cli) -> Result<i32> {
-    if matches!(cli.command, Operation::Init) {
-        init(&cli.config)?;
-        return Ok(0);
-    }
+    let command = match cli.command {
+        Operation::Setup(args) => return setup::command(args),
+        Operation::Workflow(args) => return workflow::command(args, &cli.config),
+        Operation::Init => {
+            init(&cli.config)?;
+            return Ok(0);
+        }
+        command => command,
+    };
     let config = Config::load(&cli.config)?;
-    match cli.command {
-        Operation::Init => unreachable!(),
+    match command {
+        Operation::Init | Operation::Setup(_) | Operation::Workflow(_) => unreachable!(),
         Operation::Record => {
             record::record(&config)?;
             println!(

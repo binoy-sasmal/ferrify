@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "sha256": "340c69ae64a00a5ac73e460a1da70261af1fdf0489abe8bbb59da6432647dd2f",
+  "content": {
+    "binding": {
+      "config_sha256": "a865f9bace7d80668703e9101f52932dc8b5743d88b84bf7957dedca502d00f1",
+      "reference_sha256": "09f650c94fe832c2b73216aa1e3383ccac51b91e7c31073353335e9f5f627347",
+      "candidate_sha256": "fd97de69786a55cbaff67067eadbff84d4cf60017df1a1db3b48955f59bdf585",
+      "time_sha256": "3b11dec50514a8473e9f6efa7a34d584d0657538c09988f61b72d38ad4991a10"
+    },
+    "protocol": "Sequential, alternating order with warm caches. Full output is checked before timing and each sample is compared with that executable's preflight output. Monotonic wall nanoseconds span GNU time launch through reaping, including CLI startup and overlapping pipe capture. Exit polling can add up to one 1 ms polling interval plus scheduling delay. Peak RSS is GNU time %M in KiB for the command, with the Linux inherited RSS floor for small processes. The metric does not sum concurrent process-tree memory.",
+    "host": {
+      "timestamp_unix_seconds": 1797196276,
+      "os": "Ubuntu 24.04.1 LTS",
+      "kernel": "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+      "cpu": "AMD Ryzen 7 7735HS with Radeon Graphics",
+      "logical_cpus": 16,
+      "memory_kib": 6940544,
+      "time_version": "time (GNU Time) UNKNOWN",
+      "time_package_version": "1.9-0.2build1"
+    },
+    "warmups": 3,
+    "runs": 10,
+    "primary_workload": "structured-10k",
+    "environment": {
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PYTHONHASHSEED": "0",
+      "TZ": "UTC"
+    },
+    "fixtures": {
+      "structured-100.html": {
+        "bytes": 18856,
+        "sha256": "bbcabbe032ac47e131d40791f624ff4efa33fed5a8c8183693800f7a6b87c8b3"
+      },
+      "structured-1000.html": {
+        "bytes": 187886,
+        "sha256": "3b4e92b3ce0d48a3a69fe38ec984ed3919a2b7493f05ea79584d18311801c75d"
+      },
+      "structured-10000.html": {
+        "bytes": 1878186,
+        "sha256": "4cb5d75b9b6ef1f5b02a3cd6fe38dd6b9e3ad71c79a4aa2c1b8f64863b835524"
+      }
+    },
+    "workloads": [
+      {
+        "id": "structured-100",
+        "required": true,
+        "stdout_mode": "exact",
+        "reference_argv": [
+          "/mnt/d/Projects/ferrify/.local-dev/v02-final-codex/case-studies/strip-tags/benchmarks/../reference.sh"
+        ],
+        "candidate_argv": [
+          "/mnt/d/Projects/ferrify/.local-dev/v02-final-codex/case-studies/strip-tags/benchmarks/../../../target/release/strip-tags-rs"
+        ],
+        "status": "passed",
+        "reference_output_sha256": "637ce458f4407c14f72475f8ad347cdc9dd0753af2201ec69c0d25f3c8f5ee52",
+        "candidate_output_sha256": "637ce458f4407c14f72475f8ad347cdc9dd0753af2201ec69c0d25f3c8f5ee52",
+        "differences": [],
+        "detail": null,
+        "samples": [
+          {
+            "iteration": 1,
+            "side": "reference",
+            "wall_ns": 1429707454,
+            "peak_rss_kib": 27704
+          },
+          {
+            "iteration": 1,
+            "side": "candidate",
+            "wall_ns": 20903365,
+            "peak_rss_kib": 2948
+          },
+          {
+            "iteration": 2,
+            "side": "candidate",
+            "wall_ns": 18414293,
+            "peak_rss_kib": 2964
+          },
+          {
+            "iteration": 2,
+            "side": "reference",
+            "wall_ns": 1200696032,
+            "peak_rss_kib": 27948
+          },
+          {
+            "iteration": 3,
+            "side": "reference",
+            "wall_ns": 1409248028,
+            "peak_rss_kib": 27668
+          },
+          {
+            "iteration": 3,
+            "side": "candidate",
+            "wall_ns": 19706613,
+            "peak_rss_kib": 2936
+          },
+          {
+            "iteration": 4,
+            "side": "candidate",
+            "wall_ns": 18851786,
+            "peak_rss_kib": 2968
+          },
+          {
+            "iteration": 4,
+            "side": "reference",
+            "wall_ns": 1163690427,
+            "peak_rss_kib": 27708
+          },
+          {
+            "iteration": 5,
+            "side": "reference",
+            "wall_ns": 1161858734,
+            "peak_rss_kib": 27796
+          },
+          {
+            "iteration": 5,
+            "side": "candidate",
+            "wall_ns": 20452880,
+            "peak_rss_kib": 2936
+          },
+          {
+            "iteration": 6,
+            "side": "candidate",
+            "wall_ns": 21871583,
+            "peak_rss_kib": 2964
+          },
+          {
+            "iteration": 6,
+            "side": "reference",
+            "wall_ns": 1308237280,
+            "peak_rss_kib": 27600
+          },
+          {
+            "iteration": 7,
+            "side": "reference",
+            "wall_ns": 1177721278,
+            "peak_rss_kib": 27720
+          },
+          {
+            "iteration": 7,
+            "side": "candidate",
+            "wall_ns": 19042971,
+            "peak_rss_kib": 3024
+          },
+          {
+            "iteration": 8,
+            "side": "candidate",
+            "wall_ns": 18052370,
+            "peak_rss_kib": 3048
+          },
+          {
+            "iteration": 8,
+            "side": "reference",
+            "wall_ns": 1387982731,
+            "peak_rss_kib": 27916
+          },
+          {
+            "iteration": 9,
+            "side": "reference",
+            "wall_ns": 1194243777,
+            "peak_rss_kib": 27088
+          },
+          {
+            "iteration": 9,
+            "side": "candidate",
+            "wall_ns": 20469455,
+            "peak_rss_kib": 2968
+          },
+          {
+            "iteration": 10,
+            "side": "candidate",
+            "wall_ns": 18035349,
+            "peak_rss_kib": 2968
+          },
+          {
+            "iteration": 10,
+            "side": "reference",
+            "wall_ns": 1189505198,
+            "peak_rss_kib": 27896
+          }
+        ]
+      },
+      {
+        "id": "structured-1k",
+        "required": true,
+        "stdout_mode": "exact",
+        "reference_argv": [
+          "/mnt/d/Projects/ferrify/.local-dev/v02-final-codex/case-studies/strip-tags/benchmarks/../reference.sh"
+        ],
+        "candidate_argv": [
+          "/mnt/d/Projects/ferrify/.local-dev/v02-final-codex/case-studies/strip-tags/benchmarks/../../../target/release/strip-tags-rs"
+        ],
+        "status": "passed",
+        "reference_output_sha256": "ecb4e991fc31bbe6ee95ee1468b01aa1d952e9151e57341568ce7ff840a5fbe0",
+        "candidate_output_sha256": "ecb4e991fc31bbe6ee95ee1468b01aa1d952e9151e57341568ce7ff840a5fbe0",
+        "differences": [],
+        "detail": null,
+        "samples": [
+          {
+            "iteration": 1,
+            "side": "reference",
+            "wall_ns": 1650992196,
+            "peak_rss_kib": 34704
+          },
+          {
+            "iteration": 1,
+            "side": "candidate",
+            "wall_ns": 28774014,
+            "peak_rss_kib": 5912
+          },
+          {
+            "iteration": 2,
+            "side": "candidate",
+            "wall_ns": 28704186,
+            "peak_rss_kib": 5900
+          },
+          {
+            "iteration": 2,
+            "side": "reference",
+            "wall_ns": 1749778140,
+            "peak_rss_kib": 34744
+          },
+          {
+            "iteration": 3,
+            "side": "reference",
+            "wall_ns": 1662115325,
+            "peak_rss_kib": 34816
+          },
+          {
+            "iteration": 3,
+            "side": "candidate",
+            "wall_ns": 30786120,
+            "peak_rss_kib": 5912
+          },
+          {
+            "iteration": 4,
+            "side": "candidate",
+            "wall_ns": 28802425,
+            "peak_rss_kib": 5912
+          },
+          {
+            "iteration": 4,
+            "side": "reference",
+            "wall_ns": 1689533276,
+            "peak_rss_kib": 34876
+          },
+          {
+            "iteration": 5,
+            "side": "reference",
+            "wall_ns": 1869938034,
+            "peak_rss_kib": 34924
+          },
+          {
+            "iteration": 5,
+            "side": "candidate",
+            "wall_ns": 29418707,
+            "peak_rss_kib": 5848
+          },
+          {
+            "iteration": 6,
+            "side": "candidate",
+            "wall_ns": 30512812,
+            "peak_rss_kib": 5848
+          },
+          {
+            "iteration": 6,
+            "side": "reference",
+            "wall_ns": 1888322868,
+            "peak_rss_kib": 34808
+          },
+          {
+            "iteration": 7,
+            "side": "reference",
+            "wall_ns": 1646934165,
+            "peak_rss_kib": 34656
+          },
+          {
+            "iteration": 7,
+            "side": "candidate",
+            "wall_ns": 30724895,
+            "peak_rss_kib": 5912
+          },
+          {
+            "iteration": 8,
+            "side": "candidate",
+            "wall_ns": 28679796,
+            "peak_rss_kib": 5804
+          },
+          {
+            "iteration": 8,
+            "side": "reference",
+            "wall_ns": 1652604468,
+            "peak_rss_kib": 35144
+          },
+          {
+            "iteration": 9,
+            "side": "reference",
+            "wall_ns": 1681377080,
+            "peak_rss_kib": 34580
+          },
+          {
+            "iteration": 9,
+            "side": "candidate",
+            "wall_ns": 31310967,
+            "peak_rss_kib": 5788
+          },
+          {
+            "iteration": 10,
+            "side": "candidate",
+            "wall_ns": 32612687,
+            "peak_rss_kib": 5912
+          },
+          {
+            "iteration": 10,
+            "side": "reference",
+            "wall_ns": 1899300399,
+            "peak_rss_kib": 34520
+          }
+        ]
+      },
+      {
+        "id": "structured-10k",
+        "required": true,
+        "stdout_mode": "exact",
+        "reference_argv": [
+          "/mnt/d/Projects/ferrify/.local-dev/v02-final-codex/case-studies/strip-tags/benchmarks/../reference.sh"
+        ],
+        "candidate_argv": [
+          "/mnt/d/Projects/ferrify/.local-dev/v02-final-codex/case-studies/strip-tags/benchmarks/../../../target/release/strip-tags-rs"
+        ],
+        "status": "passed",
+        "reference_output_sha256": "b3d2cfdaa7f81b9b9f0aafb352baa437aee912cd105997d10174c118e7c49cc3",
+        "candidate_output_sha256": "b3d2cfdaa7f81b9b9f0aafb352baa437aee912cd105997d10174c118e7c49cc3",
+        "differences": [],
+        "detail": null,
+        "samples": [
+          {
+            "iteration": 1,
+            "side": "reference",
+            "wall_ns": 7276602755,
+            "peak_rss_kib": 105384
+          },
+          {
+            "iteration": 1,
+            "side": "candidate",
+            "wall_ns": 130591174,
+            "peak_rss_kib": 33876
+          },
+          {
+            "iteration": 2,
+            "side": "candidate",
+            "wall_ns": 129622132,
+            "peak_rss_kib": 33836
+          },
+          {
+            "iteration": 2,
+            "side": "reference",
+            "wall_ns": 7333764578,
+            "peak_rss_kib": 105156
+          },
+          {
+            "iteration": 3,
+            "side": "reference",
+            "wall_ns": 7497099147,
+            "peak_rss_kib": 105388
+          },
+          {
+            "iteration": 3,
+            "side": "candidate",
+            "wall_ns": 134765984,
+            "peak_rss_kib": 33836
+          },
+          {
+            "iteration": 4,
+            "side": "candidate",
+            "wall_ns": 130287613,
+            "peak_rss_kib": 33944
+          },
+          {
+            "iteration": 4,
+            "side": "reference",
+            "wall_ns": 7407828634,
+            "peak_rss_kib": 105524
+          },
+          {
+            "iteration": 5,
+            "side": "reference",
+            "wall_ns": 7260972007,
+            "peak_rss_kib": 105672
+          },
+          {
+            "iteration": 5,
+            "side": "candidate",
+            "wall_ns": 140313563,
+            "peak_rss_kib": 33944
+          },
+          {
+            "iteration": 6,
+            "side": "candidate",
+            "wall_ns": 126758275,
+            "peak_rss_kib": 33900
+          },
+          {
+            "iteration": 6,
+            "side": "reference",
+            "wall_ns": 7172103625,
+            "peak_rss_kib": 105204
+          },
+          {
+            "iteration": 7,
+            "side": "reference",
+            "wall_ns": 7257070855,
+            "peak_rss_kib": 105520
+          },
+          {
+            "iteration": 7,
+            "side": "candidate",
+            "wall_ns": 139483557,
+            "peak_rss_kib": 33944
+          },
+          {
+            "iteration": 8,
+            "side": "candidate",
+            "wall_ns": 142974133,
+            "peak_rss_kib": 33924
+          },
+          {
+            "iteration": 8,
+            "side": "reference",
+            "wall_ns": 7340774719,
+            "peak_rss_kib": 105400
+          },
+          {
+            "iteration": 9,
+            "side": "reference",
+            "wall_ns": 7193424493,
+            "peak_rss_kib": 105624
+          },
+          {
+            "iteration": 9,
+            "side": "candidate",
+            "wall_ns": 128471021,
+            "peak_rss_kib": 33944
+          },
+          {
+            "iteration": 10,
+            "side": "candidate",
+            "wall_ns": 127741699,
+            "peak_rss_kib": 33932
+          },
+          {
+            "iteration": 10,
+            "side": "reference",
+            "wall_ns": 7076862235,
+            "peak_rss_kib": 105480
+          }
+        ]
+      }
+    ]
+  }
+}

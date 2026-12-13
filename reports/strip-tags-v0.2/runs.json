@@ -1,0 +1,209 @@
+{
+  "codex": {
+    "run_id": "strip-tags-codex-v02-02",
+    "state": "blocked",
+    "terminal_reason": "run time budget expired",
+    "last_phase": "review",
+    "started_at_unix_seconds": 1797157877,
+    "last_event_at_unix_seconds": 1797175662,
+    "contract_id": "58e847f6d63bc037300e5c881bc55667ea7278e96c41ddfccae824397fcdbfcc",
+    "frozen_candidate_id": "80b8b30585b47879379f18ef954ecc6206777fd42ef7462b729a8724d58c3b93",
+    "executable_sha256": "ca0520d1d420fe383a24f25f27dc5588ebfec49a9f5f735c00e6fd80d1c37a79",
+    "candidate_inputs_sha256": {
+      "Cargo.toml": "cde2b8703b4cd4220e06b052a010244fda6ea11a052e027d8e315a1cf45c6802",
+      "Cargo.lock": "dbcd428d10622eb93a209658dc30659789ef9d6341af8f4213c8fe668f9a36b4",
+      "src/main.rs": "299562b520a32e311060330795a8745e5f691ce611a2ed2abd704ae415ddc052"
+    },
+    "repairs": 1,
+    "optimisation_claims": 1,
+    "receipt_sha256": {
+      "codex-baseline.json": "18a6bf42ab8a43cfd16bf174497358137ec99d3b1ddd1e9fa7e81e6d27a0c799",
+      "codex-public-verification.json": "ba6c590ce50e202b9d9594f00bec6dfbd6aa48a96e16f25ebbb58cc6e5416782",
+      "codex-benchmarks.json": "c3f6085594a45d6aa8d48b843c535add57f863e81004c20a6174900f92bc9062"
+    },
+    "standalone_evidence_sha256": {
+      "codex-independent-evaluation.json": "1177453a68099ff6f575510c6155fd86b8c509b7a8137778c0c3ee2f8c0150c3"
+    },
+    "submissions": [
+      {
+        "task_id": "analyze-001",
+        "phase": "analyze",
+        "attempt": 1,
+        "role": "analyst",
+        "host_execution_id": "01a26ef5-3333-77d2-a3b2-4602ce07df61",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797158025
+      },
+      {
+        "task_id": "prepare-002",
+        "phase": "prepare",
+        "attempt": 1,
+        "role": "test-designer",
+        "host_execution_id": "01a26ef7-7da5-7ed0-8af6-7b4e92728a59",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797158172
+      },
+      {
+        "task_id": "implement-003",
+        "phase": "implement",
+        "attempt": 1,
+        "role": "migrator",
+        "host_execution_id": "01a26ef9-c14d-7680-a121-cbc2bcebe01b",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797158269
+      },
+      {
+        "task_id": "verify-004",
+        "phase": "verify",
+        "attempt": 1,
+        "role": "verifier",
+        "host_execution_id": "01a26efb-430e-74f0-bc9b-afff2b9e8b92",
+        "controller_passed": false,
+        "timestamp_unix_seconds": 1797158461
+      },
+      {
+        "task_id": "repair-005",
+        "phase": "repair",
+        "attempt": 1,
+        "role": "migrator",
+        "host_execution_id": "01a26efe-3531-7732-90c6-75fd8dc5bf8e",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797158730
+      },
+      {
+        "task_id": "verify-006",
+        "phase": "verify",
+        "attempt": 1,
+        "role": "verifier",
+        "host_execution_id": "01a26f02-5743-7241-ac59-ff8d84796900",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797158921
+      },
+      {
+        "task_id": "baseline-007",
+        "phase": "baseline",
+        "attempt": 1,
+        "role": "verifier",
+        "host_execution_id": "01a26f05-4b0b-7a62-a79e-73ea0943e3c2",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797159249
+      },
+      {
+        "task_id": "optimize-008",
+        "phase": "optimize",
+        "attempt": 1,
+        "role": "optimizer",
+        "host_execution_id": "01a26f0a-37c9-76c2-ae7c-71d6b2a25595",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797159434
+      },
+      {
+        "task_id": "reverify-009",
+        "phase": "reverify",
+        "attempt": 1,
+        "role": "verifier",
+        "host_execution_id": "01a26f0d-108f-7711-9b81-cc2be0d115ef",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797159620
+      },
+      {
+        "task_id": "benchmark-010",
+        "phase": "benchmark",
+        "attempt": 1,
+        "role": "verifier",
+        "host_execution_id": "01a26f0f-f080-7d80-a0e3-321f671f09f7",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797159983
+      }
+    ]
+  },
+  "claude": {
+    "run_id": "strip-tags-claude-v02-01",
+    "state": "blocked",
+    "terminal_reason": "run time budget expired",
+    "last_phase": "reverify",
+    "started_at_unix_seconds": 1797157798,
+    "last_event_at_unix_seconds": 1797175664,
+    "contract_id": "58e847f6d63bc037300e5c881bc55667ea7278e96c41ddfccae824397fcdbfcc",
+    "frozen_candidate_id": null,
+    "executable_sha256": "898360b2452371e3cdf5045a1524d44ec8c7efeae6b35d28422a19e1f26fbdfa",
+    "candidate_inputs_sha256": {
+      "Cargo.toml": "8adcf9383ee4ef4e85a9ae59021d1ed38ae9874c4cd6185c9f626bf2140c1d44",
+      "Cargo.lock": "c87b17f523b4c5a8a0812c3740aef3c2f6d612a891662df8101b02c431d16587",
+      "src/main.rs": "d7d94a72e0a04231ccf978c4fb44065af7d52ab34aa4f61dce1a6cc27d6e28c3"
+    },
+    "repairs": 0,
+    "optimisation_claims": 1,
+    "receipt_sha256": {
+      "claude-baseline.json": "e633048267e028eb2b9358a6a9b5756096f1b099211fdda4e45ac74ac3de0c3a"
+    },
+    "standalone_evidence_sha256": {
+      "claude-public-verification.json": "9b98cb1a8f86e86b849409d42a7663826a2d1bc6f751c59d9e559b668e386b45",
+      "claude-benchmarks.json": "71ea539fd9f2c85cb3d70e8d4d4b263d63a23ece866d6d33a079b68b7bb30a80",
+      "claude-independent-evaluation.json": "d73af219942f92adddc17d1120f0fad217ba64ba235c11387874501dd49fa854"
+    },
+    "submissions": [
+      {
+        "task_id": "analyze-001",
+        "phase": "analyze",
+        "attempt": 1,
+        "role": "analyst",
+        "host_execution_id": "a9f1d78ff0799b738",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797158025
+      },
+      {
+        "task_id": "prepare-002",
+        "phase": "prepare",
+        "attempt": 1,
+        "role": "test-designer",
+        "host_execution_id": "adc423adb26f86aa5",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797158146
+      },
+      {
+        "task_id": "implement-003",
+        "phase": "implement",
+        "attempt": 1,
+        "role": "migrator",
+        "host_execution_id": "ae1797601746b11df",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797159040
+      },
+      {
+        "task_id": "verify-004",
+        "phase": "verify",
+        "attempt": 1,
+        "role": "verifier",
+        "host_execution_id": "a352e76e66e864a56",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797159282
+      },
+      {
+        "task_id": "baseline-005",
+        "phase": "baseline",
+        "attempt": 1,
+        "role": "verifier",
+        "host_execution_id": "a9775150b66088d45",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797159526
+      },
+      {
+        "task_id": "optimize-006",
+        "phase": "optimize",
+        "attempt": 1,
+        "role": "optimizer",
+        "host_execution_id": "a71dd6f20143a9f90",
+        "controller_passed": true,
+        "timestamp_unix_seconds": 1797159703
+      }
+    ]
+  },
+  "interrupted_codex": {
+    "run_id": "strip-tags-codex-v02-01",
+    "state": "blocked",
+    "last_phase": "implement",
+    "terminal_reason": "run time budget expired",
+    "host_limit": true
+  }
+}

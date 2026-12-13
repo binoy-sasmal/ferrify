@@ -1,0 +1,57 @@
+schema_version = 1
+results_dir = "results"
+fixtures_dir = "data"
+timeout_ms = 30000
+max_output_bytes = 8388608
+jobs = 1
+primary_workload = "structured-10k"
+
+[reference]
+argv = ["../reference.sh"]
+inputs = [
+    "../upstream.lock",
+    "../requirements.lock",
+    "../.upstream/strip_tags/cli.py",
+    "../.upstream/strip_tags/lib.py",
+    "../.venv/lib/python3.12/site-packages/strip_tags/__init__.py",
+    "../.venv/lib/python3.12/site-packages/strip_tags/__main__.py",
+    "../.venv/lib/python3.12/site-packages/strip_tags/cli.py",
+    "../.venv/lib/python3.12/site-packages/strip_tags/lib.py",
+    "../.venv/lib/python3.12/site-packages/strip_tags-0.6.dist-info/METADATA",
+    "../.venv/lib/python3.12/site-packages/click/core.py",
+    "../.venv/lib/python3.12/site-packages/bs4/__init__.py",
+    "../.venv/lib/python3.12/site-packages/soupsieve/__init__.py",
+    "../.venv/lib/python3.12/site-packages/typing_extensions.py",
+    "../.venv/lib/python3.12/site-packages/html5lib/html5parser.py",
+    "../.venv/lib/python3.12/site-packages/six.py",
+    "../.venv/lib/python3.12/site-packages/webencodings/__init__.py",
+]
+
+[candidate]
+argv = ["../../../target/release/strip-tags-rs"]
+inputs = ["../port/Cargo.toml", "../port/Cargo.lock", "../port/src/main.rs"]
+
+[environment]
+PYTHONHASHSEED = "0"
+
+[[workloads]]
+id = "structured-100"
+args = []
+stdin = "structured-100.html"
+required = true
+stdout_mode = "exact"
+
+[[workloads]]
+id = "structured-1k"
+args = []
+stdin = "structured-1000.html"
+required = true
+stdout_mode = "exact"
+
+[[workloads]]
+id = "structured-10k"
+args = []
+stdin = "structured-10000.html"
+required = true
+stdout_mode = "exact"
+

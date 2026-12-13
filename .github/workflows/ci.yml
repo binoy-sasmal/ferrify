@@ -41,3 +41,20 @@ jobs:
           target/release/ferrify record --config "$config"
           python3.12 reports/holdout/check-freeze.py --compare reports/holdout/results/reference.json
           target/release/ferrify verify --config "$config"
+      - name: Build and verify the scoped strip-tags port
+        env:
+          PYTHON: python3.12
+        run: |
+          study=case-studies/strip-tags
+          port="$study/port/Cargo.toml"
+          python3.12 -B -m unittest discover -s "$study/tools" -p test_native_handoff.py
+          cargo fmt --manifest-path "$port" -- --check
+          cargo clippy --manifest-path "$port" --all-targets --locked --target-dir target -- -D warnings
+          cargo test --manifest-path "$port" --locked --target-dir target
+          cargo build --manifest-path "$port" --release --locked --target-dir target
+          bash "$study/bootstrap.sh"
+          python3.12 "$study/benchmarks/generate.py"
+          (cd "$study" && sha256sum --quiet -c frozen/files.sha256)
+          mkdir -p "$study/results"
+          cp "$study/frozen/reference.json" "$study/results/reference.json"
+          target/release/ferrify verify --config "$study/public.toml"
