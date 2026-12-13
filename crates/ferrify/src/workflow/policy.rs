@@ -327,3 +327,59 @@ impl Run {
         Ok(())
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    use super::*;
+
+    fn run() -> Run {
+        let config = toml::from_str(
+            r#"
+schema_version = 1
+run_id = "policy"
+host = "codex"
+source_revision = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+public_config = "public.toml"
+benchmark_config = "bench.toml"
+minimum_speedup = 1.5
+minimum_rss_reduction_pct = 25.0
+max_repairs = 1
+run_timeout_secs = 100
+task_timeout_secs = 10
+"#,
+        )
+        .unwrap();
+        Run::new(config, PathBuf::from("/workspace"), 100)
+    }
+
+    #[test]
+    fn a_deadline_and_an_expired_claim_prevent_new_work() {
+        let mut run = run();
+        run.reserve("analyze-001", 110).unwrap();
+        assert!(run.task_expired(120));
+        assert!(run.reserve("analyze-001", 120).is_err());
+        run.abandon("interrupted worker".into(), 121).unwrap();
+        assert!(run.reserve("analyze-001", 200).is_err());
+    }
+
+    #[test]
+    fn optimisation_regression_and_exhausted_repair_are_terminal() {
+        for phase in [Phase::Verify, Phase::Reverify] {
+            let mut run = run();
+            run.repairs = 1;
+            run.apply_validation(
+                phase,
+                &Facts {
+                    counterexamples: vec!["fixture-differed".into()],
+                    ..Facts::default()
+                },
+            )
+            .unwrap();
+            assert_eq!(run.status, RunStatus::Failed);
+            assert_eq!(run.counterexamples, ["fixture-differed"]);
+            assert!(run.next().is_none());
+        }
+    }
+}

@@ -11,6 +11,8 @@ flowchart LR
 
 For `migration.toml`, use workspace-relative paths for the engine configs. The existing [verification config](../case-studies/strip-tags/public.toml) and [benchmark config](../case-studies/strip-tags/benchmarks/ferrify.toml) illustrate the engine schemas. Before implementation, ask an independent evaluator to prepare its own required cases, and record its commitment with `ferrify workflow fingerprint --config evaluator/holdout.toml`. Run this from the workspace that will own the evidence, or its evaluator-controlled equivalent.
 
+For `strip-tags`, follow the [case study setup](../case-studies/strip-tags/README.md) to bootstrap the original, generate workloads, check the frozen hashes and install the archived public oracle before `init`. The controller replays the archived observations during `Prepare`.
+
 ```toml
 schema_version = 1
 run_id = "example-codex"
@@ -30,7 +32,7 @@ mkdir -p local-runs
 ferrify workflow init --config migration.toml --run local-runs/demo
 ferrify workflow next --run local-runs/demo
 ferrify workflow claim --run local-runs/demo --task analyze-001
-ferrify workflow submit --run local-runs/demo --result handoffs/analysis.json
+ferrify workflow submit --run local-runs/demo --result handoffs/analyze-001.json
 ferrify workflow status --run local-runs/demo
 ferrify workflow history --run local-runs/demo
 ```
@@ -40,3 +42,10 @@ Pass the claimed JSON to the matching worker with only its allowed scope. The `s
 Only one task can claim a run at a time. The checkpoint uses an exclusive OS file lock and atomic replacement. An interrupted writer must stop before `ferrify workflow resume --run local-runs/demo --abandon 'host session stopped'` frees the claim. The controller enforces its own deadlines and attempt counts. The host controls worker termination. Keep the failed run and its first-pass evidence if the evaluation has started. A disclosed holdout needs a fresh evaluator commitment for a new independent attempt.
 
 The contract hashes the pinned public cases, comparator, oracle observations and workload inputs. It records the evaluator's commitment even when the evaluator keeps the files outside the candidate workspace. Deliver the committed holdout to its configured path only after candidate freeze. Review and finalization check it against that commitment. Candidate identity covers the configured executable and declared inputs. A trusted orchestrator and independent reviewer still inspect the declared provenance, dependencies and native build. Paths, locks, hashes and role instructions enforce workflow checks within the local trust boundary. Separate worktrees keep working files apart. Use OS-level isolation or separately controlled environments for stronger holdout access control, and disclose when a holdout is private by convention.
+
+## Design choices
+
+- The controller runs one serial claim at a time. This keeps candidate writers exclusive, check and state transitions together, and recovery explicit. A host may delegate unrelated analysis outside a claimed run with its normal tools.
+- Baseline uses the audited engine immediately after the first public pass. This measures the pinned reference and the initial compatible candidate under the same output checks and sample protocol used for the final candidate.
+- A failed optimisation re-verification ends the run and retains its previous evidence. Restoring a compatible version requires a fresh recorded run. Interrupted holdout execution also preserves first-pass state and requires a separately committed evaluation before another independent attempt.
+- The case-study target keeps native migration code and its dependencies in a standalone manifest. Core Ferrify has no provider dependencies and retains its v0.1 runner, comparators and evidence schemas.
