@@ -26,6 +26,8 @@ The contract preserves the original `--help` output, including examples for defe
 
 The default port is the Codex-produced candidate using the HTML5 DOM parser. To replay the Claude Code comparison, create a fresh worktree and copy the three files from `reports/strip-tags-v0.2/claude-port/` into `case-studies/strip-tags/port/` in that worktree. Run the same commands there. Each worktree uses its own build and result directories. [Results and raw evidence](../../reports/strip-tags-v0.2/README.md)
 
+The independent parser review found 42/46 exact matches for the DOM and 40/46 for the buffered parser on 23 supplemental probes in both whitespace modes. These probes are outside the frozen acceptance counts. The DOM handled the tested HTML5 formatting reconstruction and table reparenting examples more faithfully. It omitted text in one valid head-template probe where the buffered parser matched the oracle. Undeclared non-ASCII input and non-UTF-8 filename handling also had gaps. The DOM stays the default for its fuller tree construction and stronger observed recovery. Table and arbitrary malformed HTML parity remain outside the frozen scope.
+
 ## Independent holdout replay
 
 The evaluator retains the original inputs and raw first-pass artifacts privately. Both candidates passed 20/20. The checked-in summaries record counts and hashes. The local evaluator capsule is under `.local-dev/v02-evaluator-source/capsule` in the sprint workspace. An evaluator with that capsule can replay the checks in a fresh worktree after building, recording the public suite and measuring the benchmarks. [Codex summary](../../reports/strip-tags-v0.2/codex-independent-evaluation.json) · [Claude Code summary](../../reports/strip-tags-v0.2/claude-independent-evaluation.json)

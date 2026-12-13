@@ -47,6 +47,7 @@ jobs:
         run: |
           study=case-studies/strip-tags
           port="$study/port/Cargo.toml"
+          python3.12 -B -m unittest discover -s "$study/tools" -p test_native_handoff.py
           cargo fmt --manifest-path "$port" -- --check
           cargo clippy --manifest-path "$port" --all-targets --locked --target-dir target -- -D warnings
           cargo test --manifest-path "$port" --locked --target-dir target

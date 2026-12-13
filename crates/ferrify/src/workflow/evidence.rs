@@ -217,12 +217,20 @@ fn record_check(public: &Config, mut scratch: Config) -> Result<()> {
     Ok(())
 }
 
+fn receipt_path(run_dir: &Path, task: &Task, name: &str) -> std::path::PathBuf {
+    run_dir.join(format!("{}-a{}-{name}", task.task_id, task.attempt))
+}
+
+pub(super) fn holdout_started(run_dir: &Path) -> std::path::PathBuf {
+    run_dir.join("holdout-started.json")
+}
+
 fn archive(root: &Path, run_dir: &Path, task: &Task, path: &Path) -> Result<Artifact> {
     let name = path
         .file_name()
         .and_then(|part| part.to_str())
         .context("evidence file name")?;
-    let destination = run_dir.join(format!("{}-a{}-{name}", task.task_id, task.attempt));
+    let destination = receipt_path(run_dir, task, name);
     crate::evidence::write_artifact(&destination, false, |file| {
         io::copy(&mut File::open(path)?, file)?;
         Ok(())
@@ -393,7 +401,7 @@ pub(super) fn validate(
                         .context("missing holdout")?,
                 )?,
             )?;
-            crate::evidence::write_json(&run_dir.join("holdout-started.json"), task, false)
+            crate::evidence::write_json(&holdout_started(run_dir), task, false)
                 .context("holdout already started; preserve first-pass evidence")?;
             apply_verification(&holdout, &mut facts)?;
             facts.passed &= review.findings.iter().all(|item| {
@@ -437,6 +445,10 @@ pub(super) fn validate(
                     hash_file(&path)? == evidence.sha256,
                     "controller evidence changed since {phase:?}"
                 );
+                ensure!(
+                    hash_file(&contained_file(root, &evidence.path)?)? == evidence.sha256,
+                    "controller receipt changed since {phase:?}"
+                );
             }
             let assessment = gate::assess(&public, Some(&holdout.path), Some(&bench.path));
             facts.passed = assessment.exit_code() == 0;
@@ -446,7 +458,7 @@ pub(super) fn validate(
                 .filter(|check| check.status != gate::CheckStatus::Passed)
                 .map(|check| check.id.to_owned())
                 .collect();
-            let path = run_dir.join("final-gate.json");
+            let path = receipt_path(run_dir, task, "final-gate.json");
             crate::evidence::write_json(&path, &assessment, false)?;
             facts.controller_evidence.push(Artifact {
                 path: path.strip_prefix(root)?.to_path_buf(),

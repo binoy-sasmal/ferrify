@@ -245,13 +245,48 @@ fn completes_a_simulated_repair_using_real_engine_evidence() {
     let failed = submit(root, &handoff(root, &task, &[]), 2);
     assert!(String::from_utf8_lossy(&failed.stderr).contains("evidence changed since Reverify"));
     put(root, public_evidence, original);
-    let output = submit(root, &handoff(root, &task, &[]), 0);
+    let receipt = fs::read_dir(root.join("run"))
+        .unwrap()
+        .map(|entry| entry.unwrap().path())
+        .find(|path| {
+            path.file_name()
+                .unwrap()
+                .to_string_lossy()
+                .starts_with("reverify-")
+        })
+        .unwrap();
+    let bytes = fs::read(&receipt).unwrap();
+    fs::write(&receipt, b"tampered receipt").unwrap();
+    let failed = submit(root, &handoff(root, &task, &[]), 2);
+    assert!(String::from_utf8_lossy(&failed.stderr).contains("receipt changed since Reverify"));
+    fs::write(receipt, bytes).unwrap();
+
+    let task_id = task["task_id"].as_str().unwrap();
+    let orphan = format!("run/{task_id}-a1-final-gate.json");
+    put(root, &orphan, b"interrupted attempt");
+    invoke(
+        root,
+        &[
+            "workflow",
+            "resume",
+            "--run",
+            "run",
+            "--abandon",
+            "test interrupted final gate",
+        ],
+        0,
+    );
+    let retry = claim(root, "finalize");
+    assert_eq!(retry["attempt"], 2);
+    submit(root, &handoff(root, &task, &[]), 2);
+    let output = submit(root, &handoff(root, &retry, &[]), 0);
     let state: Value = serde_json::from_slice(&output.stdout).unwrap();
     assert_eq!(state["status"], "complete");
     assert_eq!(state["repairs"], 1);
     assert_eq!(state["optimisations"], 1);
-    let report: Value =
-        serde_json::from_slice(&fs::read(root.join("run/final-gate.json")).unwrap()).unwrap();
+    assert_eq!(fs::read(root.join(orphan)).unwrap(), b"interrupted attempt");
+    let path = root.join(format!("run/{task_id}-a2-final-gate.json"));
+    let report: Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
     assert!(
         report["checks"]
             .as_array()

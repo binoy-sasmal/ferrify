@@ -13,7 +13,8 @@ use anyhow::{Context, Result, ensure};
 use clap::{Args, Subcommand};
 use serde::Serialize;
 
-use self::state::{Handoff, Outcome, Run, RunStatus, WorkflowConfig};
+use self::state::{Facts, Handoff, Outcome, Phase, Run, RunStatus, WorkflowConfig};
+use self::store::Store;
 
 #[derive(Args)]
 pub struct WorkflowArgs {
@@ -117,12 +118,17 @@ fn workspace(path: &Path) -> Result<PathBuf> {
     Ok(resolved)
 }
 
-fn inspectable(run: &mut Run, time: u64) -> bool {
+fn persist_blocker(store: &Store, run: &mut Run, time: u64, check_holdout: bool) -> Result<bool> {
     if run.status != RunStatus::Running {
-        return false;
+        return Ok(false);
     }
     let reason = if run.run_expired(time) {
         Some("run time budget expired")
+    } else if check_holdout
+        && run.phase == Phase::Review
+        && evidence::holdout_started(store.path()).try_exists()?
+    {
+        Some("holdout evaluation was interrupted; preserve first-pass evidence")
     } else if run.active.is_none() {
         run.eligibility_blocker()
     } else {
@@ -130,9 +136,28 @@ fn inspectable(run: &mut Run, time: u64) -> bool {
     };
     if let Some(reason) = reason {
         run.stop(RunStatus::Blocked, reason, time);
-        return true;
+        store.save(run)?;
+        return Ok(true);
     }
-    false
+    Ok(false)
+}
+
+fn finish_submission(
+    store: &Store,
+    run: &mut Run,
+    result: Handoff,
+    validated: Result<Option<Facts>>,
+    time: u64,
+) -> Result<()> {
+    let interrupted = validated.is_err() || run.task_expired(time);
+    if persist_blocker(store, run, time, interrupted)? {
+        return Ok(());
+    }
+    run.accept(result, validated?, time)?;
+    if !persist_blocker(store, run, time, false)? {
+        store.save(run)?;
+    }
+    Ok(())
 }
 
 pub fn command(args: WorkflowArgs, config_path: &Path) -> Result<i32> {
@@ -170,9 +195,7 @@ pub fn command(args: WorkflowArgs, config_path: &Path) -> Result<i32> {
     };
     let (store, mut run) = store::open(path)?;
     let time = now()?;
-    if inspectable(&mut run, time) {
-        store.save(&run)?;
-    }
+    persist_blocker(&store, &mut run, time, true)?;
     match args.operation {
         Operation::Status { .. } => json(&run)?,
         Operation::Next { .. } => json(&run.next())?,
@@ -180,9 +203,7 @@ pub fn command(args: WorkflowArgs, config_path: &Path) -> Result<i32> {
             run.ensure_running()?;
             evidence::revalidate(&run.workspace, &run, run.phase)?;
             let time = now()?;
-            if inspectable(&mut run, time) {
-                store.save(&run)?;
-            }
+            persist_blocker(&store, &mut run, time, false)?;
             let task = run.reserve(&task, time)?;
             store.save(&run)?;
             json(&task)?;
@@ -194,23 +215,21 @@ pub fn command(args: WorkflowArgs, config_path: &Path) -> Result<i32> {
                 "handoff exceeds 256 KiB"
             );
             let result: Handoff = serde_json::from_slice(&fs::read(result_path)?)?;
-            let task = run.claimed_task(&result, time)?;
-            evidence::validate_artifacts(&run.workspace, &result)?;
-            let validated = if result.status == Outcome::Passed {
-                Some(evidence::validate(
-                    &run.workspace,
-                    store.path(),
-                    &run,
-                    task,
-                    &result,
-                )?)
-            } else {
-                None
-            };
+            run.claimed_task(&result, time)?;
+            let artifacts = evidence::validate_artifacts(&run.workspace, &result);
             let time = now()?;
-            run.accept(result, validated, time)?;
-            inspectable(&mut run, time);
-            store.save(&run)?;
+            if persist_blocker(&store, &mut run, time, false)? {
+                json(&run)?;
+                return Ok(1);
+            }
+            artifacts?;
+            let task = run.claimed_task(&result, time)?;
+            let validated = if result.status == Outcome::Passed {
+                evidence::validate(&run.workspace, store.path(), &run, task, &result).map(Some)
+            } else {
+                Ok(None)
+            };
+            finish_submission(&store, &mut run, result, validated, now()?)?;
             json(&run)?;
         }
         Operation::History { .. } => {
@@ -222,8 +241,9 @@ pub fn command(args: WorkflowArgs, config_path: &Path) -> Result<i32> {
             run.ensure_running()?;
             if let Some(reason) = abandon {
                 run.abandon(reason, time)?;
-                inspectable(&mut run, time);
-                store.save(&run)?;
+                if !persist_blocker(&store, &mut run, time, false)? {
+                    store.save(&run)?;
+                }
             }
             if run.status == RunStatus::Running {
                 evidence::revalidate(&run.workspace, &run, run.phase)?;
@@ -236,4 +256,99 @@ pub fn command(args: WorkflowArgs, config_path: &Path) -> Result<i32> {
         run.status,
         RunStatus::Failed | RunStatus::Blocked
     )))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn checkpoint() -> (tempfile::TempDir, PathBuf) {
+        let directory = tempfile::tempdir().unwrap();
+        let workspace = directory.path().canonicalize().unwrap();
+        let path = workspace.join("run");
+        let config = toml::from_str(
+            r#"
+schema_version = 1
+run_id = "deadline"
+host = "codex"
+source_revision = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+public_config = "public.toml"
+benchmark_config = "bench.toml"
+minimum_speedup = 1.5
+minimum_rss_reduction_pct = 25.0
+run_timeout_secs = 100
+task_timeout_secs = 10
+"#,
+        )
+        .unwrap();
+        store::init(&path, Run::new(config, workspace, 100)).unwrap();
+        (directory, path)
+    }
+
+    #[test]
+    fn validation_finishing_at_the_run_deadline_persists_blocked_without_acceptance() {
+        let (_directory, path) = checkpoint();
+        let (store, mut run) = store::open(&path).unwrap();
+        let task = run.reserve("analyze-001", 195).unwrap();
+        store.save(&run).unwrap();
+        let result = Handoff {
+            schema_version: task.schema_version,
+            run_id: task.run_id,
+            task_id: task.task_id,
+            attempt: task.attempt,
+            role: task.role,
+            contract_id: task.contract_id,
+            candidate_id: task.candidate_id,
+            status: Outcome::Passed,
+            summary: "validation finished after its run budget".into(),
+            evidence: vec![],
+            execution_id: None,
+        };
+        finish_submission(
+            &store,
+            &mut run,
+            result,
+            Ok(Some(Facts {
+                passed: true,
+                ..Facts::default()
+            })),
+            200,
+        )
+        .unwrap();
+        drop(store);
+        let (_store, persisted) = store::open(&path).unwrap();
+        assert_eq!(persisted.status, RunStatus::Blocked);
+        assert_eq!(
+            persisted.terminal_reason.as_deref(),
+            Some("run time budget expired")
+        );
+        assert!(persisted.active.is_some());
+        assert!(
+            !persisted
+                .history
+                .iter()
+                .any(|entry| matches!(entry.kind, state::EventKind::Submitted { .. }))
+        );
+    }
+
+    #[test]
+    fn reopening_an_interrupted_holdout_preserves_its_marker_and_blocks_replay() {
+        let (_directory, path) = checkpoint();
+        let (store, mut run) = store::open(&path).unwrap();
+        run.phase = Phase::Review;
+        store.save(&run).unwrap();
+        let marker = evidence::holdout_started(store.path());
+        fs::write(&marker, b"first pass started").unwrap();
+        assert!(persist_blocker(&store, &mut run, 110, true).unwrap());
+        drop(store);
+        let (_store, persisted) = store::open(&path).unwrap();
+        assert_eq!(persisted.status, RunStatus::Blocked);
+        assert_eq!(fs::read(marker).unwrap(), b"first pass started");
+        assert!(
+            persisted
+                .terminal_reason
+                .unwrap()
+                .contains("holdout evaluation was interrupted")
+        );
+    }
 }
