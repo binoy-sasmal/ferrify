@@ -1,5 +1,7 @@
 # Workflow controller
 
+The host runs the orchestration skill and native workers. The Rust controller manages the durable task protocol, invokes the local verification and benchmark engine, and accepts a candidate when its final gate passes. The host talks to the controller through the CLI and submits artifact-backed results for its claims. [Architecture overview](../README.md#architecture)
+
 ```mermaid
 flowchart LR
     Host[Codex or Claude Code root] -->|Native delegation| Worker[Specialised host subagent]

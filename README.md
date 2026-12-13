@@ -2,48 +2,42 @@
 
 **Ferrify. Verify. Optimise.**
 
-Ferrify is a Linux CLI and portable agent skill for verifying native Rust migrations. It records observable behavior from the original executable, finds differences in a candidate and measures runtime and peak RSS on workloads whose outputs match.
+Ferrify is an **agent-agnostic multi-agent software migration framework** for producing and verifying native Rust ports. Its portable orchestration skill delegates work to native Codex or Claude Code subagents. A shared Rust controller tracks each migration, verifies behavior against the pinned original executable, and measures runtime and peak memory on matching outputs.
 
-## Multi-agent workflow (v0.2 development)
+## Key Results
 
-Ferrify assigns and tracks tasks, freezes the evaluation contract, runs the audited verification and benchmark engine, and evaluates the final gate. Codex and Claude Code supply native subagents for analysis, test design, implementation, verification, optimisation and review. A host invokes each role and submits its handoff. The Rust controller runs without provider credentials.
+| Completed evaluation | Key result |
+| --- | --- |
+| `csv-diff` Python → Rust, v0.1 audit | **3.23× speedup** and **63.06% lower median peak RSS** on 100k mixed rows. **48/48 public**, **22/22 disclosed holdout replay**, **120/120 seeded**. |
+| `csv-diff` standalone vs. Ferrify-assisted agent, v0.1 | Both original ports passed **48/48 public** and **22/22 independent first-pass holdout** cases. On 100k rows the assisted port measured **454.81 ms / 63,994 KiB**, and the standalone port **576.94 ms / 72,432 KiB**. |
+| `strip-tags` Codex and Claude Code migrations, v0.2 | Both completed the controller workflow and passed **41/41 public** and **20/20 fresh independent first-pass** cases. On 10k articles, the Codex DOM port measured **55.73× speedup** and **67.82% lower RSS** against its paired Python samples. The Claude Code buffered port measured **213.28×** and **94.99% lower RSS** against its paired samples. |
 
-```bash
-cargo install --locked --path crates/ferrify
-ferrify setup --host all --dry-run
-ferrify setup --host codex          # or --host claude-code
-```
-
-Start a new host session at the project root and invoke `ferrify-migration` with a pinned CLI and a compatibility scope. Check the host validation status and workflow examples before use. [Host setup](docs/hosts-v0.2.md) · [Workflow protocol](docs/workflow-v0.2.md) · [New strip-tags scope](case-studies/strip-tags/SCOPE.md)
-
-The v0.2 case study pins Simon Willison's `strip-tags` 0.6. Its two Rust ports cover scoped HTML text extraction, whitespace minification, stdin and regular files, and selected CLI diagnostics. The HTML5 DOM port is the default. Arbitrary malformed HTML, alternate encodings and custom CSS selectors are outside the frozen scope. [Full strip-tags compatibility matrix](case-studies/strip-tags/SCOPE.md)
-
-Codex and Claude Code both completed the ten-stage controller workflow with native subagents and passed all eight deterministic acceptance checks. Each port passed **41/41 public cases** and **20/20 fresh independent first-pass cases**. The follow-up reused the original native candidate sources and preserved the original deadline-limited runs and first-pass evidence. [Controller receipts](reports/strip-tags-v0.2-followup/controller-runs.json)
-
-On the verified 10,000-article WSL2 workload, the default Codex port measured **55.73× speedup** and **67.82% lower median peak RSS**. The Claude Code buffered port measured **213.28× speedup** and **94.99% lower median peak RSS**. Both used the same Rust release settings and each was measured against its own paired run of the pinned Python reference. [Case-study results, raw samples and limitations](reports/strip-tags-v0.2-followup/README.md) · [Audit](AUDIT_V0.2.md)
-
-## Audited v0.1 results
-
-On the verified **100k-row mixed workload**, the Rust port ran **3.23× faster** and used **63.06% less median peak RSS** than the pinned Python reference.
-
-| Workload | Median wall time, Python → Rust | Median peak RSS, Python → Rust | Speedup |
-| --- | ---: | ---: | ---: |
-| 1k rows, unchanged | 587.6 → 27.1 ms | 19,676 → 2,678 KiB | 21.69× |
-| 10k rows, mixed | 726.6 → 72.6 ms | 33,754 → 8,268 KiB | 10.01× |
-| **100k rows, mixed** | **1,655.5 → 512.1 ms** | **173,266 → 64,010 KiB** | **3.23×** |
-
-The audited build passed **48/48 public**, **22/22 disclosed holdout replay**, and **120/120 seeded** cases. The original candidate’s independent first pass remains archived. The benchmark includes startup and verifies structurally equivalent full JSON output. It covers keyed CSV on one warm-cache Ubuntu WSL2 machine, with files on the Windows-mounted drive and ten measured runs per side per workload. [Release audit](AUDIT.md) · [Raw samples](reports/release-audit/benchmarks.json) · [Original holdout](reports/holdout/README.md)
-
-## Compatibility scope
-
-The Python reference is `csv-diff` 1.2 at `26903b74eefcd65be761810f51b0e55c033bde66`. The port covers CSV and TSV, scoped delimiter inference, keys and duplicate handling, row and column changes, exact text, structural JSON and selected help, version and usage diagnostics. JSON input, `--show-unchanged`, `--extra`, ambiguous dialects and Python traceback parity are outside the frozen scope. [Full compatibility matrix](case-studies/csv-diff/COMPATIBILITY.md)
+Compatibility claims are limited to the frozen case-study scopes. The cross-host study establishes workflow support on both hosts. Its two implementations and separate measurement sessions cannot establish a controlled model ranking. [Experimental Evaluation](#experimental-evaluation)
 
 ## Quick start
 
-Use Linux x86-64 or WSL2 with a C linker and Rustup. The repository pins Rust 1.91.1. Run these commands from the repository root.
+Use Linux x86-64 or WSL2 with Git, Rustup and a C linker. The release pins Rust 1.91.1. Install the CLI from the release checkout.
 
 ```bash
+git clone --branch v0.2.0 https://github.com/binoy-sasmal/ferrify.git
+cd ferrify
 cargo install --locked --path crates/ferrify
+ferrify --version
+```
+
+For a multi-agent migration, prepare a project with a pinned original, a compatibility contract and `migration.toml`. Preview the project-local files, review the skill under your local installation policy, and set up your host.
+
+```bash
+ferrify setup --host all --project /path/to/project --dry-run
+ferrify setup --host codex --project /path/to/project
+# For Claude Code, use --host claude-code.
+```
+
+Start a fresh session in that project with the request “Use `ferrify-migration` and its native subagents to migrate the pinned CLI in `migration.toml`.” The direct verification CLI and the original single-agent `ferrify` skill remain available. [Host setup](docs/hosts-v0.2.md) · [Workflow config and handoffs](docs/workflow-v0.2.md) · [Single-agent skill](.agents/skills/ferrify/SKILL.md)
+
+Try the verification engine without a coding-agent host.
+
+```bash
 demo=$(mktemp -d)
 ferrify init --config "$demo/ferrify.toml"
 ferrify record --config "$demo/ferrify.toml"
@@ -67,13 +61,66 @@ Exit statuses are `0` for success, `1` for a failed comparison or gate, and `2` 
 
 ## Architecture
 
-Ferrify records the original executable as a reference, compares the candidate’s termination and output, then benchmarks matching workloads. The gate checks the saved evidence, which SHA-256 binds to the config, fixture files, executables and declared inputs. The Linux runner launches explicit argument vectors, clears its environment, drains both output pipes and enforces a deadline and per-stream limits using safe process-group APIs. Run trusted programs. Re-record after relocating path-sensitive fixtures or changing empty directories used by tests. [Architecture decisions](docs/decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+```mermaid
+flowchart TB
+    Request["User request and compatibility scope"] --> Host
+    subgraph AgentSide["Coding-agent host"]
+        Host["Codex or Claude Code"] --> Skill["Ferrify orchestration skill"]
+        Skill <-->|"Native delegation and handoffs"| Roles["Specialised migration agents<br/>Analyse · design tests · port · verify · optimise · review"]
+    end
+    Roles -->|"Write candidate"| Candidate["Native Rust candidate"]
+    Skill <-->|"Claim tasks and submit evidence"| Controller
+    subgraph RustSide["Ferrify Rust CLI"]
+        Controller["Workflow controller<br/>Checkpoints, deadlines and final gate"] --> Engine["Verification and benchmarking<br/>Pinned oracle, output comparison and timing"]
+        Engine --> Evidence["SHA-256-bound evidence<br/>Compatibility, runtime and peak RSS"]
+        Evidence -->|"Validate saved receipts"| Controller
+    end
+    Candidate --> Engine
+    Controller -->|"Final gate passes"| Deliverable["Accepted Rust port and reports"]
+```
 
-## Use the agent skill
+The host runs the models and dispatches native workers under the orchestration skill. The provider-neutral controller accepts one claim at a time and validates each handoff with the local engine. The Linux runner uses explicit argument vectors, bounded output capture and process-group deadlines. The final gate ties verification and timing to the frozen candidate and inputs, including the evaluator's holdout commitment. Verify filesystem effects separately when your contract includes them. [Workflow and trust boundary](docs/workflow-v0.2.md) · [Execution architecture decisions](docs/decisions.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-In Codex, invoke `$ferrify` from this repository or explicitly ask the agent to read and follow `.agents/skills/ferrify/SKILL.md`. Agents that use the Agent Skills format can load that directory. The skill has a migration template and verification and benchmarking references. Ferrify compares termination, stdout, and stderr. Verify file outputs and other side effects separately when your contract includes them. Apply your local skill review before installing it in another discovery directory. [Ferrify skill](.agents/skills/ferrify/SKILL.md)
+## Experimental Evaluation
 
-## Reproduce the case study
+### `csv-diff` Python to Rust · v0.1 release audit
+
+The audited Rust port of `csv-diff` 1.2 passed **48/48 public**, **22/22 disclosed holdout replay**, and **120/120 seeded** cases. The scope covers keyed CSV and TSV, row and column changes, text, structural JSON output and selected diagnostics. The benchmark checked complete, structurally equivalent JSON output on all three workloads. The medians include startup and use ten measured repetitions per side with warm caches on one Ubuntu WSL2 machine. The original candidate's independent first pass is archived separately. [Compatibility matrix](case-studies/csv-diff/COMPATIBILITY.md) · [Audit](AUDIT.md) · [Raw measurements](reports/release-audit/benchmarks.json) · [Original holdout](reports/holdout/README.md) · [Reproduction](#reproduce-csv-diff)
+
+| Workload | Median wall time, Python → Rust | Median peak RSS, Python → Rust | Speedup |
+| --- | ---: | ---: | ---: |
+| 1k rows, unchanged | 587.61 → 27.09 ms | 19,676 → 2,678 KiB | 21.69× |
+| 10k rows, mixed | 726.57 → 72.58 ms | 33,754 → 8,268 KiB | 10.01× |
+| 100k rows, mixed | 1,655.53 → 512.08 ms | 173,266 → 64,010 KiB | 3.23× |
+
+### Standalone agent vs. Ferrify-assisted agent · v0.1 paired experiment
+
+Two Codex agents implemented the same frozen `csv-diff` scope. The assisted agent used Ferrify's skill and CLI. The standalone agent used its own comparison script, upstream tests and exploratory cases. Both original binaries passed **48/48 public**, **22/22 independent first-pass holdout**, and **3/3 workload output checks**.
+
+| Workload | Assisted Rust median ms / KiB | Standalone Rust median ms / KiB |
+| --- | ---: | ---: |
+| 1k rows, unchanged | 22.10 / 2,688 | 24.78 / 2,896 |
+| 10k rows, mixed | 60.31 / 8,294 | 67.28 / 9,226 |
+| 100k rows, mixed | 454.81 / 63,994 | 576.94 / 72,432 |
+
+On 100k rows the assisted binary measured **21.17% lower median wall time** and **11.65% lower median peak RSS** in this single pair. The implementations, workflows and timing boundaries differed, and benchmark sessions began about 25 minutes apart. Exact model builds and token counts were unavailable. The observed difference cannot isolate Ferrify's effect or establish faster agent completion. [Experiment archive and traces](reports/agent-experiment/README.md) · [Assisted raw samples](reports/benchmarks.json) · [Standalone raw samples](reports/agent-experiment/baseline-benchmarks.json)
+
+### Codex and Claude Code · v0.2 cross-host multi-agent migration
+
+Both hosts produced separate `strip-tags` 0.6 ports. Follow-up controller runs reused those source trees, completed nine native stages and deterministic Finalize, and passed all **8/8** final checks per port. Each port passed **41/41 public** and **20/20 fresh independent first-pass** cases. The earlier expired runs and their first-pass results remain archived. The evaluator kept holdout inputs separate by workspace convention on a shared filesystem. [Compatibility matrix](case-studies/strip-tags/SCOPE.md) · [Original migrations](reports/strip-tags-v0.2/README.md) · [Follow-up receipts](reports/strip-tags-v0.2-followup/controller-runs.json) · [Audit](AUDIT_V0.2.md)
+
+| Port on 10k articles | Median wall time, Python → Rust | Median peak RSS, Python → Rust | Speedup | Lower RSS |
+| --- | ---: | ---: | ---: | ---: |
+| Codex HTML5 DOM (default) | 7,268.787 → 130.439 ms | 105,440 → 33,928 KiB | 55.73× | 67.82% |
+| Claude Code buffered parser | 7,716.127 → 36.179 ms | 105,302 → 5,278 KiB | 213.28× | 94.99% |
+
+All three generated benchmark workloads matched the Python output exactly for both ports. Both Rust builds used identical release settings. Timings come from separate sessions on the same WSL2 host, with each port compared to its own paired Python samples. The DOM remains the default based on the independent parser review. Scope excludes arbitrary malformed HTML, alternate encodings and custom CSS selectors. [All workloads and reproduction](reports/strip-tags-v0.2-followup/README.md) · [Codex raw samples](reports/strip-tags-v0.2-followup/codex-benchmark.json) · [Claude Code raw samples](reports/strip-tags-v0.2-followup/claude-benchmark.json)
+
+### Deferred evaluation
+
+The optional v0.2 comparison of standalone, single-agent Ferrify and multi-agent Ferrify was deferred. The v0.1 paired study and the v0.2 cross-host study are the completed agent evaluations.
+
+## Reproduce `csv-diff`
 
 Install CPython 3.12 and use GNU `/usr/bin/time` for benchmarks. The original CLI bootstraps into a local virtual environment with hash-locked wheels. Set `PYTHON=python3.12` for the bootstrap if `python3` points to another version. Start from a fresh checkout.
 
@@ -106,6 +153,4 @@ target/release/ferrify record --config "$generated"
 target/release/ferrify verify --config "$generated"
 ```
 
-## Paired agent experiment
-
-The original Ferrify-assisted and baseline agents produced separate Rust ports. Both passed the same 48 public and 22 holdout cases. On the 100k workload, the original assisted binary measured 454.81 ms and 63,994 KiB, and the baseline measured 576.94 ms and 72,432 KiB. These were separate benchmark sessions for one pair, with different implementations, workflows and timing boundaries. The measurements describe the two binaries and cannot isolate the effect of using Ferrify. [Experiment report](reports/agent-experiment/README.md) · [Release notes](RELEASE_NOTES.md)
+For `strip-tags`, follow the pinned reference and benchmark instructions in its case study. [strip-tags setup and reproduction](case-studies/strip-tags/README.md) · [Ferrify v0.2.0 release notes](RELEASE_NOTES_V0.2.md) · [Ferrify v0.1.0 release notes](RELEASE_NOTES.md)

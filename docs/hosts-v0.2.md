@@ -2,8 +2,11 @@
 
 The host runs the model and creates native subagent sessions. Ferrify's Rust controller holds workflow state and runs acceptance checks on Linux. For Windows hosts, run the Ferrify commands and candidate builds in WSL2 from the corresponding project directory.
 
+Install the CLI from the v0.2.0 release checkout, then point it at the existing migration project. Review the skill source under your local installation policy before enabling it in the target project. [Release installation](../README.md#quick-start) · [Workflow configuration](workflow-v0.2.md)
+
 ```bash
 cargo install --locked --path crates/ferrify
+ferrify --version
 ferrify setup --host all --project /path/to/project --dry-run
 ferrify setup --host codex --project /path/to/project
 # Or use ferrify setup --host claude-code --project /path/to/project
