@@ -22,7 +22,7 @@
       "codex-benchmarks.json": "c3f6085594a45d6aa8d48b843c535add57f863e81004c20a6174900f92bc9062"
     },
     "standalone_evidence_sha256": {
-      "codex-independent-evaluation.json": "3eec6035f462709b7e2626a7d499d02fc0bba818200c5adb422ab555f40370b3"
+      "codex-independent-evaluation.json": "1177453a68099ff6f575510c6155fd86b8c509b7a8137778c0c3ee2f8c0150c3"
     },
     "submissions": [
       {
@@ -140,7 +140,7 @@
     "standalone_evidence_sha256": {
       "claude-public-verification.json": "9b98cb1a8f86e86b849409d42a7663826a2d1bc6f751c59d9e559b668e386b45",
       "claude-benchmarks.json": "71ea539fd9f2c85cb3d70e8d4d4b263d63a23ece866d6d33a079b68b7bb30a80",
-      "claude-independent-evaluation.json": "bfc64f58025ea07c008bb44d443fc1943acd956c81f3211e57635d2ff80a9ad2"
+      "claude-independent-evaluation.json": "d73af219942f92adddc17d1120f0fad217ba64ba235c11387874501dd49fa854"
     },
     "submissions": [
       {
