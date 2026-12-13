@@ -8,11 +8,14 @@ Run the reference reproduction from the repository root on Linux or WSL2. Requir
 
 ```bash
 cargo build --workspace --release --locked
+cargo build --manifest-path case-studies/strip-tags/port/Cargo.toml --release --locked --target-dir target
 PYTHON=python3.12 bash case-studies/strip-tags/bootstrap.sh
 python3.12 case-studies/strip-tags/benchmarks/generate.py
 (cd case-studies/strip-tags && sha256sum -c frozen/files.sha256)
 target/release/ferrify record --config case-studies/strip-tags/public.toml
 cmp case-studies/strip-tags/results/reference.json case-studies/strip-tags/frozen/reference.json
+target/release/ferrify verify --config case-studies/strip-tags/public.toml
+target/release/ferrify bench --config case-studies/strip-tags/benchmarks/ferrify.toml --warmups 3 --runs 10
 ```
 
 `record` refuses to overwrite an existing snapshot. To use the archived oracle directly in a fresh workflow workspace, run the bootstrap, generator and freeze-hash checks above, then install it with `mkdir -p case-studies/strip-tags/results` and `cp -n case-studies/strip-tags/frozen/reference.json case-studies/strip-tags/results/reference.json`. `Prepare` checks it against freshly observed output.
@@ -20,3 +23,24 @@ cmp case-studies/strip-tags/results/reference.json case-studies/strip-tags/froze
 The reference launcher uses the local pinned environment. Evidence binds the project wrapper, locks and selected package modules. The generated venv launcher and system Python binary are outside the identity. Reproduce in a freshly bootstrapped environment. The benchmark includes executable startup and the Python wrapper's shell launch. The engine executes 3 warmups and stores all 10 measured samples per side per workload. The three generated workload files have individual hashes in the freeze manifest. The same file input goes to both executables in each timed pair.
 
 The contract preserves the original `--help` output, including examples for deferred selector features. “Hidden” means the original fixed element and attribute selectors. Inline CSS is outside the extraction rules. The benchmark covers controlled local documents. HTML escaping and service input limits are separate concerns.
+
+The default port is the Codex-produced candidate using the HTML5 DOM parser. To replay the Claude Code comparison, create a fresh worktree and copy the three files from `reports/strip-tags-v0.2/claude-port/` into `case-studies/strip-tags/port/` in that worktree. Run the same commands there. Each worktree uses its own build and result directories. [Results and raw evidence](../../reports/strip-tags-v0.2/README.md)
+
+## Independent holdout replay
+
+The evaluator retains the original inputs and raw first-pass artifacts privately. Both candidates passed 20/20. The checked-in summaries record counts and hashes. The local evaluator capsule is under `.local-dev/v02-evaluator-source/capsule` in the sprint workspace. An evaluator with that capsule can replay the checks in a fresh worktree after building, recording the public suite and measuring the benchmarks. [Codex summary](../../reports/strip-tags-v0.2/codex-independent-evaluation.json) · [Claude Code summary](../../reports/strip-tags-v0.2/claude-independent-evaluation.json)
+
+```bash
+study=case-studies/strip-tags
+evaluator_capsule=/path/to/evaluator/capsule
+mkdir "$study/.evaluation" && cp -R "$evaluator_capsule/." "$study/.evaluation/"
+holdout="$study/.evaluation/holdout.toml"
+bench="$study/benchmarks/ferrify.toml"
+target/release/ferrify workflow fingerprint --config "$holdout"
+target/release/ferrify record --config "$holdout"
+target/release/ferrify verify --config "$holdout"
+target/release/ferrify gate --config "$study/public.toml" --holdout-config "$holdout" --benchmark-config "$bench"
+target/release/ferrify report --config "$study/public.toml" --holdout-config "$holdout" --benchmark-config "$bench"
+```
+
+The expected holdout fingerprint is `34fbadae3fa489d900f631bf63da87fefb87e59e7e3fc50ab146fffb254d4ffe`. A replay is distinct from the evaluator's recorded first pass.

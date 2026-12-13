@@ -1,0 +1,46 @@
+{
+  "source": "standalone Ferrify first-pass evaluation by the independent evaluator",
+  "candidate_binding": "80b8b30585b47879379f18ef954ecc6206777fd42ef7462b729a8724d58c3b93",
+  "required": 20,
+  "counts": {
+    "passed": 20
+  },
+  "standalone_gate_exit": 0,
+  "standalone_gate_checks": [
+    {
+      "id": "public-verification",
+      "status": "passed"
+    },
+    {
+      "id": "holdout-verification",
+      "status": "passed"
+    },
+    {
+      "id": "holdout-coverage",
+      "status": "passed"
+    },
+    {
+      "id": "holdout-identities",
+      "status": "passed"
+    },
+    {
+      "id": "benchmark-verification",
+      "status": "passed"
+    },
+    {
+      "id": "benchmark-identities",
+      "status": "passed"
+    },
+    {
+      "id": "benchmark-repetitions",
+      "status": "passed"
+    },
+    {
+      "id": "primary-improvement",
+      "status": "passed"
+    }
+  ],
+  "private_holdout_snapshot_sha256": "8a8d41a0a1843aaef7532a6e8151299a839eea050f992356d431a81cb6d1e2a3",
+  "private_first_pass_evidence_sha256": "81fb39a68be7d859fc866bd2ee10e8cf4b55b2d5ef64a1b07d71c316b3384e8c",
+  "private_standalone_report_sha256": "e0e41e08365dc3150392c3badb09d63a1ce3450ad346011b3b7afa164b8350f9"
+}

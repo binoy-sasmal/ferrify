@@ -16,6 +16,8 @@ ferrify setup --host codex          # or --host claude-code
 
 Start a new host session at the project root and invoke `ferrify-migration` with a pinned CLI and a compatibility scope. Check the host validation status and workflow examples before use. [Host setup](docs/hosts-v0.2.md) · [Workflow protocol](docs/workflow-v0.2.md) · [New strip-tags scope](case-studies/strip-tags/SCOPE.md)
 
+The `strip-tags` case study produced two independently authored Rust ports through native Codex and Claude Code roles. Both passed **41/41 public cases** and **20/20 independent first-pass holdout cases**. On the 10,000-article workload under WSL2, the Codex build ran **57.09× faster** with **67.85% lower median peak RSS**, and the Claude Code build ran **218.32× faster** with **94.99% lower median peak RSS**, each against its paired Python reference. Live workflow run deadlines expired before controller finalization. Both standalone acceptance gates passed. [Case-study results and limits](reports/strip-tags-v0.2/README.md) · [Audit](AUDIT_V0.2.md)
+
 ## Audited v0.1 results
 
 On the verified **100k-row mixed workload**, the Rust port ran **3.23× faster** and used **63.06% less median peak RSS** than the pinned Python reference.

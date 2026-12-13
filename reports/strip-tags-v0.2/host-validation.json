@@ -1,0 +1,968 @@
+{
+  "claude-code": {
+    "version": "2.1.346",
+    "type": "host_reported",
+    "roles": [
+      "ferrify-analyst",
+      "ferrify-migrator",
+      "ferrify-optimizer",
+      "ferrify-reviewer",
+      "ferrify-test-designer",
+      "ferrify-verifier"
+    ],
+    "api_error_status": 429,
+    "terminal_reason": "api_error",
+    "summary": "You've hit your weekly limit \u00b7 resets 8am (Europe/Berlin)",
+    "spawned_subagents": 0,
+    "native_role_smoke_after_reset": {
+      "type": "host_reported",
+      "session_id": "cae42656-018d-424d-866d-19ee9a70bb62",
+      "terminal_reason": "completed",
+      "api_error_status": null,
+      "agents": [
+        {
+          "agentId": "abec631baebc994f8",
+          "agentType": "ferrify-analyst",
+          "status": "completed",
+          "resolvedModel": "claude-opus-5-5",
+          "totalDurationMs": 4601,
+          "totalTokens": 34785,
+          "totalToolUseCount": 1
+        }
+      ],
+      "stats": {
+        "spawned": 1,
+        "requested": {
+          "background": 0,
+          "foreground": 1,
+          "unset": 0
+        },
+        "started_in_background": 0,
+        "max_depth": 1,
+        "spawned_by_subagents": 0,
+        "completed": 1,
+        "failed": 0,
+        "killed": {
+          "parent": 0,
+          "user": 0,
+          "system": 0
+        },
+        "refused": {
+          "depth_limit": 0,
+          "concurrency_limit": 0,
+          "budget": 0
+        },
+        "by_type": {
+          "ferrify-analyst": 1
+        }
+      }
+    },
+    "migration_claims": {
+      "analyze-001": {
+        "type": "host_reported",
+        "session_id": "d2b6c3c3-90c7-44c0-9ece-5a4f72ec7785",
+        "terminal_reason": "completed",
+        "api_error_status": null,
+        "agents": [
+          {
+            "agentId": "a9f1d78ff0799b738",
+            "agentType": "ferrify-analyst",
+            "status": "completed",
+            "resolvedModel": "claude-opus-5-5",
+            "totalDurationMs": 137935,
+            "totalTokens": 133393,
+            "totalToolUseCount": 22
+          }
+        ],
+        "stats": {
+          "spawned": 1,
+          "requested": {
+            "background": 0,
+            "foreground": 1,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 1,
+          "spawned_by_subagents": 0,
+          "completed": 1,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {
+            "ferrify-analyst": 1
+          }
+        }
+      },
+      "baseline-005": {
+        "type": "host_reported",
+        "session_id": "a1cff388-a1cc-40c5-bd8f-242f75884ea7",
+        "terminal_reason": "completed",
+        "api_error_status": null,
+        "agents": [
+          {
+            "agentId": "a9775150b66088d45",
+            "agentType": "ferrify-verifier",
+            "status": "completed",
+            "resolvedModel": "claude-opus-5-5",
+            "totalDurationMs": 62386,
+            "totalTokens": 87181,
+            "totalToolUseCount": 39
+          }
+        ],
+        "stats": {
+          "spawned": 1,
+          "requested": {
+            "background": 0,
+            "foreground": 1,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 1,
+          "spawned_by_subagents": 0,
+          "completed": 1,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {
+            "ferrify-verifier": 1
+          }
+        }
+      },
+      "implement-003": {
+        "type": "host_reported",
+        "session_id": "f1978657-2487-4e4d-af83-16a762cb89be",
+        "terminal_reason": "completed",
+        "api_error_status": null,
+        "agents": [
+          {
+            "agentId": "ae1797601746b11df",
+            "agentType": "ferrify-migrator",
+            "status": "completed",
+            "resolvedModel": "claude-opus-5-5",
+            "totalDurationMs": 806093,
+            "totalTokens": 212261,
+            "totalToolUseCount": 48
+          }
+        ],
+        "stats": {
+          "spawned": 1,
+          "requested": {
+            "background": 0,
+            "foreground": 1,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 1,
+          "spawned_by_subagents": 0,
+          "completed": 1,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {
+            "ferrify-migrator": 1
+          }
+        }
+      },
+      "optimize-006": {
+        "type": "host_reported",
+        "session_id": "903f8c63-1907-4f57-8d3a-38b403011a4c",
+        "terminal_reason": "completed",
+        "api_error_status": null,
+        "agents": [
+          {
+            "agentId": "a71dd6f20143a9f90",
+            "agentType": "ferrify-optimizer",
+            "status": "completed",
+            "resolvedModel": "claude-opus-5-5",
+            "totalDurationMs": 89154,
+            "totalTokens": 98393,
+            "totalToolUseCount": 21
+          }
+        ],
+        "stats": {
+          "spawned": 1,
+          "requested": {
+            "background": 0,
+            "foreground": 1,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 1,
+          "spawned_by_subagents": 0,
+          "completed": 1,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {
+            "ferrify-optimizer": 1
+          }
+        }
+      },
+      "prepare-002": {
+        "type": "host_reported",
+        "session_id": "2449b94a-132d-4f2e-9f2f-162aa2d7c842",
+        "terminal_reason": "completed",
+        "api_error_status": null,
+        "agents": [
+          {
+            "agentId": "adc423adb26f86aa5",
+            "agentType": "ferrify-test-designer",
+            "status": "completed",
+            "resolvedModel": "claude-opus-5-5",
+            "totalDurationMs": 27339,
+            "totalTokens": 36063,
+            "totalToolUseCount": 3
+          }
+        ],
+        "stats": {
+          "spawned": 1,
+          "requested": {
+            "background": 0,
+            "foreground": 1,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 1,
+          "spawned_by_subagents": 0,
+          "completed": 1,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {
+            "ferrify-test-designer": 1
+          }
+        }
+      },
+      "reverify-007": {
+        "type": "host_reported",
+        "session_id": "b83df336-7426-4e9e-964d-194110e6cd98",
+        "terminal_reason": "completed",
+        "api_error_status": null,
+        "agents": [
+          {
+            "agentId": "a314591e3aa23529c",
+            "agentType": "ferrify-verifier",
+            "status": "completed",
+            "resolvedModel": "claude-opus-5-5",
+            "totalDurationMs": 137818,
+            "totalTokens": 97832,
+            "totalToolUseCount": 38
+          }
+        ],
+        "stats": {
+          "spawned": 1,
+          "requested": {
+            "background": 0,
+            "foreground": 1,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 1,
+          "spawned_by_subagents": 0,
+          "completed": 1,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {
+            "ferrify-verifier": 1
+          }
+        }
+      },
+      "verify-004": {
+        "type": "host_reported",
+        "session_id": "00cb900d-5851-465d-b2cd-6473805c9278",
+        "terminal_reason": "completed",
+        "api_error_status": null,
+        "agents": [
+          {
+            "agentId": "a352e76e66e864a56",
+            "agentType": "ferrify-verifier",
+            "status": "completed",
+            "resolvedModel": "claude-opus-5-5",
+            "totalDurationMs": 41242,
+            "totalTokens": 81186,
+            "totalToolUseCount": 24
+          }
+        ],
+        "stats": {
+          "spawned": 1,
+          "requested": {
+            "background": 0,
+            "foreground": 1,
+            "unset": 0
+          },
+          "started_in_background": 0,
+          "max_depth": 1,
+          "spawned_by_subagents": 0,
+          "completed": 1,
+          "failed": 0,
+          "killed": {
+            "parent": 0,
+            "user": 0,
+            "system": 0
+          },
+          "refused": {
+            "depth_limit": 0,
+            "concurrency_limit": 0,
+            "budget": 0
+          },
+          "by_type": {
+            "ferrify-verifier": 1
+          }
+        }
+      }
+    }
+  },
+  "codex": {
+    "version": "0.177.3",
+    "native_role_smoke": {
+      "type": "host_reported",
+      "thread_id": "01a26c7f-f56a-7222-83ef-4e649dc61c5f",
+      "delegation_events": [
+        {
+          "tool": "spawn_agent",
+          "sender_thread_id": "01a26c7f-f56a-7222-83ef-4e649dc61c5f",
+          "receiver_thread_ids": [
+            "01a26c80-0711-7d50-8386-258ea27a3a90"
+          ],
+          "status": "completed"
+        },
+        {
+          "tool": "wait",
+          "sender_thread_id": "01a26c7f-f56a-7222-83ef-4e649dc61c5f",
+          "receiver_thread_ids": [],
+          "status": "completed"
+        }
+      ],
+      "turn_usage": {
+        "input_tokens": 73224,
+        "cached_input_tokens": 36096,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 183,
+        "reasoning_output_tokens": 0
+      },
+      "turn_status": "turn.completed",
+      "usage_limit": false
+    },
+    "initial_migration_claims": {
+      "analyze-001": {
+        "type": "host_reported",
+        "thread_id": "01a26c83-08f1-70d1-9237-05abfca3da8f",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26c83-08f1-70d1-9237-05abfca3da8f",
+            "receiver_thread_ids": [
+              "01a26c83-4311-78b1-9308-4f75d273b57f"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c83-08f1-70d1-9237-05abfca3da8f",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c83-08f1-70d1-9237-05abfca3da8f",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c83-08f1-70d1-9237-05abfca3da8f",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c83-08f1-70d1-9237-05abfca3da8f",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c83-08f1-70d1-9237-05abfca3da8f",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 190746,
+          "cached_input_tokens": 164736,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1693,
+          "reasoning_output_tokens": 78
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      },
+      "implement-003": {
+        "type": "host_reported",
+        "thread_id": "01a26c8a-4810-71d2-a752-5b31640233e7",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26c8a-4810-71d2-a752-5b31640233e7",
+            "receiver_thread_ids": [
+              "01a26c8a-86ea-7993-aa4f-b17042634b63"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c8a-4810-71d2-a752-5b31640233e7",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c8a-4810-71d2-a752-5b31640233e7",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c8a-4810-71d2-a752-5b31640233e7",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c8a-4810-71d2-a752-5b31640233e7",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c8a-4810-71d2-a752-5b31640233e7",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c8a-4810-71d2-a752-5b31640233e7",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": null,
+        "turn_status": "turn.failed",
+        "usage_limit": true
+      },
+      "prepare-002": {
+        "type": "host_reported",
+        "thread_id": "01a26c87-1208-7a50-b8a0-33275f5e8e7d",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26c87-1208-7a50-b8a0-33275f5e8e7d",
+            "receiver_thread_ids": [
+              "01a26c87-4474-7f02-ac1b-4af9c54ffb1e"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c87-1208-7a50-b8a0-33275f5e8e7d",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c87-1208-7a50-b8a0-33275f5e8e7d",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26c87-1208-7a50-b8a0-33275f5e8e7d",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 117556,
+          "cached_input_tokens": 96128,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1091,
+          "reasoning_output_tokens": 81
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      }
+    },
+    "recovered_migration_claims": {
+      "analyze-001": {
+        "type": "host_reported",
+        "thread_id": "01a26ef4-fcbf-7be0-96a8-821857797c18",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26ef4-fcbf-7be0-96a8-821857797c18",
+            "receiver_thread_ids": [
+              "01a26ef5-3333-77d2-a3b2-4602ce07df61"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26ef4-fcbf-7be0-96a8-821857797c18",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26ef4-fcbf-7be0-96a8-821857797c18",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 116733,
+          "cached_input_tokens": 95616,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1136,
+          "reasoning_output_tokens": 177
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      },
+      "baseline-007": {
+        "type": "host_reported",
+        "thread_id": "01a26f04-fc18-72d1-b46c-2b6e2ce1d50a",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26f04-fc18-72d1-b46c-2b6e2ce1d50a",
+            "receiver_thread_ids": [
+              "01a26f05-4b0b-7a62-a79e-73ea0943e3c2"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f04-fc18-72d1-b46c-2b6e2ce1d50a",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f04-fc18-72d1-b46c-2b6e2ce1d50a",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f04-fc18-72d1-b46c-2b6e2ce1d50a",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 156121,
+          "cached_input_tokens": 131328,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1237,
+          "reasoning_output_tokens": 237
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      },
+      "benchmark-010": {
+        "type": "host_reported",
+        "thread_id": "01a26f0f-ac1f-7132-991c-d146dfb52507",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26f0f-ac1f-7132-991c-d146dfb52507",
+            "receiver_thread_ids": [
+              "01a26f0f-f080-7d80-a0e3-321f671f09f7"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f0f-ac1f-7132-991c-d146dfb52507",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f0f-ac1f-7132-991c-d146dfb52507",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f0f-ac1f-7132-991c-d146dfb52507",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 151018,
+          "cached_input_tokens": 104064,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1232,
+          "reasoning_output_tokens": 153
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      },
+      "implement-003": {
+        "type": "host_reported",
+        "thread_id": "01a26ef9-8289-7791-b5f1-57df647ffdf2",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26ef9-8289-7791-b5f1-57df647ffdf2",
+            "receiver_thread_ids": [
+              "01a26ef9-c14d-7680-a121-cbc2bcebe01b"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26ef9-8289-7791-b5f1-57df647ffdf2",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26ef9-8289-7791-b5f1-57df647ffdf2",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 97683,
+          "cached_input_tokens": 57216,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1156,
+          "reasoning_output_tokens": 209
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      },
+      "optimize-008": {
+        "type": "host_reported",
+        "thread_id": "01a26f09-fa89-7b12-b0eb-3f149405a290",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26f09-fa89-7b12-b0eb-3f149405a290",
+            "receiver_thread_ids": [
+              "01a26f0a-37c9-76c2-ae7c-71d6b2a25595"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f09-fa89-7b12-b0eb-3f149405a290",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f09-fa89-7b12-b0eb-3f149405a290",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f09-fa89-7b12-b0eb-3f149405a290",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 160041,
+          "cached_input_tokens": 133632,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1173,
+          "reasoning_output_tokens": 100
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      },
+      "prepare-002": {
+        "type": "host_reported",
+        "thread_id": "01a26ef7-40fe-7fa0-9d1d-528df7a33a25",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26ef7-40fe-7fa0-9d1d-528df7a33a25",
+            "receiver_thread_ids": [
+              "01a26ef7-7da5-7ed0-8af6-7b4e92728a59"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26ef7-40fe-7fa0-9d1d-528df7a33a25",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26ef7-40fe-7fa0-9d1d-528df7a33a25",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 136389,
+          "cached_input_tokens": 112256,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1194,
+          "reasoning_output_tokens": 127
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      },
+      "repair-005": {
+        "type": "host_reported",
+        "thread_id": "01a26efd-f327-7701-a0e7-6d9669c8a729",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26efd-f327-7701-a0e7-6d9669c8a729",
+            "receiver_thread_ids": [
+              "01a26efe-3531-7732-90c6-75fd8dc5bf8e"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26efd-f327-7701-a0e7-6d9669c8a729",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26efd-f327-7701-a0e7-6d9669c8a729",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 132195,
+          "cached_input_tokens": 82688,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 929,
+          "reasoning_output_tokens": 90
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      },
+      "reverify-009": {
+        "type": "host_reported",
+        "thread_id": "01a26f0c-d066-7d80-805b-8efa22dda054",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26f0c-d066-7d80-805b-8efa22dda054",
+            "receiver_thread_ids": [
+              "01a26f0d-108f-7711-9b81-cc2be0d115ef"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f0c-d066-7d80-805b-8efa22dda054",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f0c-d066-7d80-805b-8efa22dda054",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f0c-d066-7d80-805b-8efa22dda054",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 118387,
+          "cached_input_tokens": 97920,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 879,
+          "reasoning_output_tokens": 37
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      },
+      "review-011": {
+        "type": "host_reported",
+        "thread_id": "01a26f15-35de-7d01-9b53-95e665819b4c",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26f15-35de-7d01-9b53-95e665819b4c",
+            "receiver_thread_ids": [
+              "01a26f15-7ab8-75b3-a3dd-67c179589da9"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f15-35de-7d01-9b53-95e665819b4c",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": null,
+        "turn_status": "turn.failed",
+        "usage_limit": true
+      },
+      "verify-004": {
+        "type": "host_reported",
+        "thread_id": "01a26efa-ffa1-7793-adcc-670d1899b034",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26efa-ffa1-7793-adcc-670d1899b034",
+            "receiver_thread_ids": [
+              "01a26efb-430e-74f0-bc9b-afff2b9e8b92"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26efa-ffa1-7793-adcc-670d1899b034",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26efa-ffa1-7793-adcc-670d1899b034",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26efa-ffa1-7793-adcc-670d1899b034",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26efa-ffa1-7793-adcc-670d1899b034",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 158045,
+          "cached_input_tokens": 117248,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 936,
+          "reasoning_output_tokens": 37
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      },
+      "verify-006": {
+        "type": "host_reported",
+        "thread_id": "01a26f02-0d3e-74a3-81c0-e2402e31b71a",
+        "delegation_events": [
+          {
+            "tool": "spawn_agent",
+            "sender_thread_id": "01a26f02-0d3e-74a3-81c0-e2402e31b71a",
+            "receiver_thread_ids": [
+              "01a26f02-5743-7241-ac59-ff8d84796900"
+            ],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f02-0d3e-74a3-81c0-e2402e31b71a",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f02-0d3e-74a3-81c0-e2402e31b71a",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f02-0d3e-74a3-81c0-e2402e31b71a",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          },
+          {
+            "tool": "wait",
+            "sender_thread_id": "01a26f02-0d3e-74a3-81c0-e2402e31b71a",
+            "receiver_thread_ids": [],
+            "status": "completed"
+          }
+        ],
+        "turn_usage": {
+          "input_tokens": 158313,
+          "cached_input_tokens": 136832,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 956,
+          "reasoning_output_tokens": 27
+        },
+        "turn_status": "turn.completed",
+        "usage_limit": false
+      }
+    }
+  }
+}

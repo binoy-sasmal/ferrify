@@ -45,7 +45,7 @@ The contract hashes the pinned public cases, comparator, oracle observations and
 
 ## Design choices
 
-- The controller runs one serial claim at a time. This keeps candidate writers exclusive, check and state transitions together, and recovery explicit. A host may delegate unrelated analysis outside a claimed run with its normal tools.
+- The controller runs one serial claim at a time per run. This keeps candidate writers exclusive, checks and state transitions together, and recovery explicit. Assign concurrent migrations separate worktrees. A host may delegate unrelated analysis outside a claimed run with its normal tools.
 - Baseline uses the audited engine immediately after the first public pass. This measures the pinned reference and the initial compatible candidate under the same output checks and sample protocol used for the final candidate.
 - A failed optimisation re-verification ends the run and retains its previous evidence. Restoring a compatible version requires a fresh recorded run. Interrupted holdout execution also preserves first-pass state and requires a separately committed evaluation before another independent attempt.
 - The case-study target keeps native migration code and its dependencies in a standalone manifest. Core Ferrify has no provider dependencies and retains its v0.1 runner, comparators and evidence schemas.
