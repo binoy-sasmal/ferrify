@@ -1,0 +1,18 @@
+[workspace]
+
+[package]
+name = "strip-tags-rs"
+description = "Scoped native Rust port of the strip-tags 0.6 CLI"
+version = "0.6.0"
+edition = "2024"
+rust-version = "1.91"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+# HTML5 named character reference table (data only, no transitive dependencies).
+entities = "1.0.1"
+
+[profile.release]
+lto = true
+codegen-units = 1

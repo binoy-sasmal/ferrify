@@ -1,0 +1,13 @@
+[package]
+name = "strip-tags-rs"
+version = "0.6.0"
+edition = "2024"
+rust-version = "1.91.1"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+
+[dependencies]
+html5ever = "=0.35.0"
+markup5ever_rcdom = "=0.35.0"
