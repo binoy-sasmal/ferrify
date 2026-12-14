@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="410" viewBox="0 0 960 410" role="img" aria-labelledby="title description">
+  <title id="title">Python-to-Rust Migration Results</title>
+  <desc id="description">csv-diff on 100k mixed rows: 3.23× speedup and 63.06% lower median peak RSS. strip-tags — Codex / HTML5 DOM on 10k articles: 55.73× speedup and 67.82% lower median peak RSS. strip-tags — Claude / buffered parser on 10k articles: 213.28× speedup and 94.99% lower median peak RSS. Results are relative to each original Python implementation. Compatibility claims apply to the frozen evaluation scopes.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #182438; }
+    .heading { font-size: 30px; font-weight: 700; }
+    .subtitle, .detail, .note { fill: #46556A; font-size: 16px; }
+    .panel-title { font-size: 21px; font-weight: 700; }
+    .label, .value { font-size: 17px; font-weight: 600; }
+    .value, .tick, .change { font-variant-numeric: tabular-nums; }
+    .tick { fill: #46556A; font-size: 14px; }
+    .change { fill: #573889; font-size: 19px; font-weight: 700; }
+    .grid { stroke: #DCE3EA; stroke-width: 1; }
+    .axis { stroke: #94A3B8; stroke-width: 1; }
+  </style>
+  <rect x="1" y="1" width="958" height="408" rx="20" fill="#FCFDFF" stroke="#DCE3EA"/>
+  <text x="36" y="48" class="heading" text-anchor="start">Python-to-Rust Migration Results</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">Primary benchmark workload for each published migration</text>
+  <line x1="36" y1="92" x2="924" y2="92" class="grid"/>
+  <text x="36" y="180" class="label" text-anchor="start">csv-diff</text>
+  <text x="36" y="202" class="detail" text-anchor="start">100k mixed rows</text>
+  <text x="36" y="240" class="label" text-anchor="start">strip-tags — Codex / HTML5 DOM</text>
+  <text x="36" y="262" class="detail" text-anchor="start">10k articles</text>
+  <text x="36" y="300" class="label" text-anchor="start">strip-tags — Claude / buffered parser</text>
+  <text x="36" y="322" class="detail" text-anchor="start">10k articles</text>
+  <text x="348" y="122" class="panel-title" text-anchor="start">Execution speedup</text>
+  <text x="348" y="144" class="detail" text-anchor="start">Median wall time · Python ÷ Rust</text>
+  <line x1="348" y1="156" x2="348" y2="327" class="axis"/>
+  <text x="348" y="348" class="tick" text-anchor="middle">0</text>
+  <line x1="394.8" y1="156" x2="394.8" y2="327" class="grid"/>
+  <text x="394.8" y="348" class="tick" text-anchor="middle">50</text>
+  <line x1="441.6" y1="156" x2="441.6" y2="327" class="grid"/>
+  <text x="441.6" y="348" class="tick" text-anchor="middle">100</text>
+  <line x1="488.4" y1="156" x2="488.4" y2="327" class="grid"/>
+  <text x="488.4" y="348" class="tick" text-anchor="middle">150</text>
+  <line x1="535.2" y1="156" x2="535.2" y2="327" class="grid"/>
+  <text x="535.2" y="348" class="tick" text-anchor="middle">200</text>
+  <line x1="582" y1="156" x2="582" y2="327" class="grid"/>
+  <text x="582" y="348" class="tick" text-anchor="middle">250</text>
+  <line x1="348" y1="327" x2="582" y2="327" class="axis"/>
+  <rect x="348" y="172" width="3.03" height="20" rx="1.51" fill="#0D9488"/>
+  <text x="360.026" y="188" class="value" text-anchor="start">3.23×</text>
+  <rect x="348" y="232" width="52.16" height="20" rx="2.00" fill="#0D9488"/>
+  <text x="409.159" y="248" class="value" text-anchor="start">55.73×</text>
+  <rect x="348" y="292" width="199.63" height="20" rx="2.00" fill="#B76E41"/>
+  <text x="556.629" y="308" class="value" text-anchor="start">213.28×</text>
+  <text x="653" y="122" class="panel-title" text-anchor="start">Peak memory reduction</text>
+  <text x="653" y="144" class="detail" text-anchor="start">Median peak RSS · % lower</text>
+  <line x1="653" y1="156" x2="653" y2="327" class="axis"/>
+  <text x="653" y="348" class="tick" text-anchor="middle">0</text>
+  <line x1="708.5" y1="156" x2="708.5" y2="327" class="grid"/>
+  <text x="708.5" y="348" class="tick" text-anchor="middle">25</text>
+  <line x1="764" y1="156" x2="764" y2="327" class="grid"/>
+  <text x="764" y="348" class="tick" text-anchor="middle">50</text>
+  <line x1="819.5" y1="156" x2="819.5" y2="327" class="grid"/>
+  <text x="819.5" y="348" class="tick" text-anchor="middle">75</text>
+  <line x1="875" y1="156" x2="875" y2="327" class="grid"/>
+  <text x="875" y="348" class="tick" text-anchor="middle">100</text>
+  <line x1="653" y1="327" x2="875" y2="327" class="axis"/>
+  <rect x="653" y="172" width="139.99" height="20" rx="2.00" fill="#0D9488"/>
+  <text x="801.986" y="188" class="value" text-anchor="start">63.06%</text>
+  <rect x="653" y="232" width="150.57" height="20" rx="2.00" fill="#0D9488"/>
+  <text x="812.566" y="248" class="value" text-anchor="start">67.82%</text>
+  <rect x="653" y="292" width="210.87" height="20" rx="2.00" fill="#B76E41"/>
+  <text x="872.873" y="308" class="value" text-anchor="start">94.99%</text>
+  <line x1="36" y1="369" x2="924" y2="369" class="grid"/>
+  <text x="36" y="393" class="note" text-anchor="start">Relative to each original Python implementation. Compatibility applies to the frozen scopes.</text>
+</svg>

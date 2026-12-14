@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="367" viewBox="0 0 960 367" role="img" aria-labelledby="title description">
+  <title id="title">Standalone vs Ferrify-Assisted Agent</title>
+  <desc id="description">Standalone Codex agent: 576.94 ms and 72,432 KiB. Ferrify-assisted Codex agent: 454.81 ms and 63,994 KiB. Both passed 70/70 compatibility cases. The assisted binary used 21.17% less time and 11.65% less peak RSS in one pair measured in separate sessions.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #182438; }
+    .heading { font-size: 30px; font-weight: 700; }
+    .subtitle, .detail, .note { fill: #46556A; font-size: 16px; }
+    .panel-title { font-size: 21px; font-weight: 700; }
+    .label, .value { font-size: 17px; font-weight: 600; }
+    .value, .tick, .change { font-variant-numeric: tabular-nums; }
+    .tick { fill: #46556A; font-size: 14px; }
+    .change { fill: #573889; font-size: 19px; font-weight: 700; }
+    .grid { stroke: #DCE3EA; stroke-width: 1; }
+    .axis { stroke: #94A3B8; stroke-width: 1; }
+  </style>
+  <rect x="1" y="1" width="958" height="365" rx="20" fill="#FCFDFF" stroke="#DCE3EA"/>
+  <text x="36" y="48" class="heading" text-anchor="start">Standalone vs Ferrify-Assisted Agent</text>
+  <text x="36" y="76" class="subtitle" text-anchor="start">csv-diff · v0.1 paired experiment · Rust binaries on 100k mixed rows</text>
+  <line x1="36" y1="92" x2="924" y2="92" class="grid"/>
+  <text x="36" y="180" class="label" text-anchor="start">Standalone Codex agent</text>
+  <text x="36" y="202" class="detail" text-anchor="start">70/70 compatibility cases</text>
+  <text x="36" y="240" class="label" text-anchor="start">Ferrify-assisted Codex agent</text>
+  <text x="36" y="262" class="detail" text-anchor="start">70/70 compatibility cases</text>
+  <text x="348" y="122" class="panel-title" text-anchor="start">Median execution time</text>
+  <text x="348" y="144" class="detail" text-anchor="start">Wall time · milliseconds</text>
+  <line x1="348" y1="156" x2="348" y2="267" class="axis"/>
+  <text x="348" y="288" class="tick" text-anchor="middle">0</text>
+  <line x1="406.5" y1="156" x2="406.5" y2="267" class="grid"/>
+  <text x="406.5" y="288" class="tick" text-anchor="middle">200</text>
+  <line x1="465" y1="156" x2="465" y2="267" class="grid"/>
+  <text x="465" y="288" class="tick" text-anchor="middle">400</text>
+  <line x1="523.5" y1="156" x2="523.5" y2="267" class="grid"/>
+  <text x="523.5" y="288" class="tick" text-anchor="middle">600</text>
+  <line x1="582" y1="156" x2="582" y2="267" class="grid"/>
+  <text x="582" y="288" class="tick" text-anchor="middle">800</text>
+  <line x1="348" y1="267" x2="582" y2="267" class="axis"/>
+  <rect x="348" y="172" width="168.75" height="20" rx="2.00" fill="#64748B"/>
+  <text x="525.754" y="188" class="value" text-anchor="start">576.94 ms</text>
+  <rect x="348" y="232" width="133.03" height="20" rx="2.00" fill="#8B5CF6"/>
+  <text x="490.031" y="248" class="value" text-anchor="start">454.81 ms</text>
+  <text x="653" y="122" class="panel-title" text-anchor="start">Median peak RSS</text>
+  <text x="653" y="144" class="detail" text-anchor="start">Peak resident memory · KiB</text>
+  <line x1="653" y1="156" x2="653" y2="267" class="axis"/>
+  <text x="653" y="288" class="tick" text-anchor="middle">0</text>
+  <line x1="708.5" y1="156" x2="708.5" y2="267" class="grid"/>
+  <text x="708.5" y="288" class="tick" text-anchor="middle">20k</text>
+  <line x1="764" y1="156" x2="764" y2="267" class="grid"/>
+  <text x="764" y="288" class="tick" text-anchor="middle">40k</text>
+  <line x1="819.5" y1="156" x2="819.5" y2="267" class="grid"/>
+  <text x="819.5" y="288" class="tick" text-anchor="middle">60k</text>
+  <line x1="875" y1="156" x2="875" y2="267" class="grid"/>
+  <text x="875" y="288" class="tick" text-anchor="middle">80k</text>
+  <line x1="653" y1="267" x2="875" y2="267" class="axis"/>
+  <rect x="653" y="172" width="201.00" height="20" rx="2.00" fill="#64748B"/>
+  <text x="862.999" y="188" class="value" text-anchor="start">72,432 KiB</text>
+  <rect x="653" y="232" width="177.58" height="20" rx="2.00" fill="#8B5CF6"/>
+  <text x="839.583" y="248" class="value" text-anchor="start">63,994 KiB</text>
+  <text x="348" y="320" class="change" text-anchor="start">21.17% lower</text>
+  <text x="653" y="320" class="change" text-anchor="start">11.65% lower</text>
+  <line x1="36" y1="333" x2="924" y2="333" class="grid"/>
+  <text x="36" y="353" class="note" text-anchor="start">One pair measured in separate sessions. Results describe the two Rust binaries.</text>
+</svg>

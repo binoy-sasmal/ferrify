@@ -14,6 +14,10 @@ Ferrify is an **agent-agnostic multi-agent software migration framework** for pr
 
 Compatibility claims are limited to the frozen case-study scopes. The cross-host study establishes workflow support on both hosts. Its two implementations and separate measurement sessions cannot establish a controlled model ranking. [Experimental Evaluation](#experimental-evaluation)
 
+![Python-to-Rust migration results. csv-diff measured 3.23× speedup and 63.06% lower median peak RSS. The strip-tags Codex HTML5 DOM port measured 55.73× and 67.82%, and the Claude buffered parser measured 213.28× and 94.99%. Each comparison uses its original Python implementation.](docs/assets/python-to-rust-migration-results.svg)
+
+The **`strip-tags` — Codex / HTML5 DOM** port ships by default because it matched more supplemental behavioural probes. The **`strip-tags` — Claude / buffered parser** port is retained as the faster comparison implementation. [Matched-profile results and parser review](reports/strip-tags-v0.2-followup/README.md#matched-release-profile-measurements)
+
 ## Architecture
 
 ![Ferrify system architecture. A migration runs on either Codex or Claude Code. The orchestrator delegates worker claims to a matching native role. The Rust controller runs verification and benchmarking, records evidence and accepts a port only after the final gate passes.](docs/assets/architecture.svg)
@@ -108,6 +112,10 @@ Two Codex agents implemented the same frozen `csv-diff` scope. The assisted agen
 
 On 100k rows the assisted binary measured **21.17% lower median wall time** and **11.65% lower median peak RSS** in this single pair. The implementations, workflows and timing boundaries differed, and benchmark sessions began about 25 minutes apart. Exact model builds and token counts were unavailable. The observed difference cannot isolate Ferrify's effect or establish faster agent completion. [Experiment archive and traces](reports/agent-experiment/README.md) · [Assisted raw samples](reports/benchmarks.json) · [Standalone raw samples](reports/agent-experiment/baseline-benchmarks.json)
 
+![Standalone and Ferrify-assisted Codex agent results for csv-diff at 100k mixed rows. The standalone Rust binary measured 576.94 ms and 72,432 KiB. The assisted Rust binary measured 454.81 ms and 63,994 KiB, 21.17% lower execution time and 11.65% lower RSS. Both passed 70 of 70 compatibility cases.](docs/assets/standalone-vs-ferrify-assisted-agent.svg)
+
+Both implementations passed **70/70 compatibility cases**. This was one paired experiment measured in separate sessions. The results describe these binaries, and causal effects of Ferrify or multi-agent execution remain unmeasured.
+
 ### Codex and Claude Code · v0.2 cross-host multi-agent migration
 
 Both hosts produced separate `strip-tags` 0.6 ports. Follow-up controller runs reused those source trees, completed nine native stages and deterministic Finalize, and passed all **8/8** final checks per port. Each port passed **41/41 public** and **20/20 fresh independent first-pass** cases. The earlier expired runs and their first-pass results remain archived. The evaluator kept holdout inputs separate by workspace convention on a shared filesystem. [Compatibility matrix](case-studies/strip-tags/SCOPE.md) · [Original migrations](reports/strip-tags-v0.2/README.md) · [Follow-up receipts](reports/strip-tags-v0.2-followup/controller-runs.json) · [Audit](AUDIT_V0.2.md)
@@ -124,6 +132,8 @@ All three generated benchmark workloads matched the Python output exactly for bo
 The optional v0.2 comparison of standalone, single-agent Ferrify and multi-agent Ferrify was deferred. The v0.1 paired study and the v0.2 cross-host study are the completed agent evaluations.
 
 ## Reproducibility and Evidence
+
+Regenerate both result charts directly from the archived JSON with `python3 docs/assets/generate-results-charts.py`. Add `--check` to verify the committed SVGs. [Chart generator](docs/assets/generate-results-charts.py)
 
 ### Reproduce `csv-diff`
 
